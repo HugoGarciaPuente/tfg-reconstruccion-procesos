@@ -20,3 +20,4 @@ Una fila por tarea en la que interviene la IA. El historial de pull requests com
 | 2026-11-24 | Claude Code | Buscar normativa de la UDC sobre uso de IA en el TFG | `gestion/uso-ia.md` | El estudiante decide llevar este registro |
 | 2026-12-01 | Claude Code | Montar el repositorio según el plan aprobado | Estructura, `README.md`, `CLAUDE.md`, plantillas de GitHub | El estudiante aprueba el plan y revisa la lista de ficheros publicados |
 | 2026-12-01 | Claude Code | Publicar el repositorio y configurar GitHub (ajustes, reglas, etiquetas, milestones, Project, CI, issues del Sprint 0) | `.github/`, configuración del repositorio y del Project, `gestion/` | El estudiante revisa y fusiona la PR de la CI (#1) y esta PR |
+| 2026-12-01 | Claude Code | Simplificar GitHub: quitar Actions, Dependabot, plantillas, etiquetas y campos del Project | `.github/`, configuración del repositorio y del Project | El estudiante decide qué automatizaciones quitar y revisa la PR #9 |
