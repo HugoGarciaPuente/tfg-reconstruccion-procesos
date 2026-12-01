@@ -44,4 +44,10 @@ latexmk -xelatex memoria_tfg.tex
 
 ## Licencia
 
-Pendiente de acordar. Hasta entonces, todos los derechos reservados. La plantilla de la memoria se distribuye bajo GPLv2 (ver [`memoria/COPYING`](memoria/COPYING)).
+El contenido propio de este repositorio (código, memoria, documentación y banco de pruebas) se distribuye bajo la [licencia MIT](LICENSE), © 2026 Carlos Hugo García Puente.
+
+Excepciones:
+
+- **Plantilla de la memoria** (`memoria/estilo_tfg.sty` y el resto de ficheros del [modelo de la FIC](https://gitlab.com/lauramcastro/modelo-tfg-gei-fic)): GPLv2, ver [`memoria/COPYING`](memoria/COPYING) y [`memoria/CREDITS`](memoria/CREDITS).
+- **Iconos** de `diagramas/iconos/`: [Lucide](https://lucide.dev) (ISC) y [Simple Icons](https://simpleicons.org) (CC0); las marcas pertenecen a sus propietarios.
+- **Citas** de las fichas de `investigacion/bibliografia/`: fragmentos breves de las obras citadas, con su referencia; los derechos son de sus autores.
