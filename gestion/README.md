@@ -4,8 +4,9 @@ Planificación y seguimiento del TFG con una adaptación de Scrum a un único de
 
 | Elemento | Dónde |
 | --- | --- |
-| Product backlog | Issues del repositorio, en el Project «TFG» |
-| Sprint | Milestone + campo Sprint del Project + `sprints/sprint-NN.md` |
+| Product backlog | Issues del repositorio, con una etiqueta de tipo |
+| Tablero | Project «TFG»: Por hacer, En curso, Hecho |
+| Sprint | Milestone + `sprints/sprint-NN.md` |
 | Planificación, revisión y retrospectiva del sprint | `sprints/sprint-NN.md` |
 | Seguimiento diario (sustituye a la daily) | `bitacora.md` |
 | Horas dedicadas | `horas.csv` |
@@ -15,6 +16,6 @@ Planificación y seguimiento del TFG con una adaptación de Scrum a un único de
 | Costes | `presupuesto.md` |
 | Uso de IA (normativa UDC, Anexo II) | `uso-ia.md` |
 
-**Definition of Done** de cada issue: la PR está revisada y fusionada, los tests y la compilación de la memoria pasan, la memoria recoge el cambio si procede y el uso de IA está registrado.
+**Definition of Done** de cada issue: la PR está revisada y fusionada, los tests pasan y la memoria compila en local, la memoria recoge el cambio si procede y el uso de IA está registrado.
 
 `privado/` no se publica (anteproyecto, normativa, documentación interna).

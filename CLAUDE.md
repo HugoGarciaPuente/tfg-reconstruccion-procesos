@@ -28,14 +28,16 @@ Sesión, actividad, objeto de negocio, caso, variante, decisión de negocio, fri
 ## Convenciones de git
 
 - Ramas: `feat/<issue>-<desc>`, `exp/…`, `memoria/…`, `fix/…`, `docs/…`, `chore/…`.
-- Commits y títulos de PR: Conventional Commits con descripción en castellano, p. ej. `feat(banco): añade el guion del proceso de facturas`. Ámbitos: `pipeline`, `banco`, `visor`, `memoria`, `gestion`, `investigacion`, `ci`.
-- La PR enlaza su issue con `Closes #N` y rellena la checklist de la plantilla.
-- Releases: `v0.N` al cerrar el sprint N; `v1.0` en la entrega.
+- Commits y títulos de PR: Conventional Commits con descripción en castellano, p. ej. `feat(banco): añade el guion del proceso de facturas`. Ámbitos: `pipeline`, `banco`, `visor`, `memoria`, `gestion`, `investigacion`.
+- La PR enlaza su issue con `Closes #N`.
+- Releases a mano: `v0.N` al cerrar el sprint N y `v1.0` en la entrega, con el PDF de la memoria compilado en local (`gh release create v0.N memoria.pdf --generate-notes`).
+- GitHub se mantiene simple a propósito: sin GitHub Actions ni Dependabot. Antes de abrir una PR que toque la memoria, compilarla en local y comprobar el límite de páginas y las referencias.
 
 ## Organización (Scrum adaptado, sin ceremonias innecesarias)
 
-- Backlog: issues de GitHub (etiquetas `tipo:` y `área:`) en el Project «TFG».
-- Sprints de dos semanas: milestone + campo Sprint del Project + `gestion/sprints/sprint-NN.md` (objetivo, revisión, retrospectiva).
+- Backlog: issues de GitHub con una etiqueta de tipo (`historia`, `tarea`, `experimento`, `decisión`, `memoria`).
+- Tablero: Project «TFG» con tres estados (Por hacer, En curso, Hecho).
+- Sprints de dos semanas: milestone + `gestion/sprints/sprint-NN.md` (objetivo, estimaciones, revisión, retrospectiva).
 - Decisiones de diseño: un ADR en `gestion/decisiones/` (plantilla `ADR-000-plantilla.md`).
 - La daily se sustituye por la bitácora.
 
