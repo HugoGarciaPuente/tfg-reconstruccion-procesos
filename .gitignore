@@ -1,0 +1,88 @@
+# =====================================================================
+# Lo que NUNCA entra en el repositorio (es público)
+# =====================================================================
+
+# Documentación privada: anteproyecto (DNI, teléfono), normativa de la FIC,
+# análisis interno de SnapProcess
+gestion/privado/
+
+# Software de los tutores
+herramientas/*
+!herramientas/README.md
+*.exe
+
+# Sesiones grabadas (capturas de pantalla y audio): solo se versiona el manifiesto
+banco/sesiones/*
+!banco/sesiones/manifiesto.csv
+!banco/sesiones/README.md
+
+# Artículos y su texto completo (derechos de autor): solo se versionan las fichas
+investigacion/bibliografia/pdf/
+investigacion/bibliografia/texto/
+investigacion/bibliografia/pendientes/*
+!investigacion/bibliografia/pendientes/enlaces.md
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# =====================================================================
+# Ficheros generados
+# =====================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.ipynb_checkpoints/
+
+# LaTeX (auxiliares de latexmk/xelatex/bibtex/glossaries)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.nav
+*.snm
+*.run.xml
+*-blx.bib
+# El PDF de la memoria se publica en las releases, no en el historial
+memoria/memoria_tfg.pdf
+
+# draw.io
+*.bkp
+.$*
+
+# Sistema y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+~$*
+.~lock.*

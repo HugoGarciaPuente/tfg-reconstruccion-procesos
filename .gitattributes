@@ -1,0 +1,26 @@
+# Fin de línea LF en el repositorio para todo lo que sea texto
+* text=auto eol=lf
+
+# Scripts de Windows con CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binarios
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.m4a   binary
+*.wav   binary
+*.zip   binary
+*.docx  binary
+*.odt   binary
+
+# draw.io es XML, pero sus diffs no son legibles
+*.drawio  -diff linguist-generated=false
+
+# Estadísticas de lenguajes de GitHub: no contar los auxiliares de la plantilla
+memoria/estilo_tfg.sty  linguist-vendored
+*.ipynb  linguist-documentation

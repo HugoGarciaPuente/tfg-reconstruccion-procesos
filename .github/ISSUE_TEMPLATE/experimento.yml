@@ -1,0 +1,35 @@
+name: Experimento
+description: Ejecución del banco de pruebas o prueba para comparar alternativas
+title: "[Experimento] "
+labels: ["tipo: experimento", "área: banco"]
+body:
+  - type: textarea
+    id: hipotesis
+    attributes:
+      label: Hipótesis
+      description: Qué se espera observar y por qué.
+    validations:
+      required: true
+  - type: textarea
+    id: configuracion
+    attributes:
+      label: Configuración
+      description: Estrategias (tipo de entrada y modelo), procesos y sesiones del banco, parámetros.
+    validations:
+      required: true
+  - type: textarea
+    id: metricas
+    attributes:
+      label: Métricas
+      description: Acierto (estructura, comportamiento, actividades, decisiones, fricciones), tiempo y coste.
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado y conclusión
+      description: Se rellena al terminar. Enlaza la carpeta de `banco/resultados/`.
+  - type: input
+    id: estimacion
+    attributes:
+      label: Estimación (horas)

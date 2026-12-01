@@ -1,0 +1,46 @@
+# Reconstrucción y rediseño de procesos empresariales mediante inteligencia artificial multimodal
+
+Trabajo de Fin de Grado · Grado en Ciencia e Ingeniería de Datos · Facultade de Informática, Universidade da Coruña · Curso 2026/2027
+
+**Autor:** Carlos Hugo García Puente
+**Dirección:** Pablo Alejandro Calviño Padín y Alberto José Alvarellos González
+
+## De qué trata
+
+Un pipeline de IA que, a partir de sesiones de trabajo grabadas con el cliente SnapProcess (eventos de interacción, capturas de pantalla y, si la hay, la voz del usuario), reconstruye el proceso realizado y lo entrega como un **diagrama BPMN 2.0 navegable**, con sus variantes, sus decisiones de negocio y sus fricciones, y con cada elemento enlazado a sus evidencias.
+
+El peso del trabajo está en la **evaluación**: un banco de pruebas con sesiones etiquetadas, generadas por un agente que ejecuta guiones de procesos de oficina, sobre el que se comparan distintos tipos de entrada (eventos, imagen, voz) y de modelo, midiendo acierto, tiempo y coste.
+
+El planteamiento completo está en [`investigacion/concepto-general.md`](investigacion/concepto-general.md).
+
+## Estructura del repositorio
+
+| Carpeta | Contenido |
+| --- | --- |
+| [`gestion/`](gestion/) | Planificación y seguimiento: sprints, decisiones (ADR), reuniones, bitácora, horas, uso de IA, riesgos |
+| [`investigacion/`](investigacion/) | Concepto del proyecto y bibliografía (fichas de lectura y `referencias.bib`) |
+| [`codigo/`](codigo/) | Código del pipeline, del banco de pruebas y del visor (Python) |
+| [`banco/`](banco/) | Banco de pruebas: procesos con sus guiones y diagramas de referencia, manifiesto de sesiones y resultados |
+| [`diagramas/`](diagramas/) | Diagramas del proyecto (draw.io) y sus generadores |
+| [`memoria/`](memoria/) | Memoria en LaTeX, basada en el [modelo de la FIC](https://gitlab.com/lauramcastro/modelo-tfg-gei-fic) |
+| [`defensa/`](defensa/) | Presentación y demo para la defensa |
+
+Las sesiones grabadas, los artículos en PDF y la documentación administrativa no se publican.
+
+## Cómo se trabaja
+
+- Metodología Scrum adaptada a un único desarrollador: sprints de dos semanas con su objetivo, seguidos en el [tablero del proyecto](../../projects) y en los [milestones](../../milestones).
+- Cada cambio va en su rama y entra en `main` mediante una pull request.
+- Cada sprint termina con una [release](../../releases) que incluye el PDF de la memoria.
+- En el desarrollo se usan asistentes de IA; su uso se registra en [`gestion/uso-ia.md`](gestion/uso-ia.md) y se declara en la memoria.
+
+## Compilar la memoria
+
+```bash
+cd memoria
+latexmk -xelatex memoria_tfg.tex
+```
+
+## Licencia
+
+Pendiente de acordar. Hasta entonces, todos los derechos reservados. La plantilla de la memoria se distribuye bajo GPLv2 (ver [`memoria/COPYING`](memoria/COPYING)).

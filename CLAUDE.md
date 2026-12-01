@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+Instrucciones para el agente que trabaja en este repositorio. Es el TFG de Carlos Hugo García Puente (GCED, UDC). El agente es el principal modificador del proyecto, pero el autor es el estudiante: todas las decisiones de diseño, la interpretación de resultados y las conclusiones son suyas.
+
+## El proyecto en breve
+
+Pipeline de IA: sesiones de SnapProcess (eventos + capturas + voz opcional) → BPMN 2.0 navegable con variantes, decisiones de negocio y fricciones, cada elemento enlazado a sus evidencias. La aportación principal es el **banco de pruebas**: sesiones etiquetadas generadas por un agente que ejecuta guiones, sobre las que se comparan tipos de entrada y de modelo (acierto, tiempo, coste). Detalle en `investigacion/concepto-general.md`.
+
+**Fechas:** entrega el 12-02-2027; defensas del 24 al 26-02-2027.
+
+## Glosario
+
+Sesión, actividad, objeto de negocio, caso, variante, decisión de negocio, fricción: usar siempre estos términos con el significado de `investigacion/concepto-general.md`.
+
+## Idiomas
+
+- Memoria, documentación, issues, PR y mensajes de commit: **castellano**.
+- Código, identificadores, nombres de módulos y comentarios en el código: **inglés**.
+
+## Reglas que no se rompen
+
+1. **El repositorio es público.** Nunca añadir a git: `gestion/privado/`, `herramientas/` (SnapProcess), sesiones grabadas (`banco/sesiones/`, salvo el manifiesto), PDF o texto completo de artículos (`investigacion/bibliografia/pdf|texto/`), claves (`.env`), datos personales. Antes de cada commit, revisar `git status`; ante la duda, preguntar.
+2. **Nada directo a `main`.** Una rama por issue y una pull request; el estudiante la revisa y la fusiona (squash).
+3. **Registrar el uso de IA** en `gestion/uso-ia.md` (normativa UDC, Anexo II): qué se hizo con IA, en qué partes y qué revisó o decidió el estudiante.
+4. **No inventar datos ni resultados.** Las cifras de la memoria salen de `banco/resultados/`. Las afirmaciones sobre la literatura salen de las fichas o del texto de las fuentes, con su página.
+5. Al terminar una sesión de trabajo, proponer la entrada de `gestion/bitacora.md` y la línea de `gestion/horas.csv`.
+
+## Convenciones de git
+
+- Ramas: `feat/<issue>-<desc>`, `exp/…`, `memoria/…`, `fix/…`, `docs/…`, `chore/…`.
+- Commits y títulos de PR: Conventional Commits con descripción en castellano, p. ej. `feat(banco): añade el guion del proceso de facturas`. Ámbitos: `pipeline`, `banco`, `visor`, `memoria`, `gestion`, `investigacion`, `ci`.
+- La PR enlaza su issue con `Closes #N` y rellena la checklist de la plantilla.
+- Releases: `v0.N` al cerrar el sprint N; `v1.0` en la entrega.
+
+## Organización (Scrum adaptado, sin ceremonias innecesarias)
+
+- Backlog: issues de GitHub (etiquetas `tipo:` y `área:`) en el Project «TFG».
+- Sprints de dos semanas: milestone + campo Sprint del Project + `gestion/sprints/sprint-NN.md` (objetivo, revisión, retrospectiva).
+- Decisiones de diseño: un ADR en `gestion/decisiones/` (plantilla `ADR-000-plantilla.md`).
+- La daily se sustituye por la bitácora.
+
+## Bibliografía
+
+- Única fuente de verdad: `investigacion/bibliografia/referencias.bib`. Cada clave tiene ficha (`fichas/<clave>.md`) y, en local, PDF y texto (`pdf/`, `texto/`, ignorados por git).
+- Para citar en Markdown: `[clave]` o `[clave, p. X]`. En LaTeX: `\cite{clave}`.
+- Para añadir fuentes: seguir `investigacion/bibliografia/indice.md` («procesa las fuentes nuevas»).
+
+## Comandos
+
+- Memoria: `cd memoria && latexmk -xelatex memoria_tfg.tex` (límite: 80 páginas).
+- Código: pendiente de crear el proyecto Python en `codigo/` (uv, ruff, pytest).
+
+## Contexto del entorno
+
+Windows 11, PowerShell/Git Bash, MiKTeX, Docker, `gh` autenticado. Portátil con RTX 5050 (8 GB VRAM) y 16 GB de RAM: los modelos locales deben caber en eso. Presupuesto para APIs: preferiblemente gratis.

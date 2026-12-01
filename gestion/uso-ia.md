@@ -1,0 +1,21 @@
+# Registro de uso de inteligencia artificial
+
+Registro según el borrador de la *Normativa sobre o uso de sistemas de intelixencia artificial na actividade académica da UDC* (art. 5 y 10, Anexo II). Al final del trabajo se resume en un anexo de la memoria.
+
+## Herramientas
+
+| Herramienta / modelo | Versión | Entorno | Para qué se usa |
+| --- | --- | --- | --- |
+| Claude Code (Anthropic) | Claude Opus 5.5 (`claude-opus-5-5`) | Aplicación de escritorio, cuenta personal | Organización del proyecto, programación, búsqueda y síntesis de fuentes, borradores de documentación y de la memoria |
+
+Los modelos de IA que forman parte del propio pipeline y del banco de pruebas no son un uso de apoyo: se documentan en la memoria como parte del método.
+
+## Registro
+
+Una fila por tarea en la que interviene la IA. El historial de pull requests complementa este registro con el detalle de cada cambio.
+
+| Fecha | Herramienta | Indicación (resumen del prompt) | Partes afectadas | Revisión humana y decisiones propias |
+| --- | --- | --- | --- | --- |
+| 2026-11-24 | Claude Code | Proponer la organización, la estructura de carpetas y las herramientas del TFG; buscar skills y conectores | Organización del proyecto | El estudiante decide idioma, repositorio, bibliografía y metodología |
+| 2026-11-24 | Claude Code | Buscar normativa de la UDC sobre uso de IA en el TFG | `gestion/uso-ia.md` | El estudiante decide llevar este registro |
+| 2026-12-01 | Claude Code | Montar el repositorio según el plan aprobado | Estructura, `README.md`, `CLAUDE.md`, plantillas de GitHub | El estudiante aprueba el plan y revisa la lista de ficheros publicados |
