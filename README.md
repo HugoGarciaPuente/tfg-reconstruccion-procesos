@@ -32,6 +32,7 @@ Las sesiones grabadas, los artículos en PDF y la documentación administrativa 
 - Metodología Scrum adaptada a un único desarrollador: sprints de dos semanas con su objetivo, seguidos en el [tablero del proyecto](../../projects) y en los [milestones](../../milestones).
 - Cada cambio va en su rama y entra en `main` mediante una pull request.
 - Cada sprint termina con una [release](../../releases) que incluye el PDF de la memoria.
+- GitHub se mantiene simple a propósito: sin automatizaciones; la memoria se compila en local.
 - En el desarrollo se usan asistentes de IA; su uso se registra en [`gestion/uso-ia.md`](gestion/uso-ia.md) y se declara en la memoria.
 
 ## Compilar la memoria
