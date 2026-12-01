@@ -6,12 +6,12 @@
 
 | Issue | Estimación (h) |
 | --- | --- |
-| Montar el repositorio, el Project y la CI | |
-| Prueba de humo: ¿SnapProcess registra las acciones de un agente? | |
-| ADR-001: tipo de agente (ejecutor determinista o agente con LLM) | |
-| Elegir las aplicaciones de oficina para los guiones | |
-| Adaptar la plantilla de la memoria | |
-| Lista de procesos candidatos para el banco de pruebas | |
+| #2 Montar el repositorio, el Project y la CI | 4 |
+| #3 Prueba de humo: ¿SnapProcess registra las acciones de un agente? | 4 |
+| #4 Decisión: tipo de agente (ADR-001) | 2 |
+| #5 Decisión: aplicaciones de oficina para los guiones | 2 |
+| #6 Adaptar la plantilla de la memoria | 3 |
+| #7 Lista de procesos candidatos para el banco de pruebas | 3 |
 
 ## Revisión
 
