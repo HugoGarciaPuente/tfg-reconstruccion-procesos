@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Decide qué partes del repositorio han cambiado
+  cambios:
+    runs-on: ubuntu-latest
+    outputs:
+      memoria: ${{ steps.filtro.outputs.memoria }}
+      codigo: ${{ steps.filtro.outputs.codigo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filtro
+        with:
+          filters: |
+            memoria:
+              - 'memoria/**'
+              - 'investigacion/bibliografia/referencias.bib'
+              - 'diagramas/*.pdf'
+              - '.github/workflows/ci.yml'
+            codigo:
+              - 'codigo/**'
+              - '.github/workflows/ci.yml'
+
+  memoria:
+    needs: cambios
+    if: needs.cambios.outputs.memoria == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar la memoria
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: memoria_tfg.tex
+          working_directory: memoria
+          latexmk_use_xelatex: true
+
+      - name: Comprobar límite de páginas y referencias
+        working-directory: memoria
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          paginas=$(pdfinfo memoria_tfg.pdf | awk '/^Pages:/ {print $2}')
+          echo "Páginas: $paginas (límite: 80)"
+          echo "### Memoria: $paginas páginas (límite 80)" >> "$GITHUB_STEP_SUMMARY"
+          fallo=0
+          if [ "$paginas" -gt 80 ]; then
+            echo "::error::La memoria tiene $paginas páginas y el límite es 80"
+            fallo=1
+          fi
+          if grep -qE "There were undefined references|Citation .* undefined|Reference .* undefined" memoria_tfg.log; then
+            grep -E "Citation .* undefined|Reference .* undefined" memoria_tfg.log | sort -u | sed 's/^/::error::/'
+            fallo=1
+          fi
+          exit $fallo
+
+      - name: Subir el PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: memoria-pdf
+          path: memoria/memoria_tfg.pdf
+          retention-days: 30
+
+  codigo:
+    needs: cambios
+    if: needs.cambios.outputs.codigo == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: codigo
+    steps:
+      - uses: actions/checkout@v4
+      # Hasta que exista el proyecto Python, el job pasa sin hacer nada
+      - uses: astral-sh/setup-uv@v6
+        if: hashFiles('codigo/pyproject.toml') != ''
+      - name: Lint
+        if: hashFiles('codigo/pyproject.toml') != ''
+        run: uv run --frozen ruff check .
+      - name: Formato
+        if: hashFiles('codigo/pyproject.toml') != ''
+        run: uv run --frozen ruff format --check .
+      - name: Tests
+        if: hashFiles('codigo/pyproject.toml') != ''
+        run: uv run --frozen pytest
+
+  # Único check obligatorio para fusionar en main: falla si alguno de los anteriores falla
+  ci-ok:
+    if: always()
+    needs: [cambios, memoria, codigo]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resultado
+        run: |
+          echo "cambios=${{ needs.cambios.result }} memoria=${{ needs.memoria.result }} codigo=${{ needs.codigo.result }}"
+          if echo "${{ join(needs.*.result, ' ') }}" | grep -qE "failure|cancelled"; then
+            exit 1
+          fi
