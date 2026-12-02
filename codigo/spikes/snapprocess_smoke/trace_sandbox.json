@@ -1,0 +1,21 @@
+[
+  {"op": "focus", "window": ["Windows Sandbox"], "think": false},
+  {"op": "click", "rel": [0.2523, 0.2934]},
+  {"op": "type", "text": "12345", "think": false},
+  {"op": "click", "rel": [0.2523, 0.4827]},
+  {"op": "type", "text": "250,00", "think": false},
+  {"op": "hotkey", "keys": ["ctrl", "a"]},
+  {"op": "hotkey", "keys": ["ctrl", "c"], "think": false},
+  {"op": "click", "rel": [0.2368, 0.6301]},
+  {"op": "hotkey", "keys": ["ctrl", "v"], "think": false},
+  {"op": "type", "text": " pendiente de revisar", "think": false},
+  {"op": "double_click", "rel": [0.1161, 0.5790]},
+  {"op": "right_click", "rel": [0.2368, 0.6734]},
+  {"op": "key", "key": "esc", "think": false},
+  {"op": "click", "rel": [0.2523, 0.3873]},
+  {"op": "click", "rel": [0.1594, 0.4942]},
+  {"op": "scroll", "rel": [0.7010, 0.5867], "amount": -3},
+  {"op": "scroll", "rel": [0.7010, 0.5867], "amount": 3},
+  {"op": "click", "rel": [0.0836, 0.7832]},
+  {"op": "wait", "seconds": 1}
+]
