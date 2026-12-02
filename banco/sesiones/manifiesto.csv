@@ -1,2 +1,5 @@
 sesion,fecha,proceso,variante,datos,voz,origen,sha256,notas
 2026-11-16-prueba,2026-11-16,,,,natural,persona,50f413de5d2bdce04d9dfdde93babd7633baa94e95621562698a825861eaf8fd,Sesión de prueba de SnapProcess 0.6.4; no pertenece al banco
+2026-12-02-humo-klm,2026-12-02,,,,no,agente,9746166281deb3e9536ed531ec4736d810922567326f2af48c93228e8caed42d,Reproductor pyautogui con ritmo KLM (seed 1); grabación SnapProcess 20261202-110527
+2026-12-02-humo-fast,2026-12-02,,,,no,agente,983804d9dbd22c47447148b9eb22e2b50f50692137da035423fb388104f43935,Reproductor pyautogui sin pausas (seed 1); grabación SnapProcess 20261202-110822
+2026-12-01-humo-haiku,2026-12-01,,,,no,agente,,Agente Haiku con control del escritorio; prueba interrumpida; sin session.json

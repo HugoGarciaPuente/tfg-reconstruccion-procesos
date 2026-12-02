@@ -96,6 +96,12 @@ def main() -> None:
         t0, t1 = ts(a["t_start"]), ts(a["t_end"])
         hits = [i for i, s in enumerate(steps) if i not in used and t0 - BEFORE <= s["_t"] <= t1 + AFTER
                 and compatible(a["op"], s["EventType"])]
+        if a["op"] in {"click", "double_click", "right_click"}:
+            # Match by position and button, one step per click (two for a double click)
+            button = "Derecho" if a["op"] == "right_click" else "Izquierdo"
+            hits = [i for i in hits if abs(steps[i]["X"] - a["x"]) + abs(steps[i]["Y"] - a["y"]) <= 5
+                    and steps[i].get("Button") == button]
+            hits = hits[: 2 if a["op"] == "double_click" else 1]
         used.update(hits)
         label = a["op"] + (f" {a['keys']}" if "keys" in a else "") + (f" ({a['x']},{a['y']})" if "x" in a else "")
         if a["op"] == "type":
@@ -106,7 +112,7 @@ def main() -> None:
             missing.append(label)
         for i in hits:
             s = steps[i]
-            if "x" in a and s["EventType"].startswith("Mouse"):
+            if "x" in a and s["EventType"] == "MouseButtonDown":
                 coord_err.append(abs(s["X"] - a["x"]) + abs(s["Y"] - a["y"]))
             if a["op"] == "type" and s["EventType"] == "TypingBurst" and s.get("DurationMilliseconds"):
                 typing.append((t1 - t0, s["DurationMilliseconds"] / 1000))

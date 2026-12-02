@@ -4,7 +4,7 @@ Probabilidad e impacto: alta, media o baja. Se revisa al cerrar cada sprint.
 
 | # | Riesgo | Prob. | Impacto | Mitigación | Estado |
 | --- | --- | --- | --- | --- | --- |
-| R1 | SnapProcess no registra las acciones simuladas por un agente (los hooks de bajo nivel marcan la entrada inyectada) | Media | Alto | Prueba de humo en el Sprint 0; si falla, pedir a los tutores un cambio en SnapProcess o grabar a mano | Abierto |
+| R1 | SnapProcess no registra las acciones simuladas por un agente | — | Alto | Prueba de humo (#3, 2026-12-02): los clics simulados se registran (marcados con `InputInjected`), **el teclado simulado no**. Pedir a los tutores que lo registren; si no, teclado USB emulado con un microcontrolador | **Materializado en parte (teclado)** |
 | R2 | No hay tiempo para todo antes del 12-02-2027 | Alta | Alto | Prioridad al banco de pruebas y a la evaluación; recortar procesos o modelos comparados, nunca la evaluación; experimentos cerrados el 31-01 | Abierto |
 | R3 | Los modelos locales no caben o son lentos en 8 GB de VRAM y 16 GB de RAM | Media | Medio | Modelos cuantizados y de un tipo cada vez; comparar con modelos por API | Abierto |
 | R4 | El coste de las APIs supera lo asumible | Media | Medio | Planes gratuitos, caché de respuestas, medir el coste desde el primer experimento | Abierto |
