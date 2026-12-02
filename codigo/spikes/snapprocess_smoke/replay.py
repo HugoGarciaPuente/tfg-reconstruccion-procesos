@@ -40,6 +40,7 @@ import pyautogui  # noqa: E402
 import pygetwindow  # noqa: E402
 
 from common import GuardError, check_text, ensure_foreground  # noqa: E402
+from voice import DEFAULT_VOICE, Speaker, synthesize  # noqa: E402
 
 pyautogui.FAILSAFE = True
 pyautogui.PAUSE = 0  # all waits are explicit
@@ -93,10 +94,12 @@ def target_point(action: dict, window) -> tuple[int, int]:
     return int(window.left + rx * window.width), int(window.top + ry * window.height)
 
 
-def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None) -> None:
+def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None,
+        audio_device: str | None = None) -> None:
     pacer = Pacer(pace, seed)
     log = (out / "acciones.jsonl").open("w", encoding="utf-8")
     window = None
+    speaker = Speaker(audio_device)
     for i, action in enumerate(trace, 1):
         op = action["op"]
         time.sleep(pacer.before(action))
@@ -139,13 +142,20 @@ def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None) -
             entry["keys"] = action["key"]
         elif op == "wait":
             time.sleep(action["seconds"])
+        elif op == "say":
+            # Non-blocking: the next actions run while the phrase is playing
+            entry["waited"] = round(speaker.wait(), 3)
+            entry["t_start"] = now()
+            speaker.play(action["wav"], action["seconds"])
+            entry.update(text=action["text"], wav=Path(action["wav"]).name, seconds=round(action["seconds"], 3))
         else:
             raise ValueError(f"Unknown op: {op}")
 
         entry["t_end"] = now()
         log.write(json.dumps(entry, ensure_ascii=False) + "\n")
         log.flush()
-        print(f"{i:02d} {op:13s} {entry.get('keys', '')}{entry.get('x', '')}")
+        print(f"{i:02d} {op:13s} {entry.get('keys', '')}{entry.get('x', '')}{entry.get('text', '')}")
+    speaker.finish()
     log.close()
 
 
@@ -158,6 +168,8 @@ def main() -> None:
     ap.add_argument("--countdown", type=int, default=5)
     ap.add_argument("--window", default=None,
                     help="exact title of the window that must be in front for every input action")
+    ap.add_argument("--audio-device", default=None,
+                    help='output for the narration, e.g. "CABLE Input" (default: speakers; needs sounddevice)')
     args = ap.parse_args()
 
     trace = json.loads(args.trace.read_text(encoding="utf-8"))
@@ -169,6 +181,13 @@ def main() -> None:
                 raise SystemExit(f"ERROR en la traza: {e}") from None
     args.out.mkdir(parents=True, exist_ok=True)
 
+    # Synthesize the narration before starting, so playback starts instantly
+    phrases = [a for a in trace if a["op"] == "say"]
+    for n, a in enumerate(phrases, 1):
+        wav = args.out / "voz" / f"voz-{n:02d}.wav"
+        a["wav"], a["seconds"] = str(wav), synthesize(a["text"], wav, a.get("voice", DEFAULT_VOICE))
+        print(f"Voz {n}/{len(phrases)}: {a['seconds']:.1f} s  {a['text']}")
+
     meta = {"trace": args.trace.name, "pace": args.pace, "seed": args.seed,
             "screen": list(pyautogui.size()), "started": now()}
     (args.out / "replay-meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
@@ -177,7 +196,7 @@ def main() -> None:
         print(f"Empieza en {s} s (ratón a una esquina para abortar)...")
         time.sleep(1)
     try:
-        run(trace, args.out, args.pace, args.seed, args.window)
+        run(trace, args.out, args.pace, args.seed, args.window, args.audio_device)
     except GuardError as e:
         raise SystemExit(f"ERROR: {e}") from None
     print("Hecho. Detén la grabación en SnapProcess.")

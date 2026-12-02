@@ -32,4 +32,18 @@ Después:
 3. Ejecutar el reproductor desde el anfitrión con la protección de ventana (`--window "Windows Sandbox"`; en `act.py` viene activada por defecto).
 4. Al comparar, usar `compare.py --offset 0 40`. Las coordenadas grabadas empiezan debajo de la barra de título de la ventana.
 
+## Sesiones con voz (ADR-002)
+
+La narración llega al Sandbox por un cable de audio virtual, no por los altavoces: la cancelación de eco del micrófono del portátil la borra.
+
+1. Instalar VB-CABLE (VB-Audio, controlador gratuito por donación) como administrador y reiniciar. Solo hace falta una vez.
+2. En Configuración → Sistema → Sonido → Entrada, elegir «CABLE Output (VB-Audio Virtual Cable)» como micrófono predeterminado. Después de grabar se puede volver a poner el micrófono real.
+3. Abrir el Sandbox con micrófono:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File codigo\spikes\sandbox\crear_wsb.ps1 -Microfono
+   Start-Process herramientas\sandbox\snapprocess.wsb
+   ```
+4. En SnapProcess, grabar aceptando el micrófono. Lanzar el reproductor con `--audio-device "CABLE Input"` y una traza con órdenes `say`.
+5. Control de calidad de la voz: `audio_check.py <sesión>/acciones.jsonl <grabación>` debe localizar todas las frases. No hay que fiarse de `Audio.Started` para alinear: en la primera medición, la pista empezaba unos 0,43 s más tarde y derivaba un 0,4 %.
+
 **Comprobado el 2026-12-02:** la entrada que el anfitrión envía a la ventana del Sandbox llega dentro sin la marca de entrada inyectada, y SnapProcess registra también el teclado (escritura y atajos). Resultados en `banco/resultados/2026-12-02-prueba-humo/informe.md`.

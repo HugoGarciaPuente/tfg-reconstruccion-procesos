@@ -9,6 +9,9 @@ Código provisional. El reproductor definitivo del banco de pruebas se escribir�
 | `compare.py` | Cruza `acciones.jsonl` con el `session.json` de SnapProcess y genera un informe en Markdown |
 | `common.py` | Protecciones comunes: la ventana objetivo debe estar delante antes de cada acción, y el texto solo puede llevar caracteres que pyautogui escribe bien con el teclado español |
 | `trace_sandbox.json` | Traza del formulario de facturas dentro de Windows Sandbox (ventana maximizada; posiciones calibradas a 1920×1080) |
+| `trace_sandbox_voz.json` | La misma traza con cinco frases de narración (orden `say`) |
+| `voice.py` | Sintetiza las frases con una voz de Windows y las reproduce sin detener las acciones (#13) |
+| `audio_check.py` | Busca cada frase en el `audio.m4a` de SnapProcess y mide su desfase respecto a `Audio.Started` (necesita PyAV: `pip install av`) |
 
 El entorno aislado está en [`../sandbox/`](../sandbox/).
 
@@ -17,7 +20,7 @@ El entorno aislado está en [`../sandbox/`](../sandbox/).
 ```powershell
 # entorno (una vez)
 python -m venv codigo/.venv
-codigo/.venv/Scripts/python -m pip install pyautogui
+codigo/.venv/Scripts/python -m pip install pyautogui av sounddevice   # av y sounddevice solo para la voz
 
 # 1. Abrir el Sandbox (ver ../sandbox/README.md), maximizarlo e iniciar la grabación en SnapProcess dentro
 # 2. Lanzar el reproductor (mover el ratón a una esquina lo aborta)
