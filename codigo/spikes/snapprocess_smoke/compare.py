@@ -27,17 +27,19 @@ from pathlib import Path
 INPUT_OPS = {"click", "double_click", "right_click", "scroll", "type", "hotkey", "key"}
 
 
-def compatible(op: str, event_type: str) -> bool:
-    """Which SnapProcess event types can come from each replayer action."""
+def compatible(action: dict, step: dict) -> bool:
+    """Whether a SnapProcess step can come from a replayer action."""
+    op, event_type = action["op"], step["EventType"]
     if op in {"click", "double_click", "right_click"}:
         return event_type == "MouseButtonDown"
     if op == "scroll":
         return "Wheel" in event_type or "Scroll" in event_type
     if op == "type":
         return event_type == "TypingBurst"
-    if op == "hotkey":
-        return event_type == "Hotkey"
-    return event_type in {"Hotkey", "TypingBurst"}  # single key
+    if event_type == "Hotkey":
+        # SnapProcess stores the shortcut in "Button", e.g. "Ctrl+C" or "Esc"
+        return (step.get("Button") or "").lower() == action["keys"].lower()
+    return op == "key" and event_type == "TypingBurst"
 # Window around each action in which a SnapProcess step is attributed to it (seconds)
 BEFORE, AFTER = 0.3, 1.0
 
@@ -74,9 +76,15 @@ def main() -> None:
     ap.add_argument("actions", type=Path)
     ap.add_argument("session", type=Path)
     ap.add_argument("--report", type=Path)
+    ap.add_argument("--offset", type=int, nargs=2, default=[0, 0], metavar=("DX", "DY"),
+                    help="origin of the recorded screen in host pixels (Windows Sandbox: 0 40)")
     args = ap.parse_args()
 
     actions = [json.loads(line) for line in args.actions.read_text(encoding="utf-8").splitlines() if line.strip()]
+    dx, dy = args.offset
+    for a in actions:  # host coordinates -> coordinates of the recorded screen
+        if "x" in a:
+            a["x"], a["y"] = a["x"] - dx, a["y"] - dy
     steps, meta, source = load_steps(args.session)
     for s in steps:
         s["_t"] = ts(s["Timestamp"])
@@ -84,6 +92,8 @@ def main() -> None:
 
     out = ["# Prueba de humo: reproductor vs. SnapProcess", "",
            f"- Fuente SnapProcess: `{source}`"]
+    if dx or dy:
+        out.append(f"- Coordenadas del reproductor desplazadas ({-dx}, {-dy}) px al marco de la pantalla grabada")
     out += [f"- {k}: `{json.dumps(v, ensure_ascii=False)}`" for k, v in meta.items()]
     out += ["", "| # | Acción del reproductor | Duración real | Pasos de SnapProcess en su ventana |",
             "| --- | --- | --- | --- |"]
@@ -95,7 +105,7 @@ def main() -> None:
             continue
         t0, t1 = ts(a["t_start"]), ts(a["t_end"])
         hits = [i for i, s in enumerate(steps) if i not in used and t0 - BEFORE <= s["_t"] <= t1 + AFTER
-                and compatible(a["op"], s["EventType"])]
+                and compatible(a, s)]
         if a["op"] in {"click", "double_click", "right_click"}:
             # Match by position and button, one step per click (two for a double click)
             button = "Derecho" if a["op"] == "right_click" else "Izquierdo"

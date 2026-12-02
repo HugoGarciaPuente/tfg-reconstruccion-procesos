@@ -48,3 +48,28 @@ Otros detalles:
 | C. Controlador de entrada a nivel de kernel | Instalar un driver que inyecta por debajo de la marca de Windows | Sin hardware | Driver de terceros con permisos de administrador y reinicio: riesgo para el equipo personal. No recomendado |
 
 **Recomendación:** pedir A a los tutores ya y, si no es viable antes del 9-12-2026, pasar a B.
+
+## Segunda ronda: grabar dentro de Windows Sandbox (2026-12-02)
+
+**Hipótesis.** Si SnapProcess graba dentro de Windows Sandbox y el reproductor actúa desde el anfitrión, la entrada llega a la máquina aislada a través del cliente de escritorio remoto, ya sin la marca de entrada inyectada. Entonces el teclado se registraría.
+
+**Método.** Se usó Windows Sandbox sin red ni portapapeles compartido (`codigo/spikes/sandbox/`), con la ventana maximizada. Dentro del Sandbox estaban SnapProcess 0.6.4 y un formulario de registro de facturas en Edge. Se ejecutó la traza `trace_sandbox.json` (17 acciones de entrada: clics, doble clic, clic derecho, desplegable, escritura, `Ctrl+A`/`C`/`V`, `Esc` y rueda) a ritmo KLM con semilla 1. Antes de cada acción, el reproductor comprueba que la ventana del Sandbox está en primer plano. Detalle en [`informe-sandbox.md`](informe-sandbox.md). Las coordenadas grabadas están desplazadas 40 px en vertical: es la barra de título de la ventana del Sandbox, y se compensa con `compare.py --offset 0 40`.
+
+| Entrada simulada | Resultado dentro del Sandbox |
+| --- | --- |
+| Clics izquierdo, derecho, doble y en el desplegable (10 eventos esperados) | 10/10, error 0 px, con captura y elemento de UI Automation |
+| Escritura (5, 6 y 21 caracteres) | **3/3 ráfagas `TypingBurst` registradas** |
+| Atajos y teclas (`Ctrl+C`, `Ctrl+V`, `Esc`) | **Registrados** como `Hotkey` |
+| `Ctrl+A` | No aparece en la sesión |
+| Rueda | 2/2 |
+| `InputInjected` | `false` en los 18 pasos |
+| Eventos perdidos (`Dropped`) | 0 |
+
+Las ráfagas de escritura miden en SnapProcess entre 0,27 y 0,33 s menos que la escritura real (1,23 frente a 1,50 s; 1,67 frente a 1,96 s; 5,75 frente a 6,08 s). Cuadra con que SnapProcess cuente desde la primera hasta la última pulsación. Hay un paso que no corresponde a la traza: el clic humano para detener la grabación.
+
+**Conclusiones de la segunda ronda.**
+
+1. **El problema del teclado queda resuelto sin depender de terceros.** Dentro del Sandbox se registran la escritura y los atajos simulados, y toda la entrada llega con `InputInjected=false`, igual que la de una persona. Las opciones A y B dejan de ser necesarias para el banco de pruebas, aunque A sigue siendo útil como alternativa.
+2. **La sesión ya no delata al agente** por `InputInjected`. Aun así, el pipeline seguirá ignorando ese campo.
+3. **`Ctrl+A` no se registra.** Como `Ctrl+C`, `Ctrl+V` y `Esc` sí aparecen y no se perdió ningún evento, lo más probable es que SnapProcess no incluya `Ctrl+A` entre los atajos que reconoce. Hay que confirmarlo con una persona tecleándolo, o preguntar a los tutores. Los guiones no deben depender de ese atajo.
+4. **Limitaciones para el banco.** pyautogui no escribe caracteres con tilde (`ó`) y, con el teclado español, escribe mal algunos símbolos (`=`, `*`, `/`). El reproductor ahora los rechaza en lugar de escribirlos mal. Para guiones realistas en castellano hará falta un método de escritura que genere esas pulsaciones (teclas muertas o entrada Unicode), y comprobar qué registra SnapProcess en ese caso.

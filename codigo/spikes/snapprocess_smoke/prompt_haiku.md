@@ -9,6 +9,8 @@ Prompt de la tercera prueba con un agente generalista. Corrige los fallos de las
 | El agente convertía coordenadas a mano (factor 1,3187) | `act.py shot` da una captura de 1280 px de ancho y escala las coordenadas solo |
 | Diálogos y ventanas con datos personales | Todo ocurre dentro de Windows Sandbox, sin archivos del usuario |
 | El agente manejaba SnapProcess y se confundía | El usuario inicia y detiene la grabación |
+| La ventana de la aplicación del agente se pone delante cada vez que escribe, y la entrada podría caer fuera del Sandbox | `act.py` activa la ventana «Windows Sandbox» antes de cada acción y se niega a actuar si no queda delante |
+| pyautogui omite sin avisar los caracteres con tilde («ó») y escribe mal algunos símbolos con el teclado español | El guion solo usa texto sin tildes y `act.py` rechaza los caracteres problemáticos |
 
 Se pasa tal cual como `prompt` de una sesión con el modelo Haiku. `<RUN>` es la carpeta de la ejecución (p. ej. `banco/sesiones/2026-12-03-sandbox-haiku`).
 
@@ -34,6 +36,7 @@ Eres el ejecutor de una prueba. Vas a completar un formulario web que está abie
 4. Haz una captura **antes** de cada clic cuya posición no conozcas y **después** de los pasos marcados con 📷 para comprobar el resultado. No hagas más capturas de las necesarias: queremos medir tu latencia real.
 5. Si algo no coincide con lo esperado (otra ventana delante, un diálogo, el formulario no está), **para y describe lo que ves**. No improvises ni cierres ventanas.
 6. No toques nada fuera de la ventana del Sandbox. No uses git ni modifiques ficheros del repositorio.
+7. Si el ejecutor responde con una línea que empieza por `ERROR:`, **para** y copia ese mensaje al usuario. No lo reintentes de otra forma.
 
 ## Turno 1: comprobar y esperar
 
@@ -50,7 +53,7 @@ Eres el ejecutor de una prueba. Vas a completar un formulario web que está abie
 6. `hotkey` `ctrl c`
 7. `click` en el área de **Notas**.
 8. `hotkey` `ctrl v`
-9. `type` ` pendiente de aprobación` (empieza por un espacio)
+9. `type` ` pendiente de revisar` (empieza por un espacio)
 10. `double_click` sobre la palabra «pendiente» dentro de Notas. 📷
 11. `right_click` dentro de Notas.
 12. `key` `esc`

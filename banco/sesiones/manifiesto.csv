@@ -3,3 +3,4 @@ sesion,fecha,proceso,variante,datos,voz,origen,sha256,notas
 2026-12-02-humo-klm,2026-12-02,,,,no,agente,9746166281deb3e9536ed531ec4736d810922567326f2af48c93228e8caed42d,Reproductor pyautogui con ritmo KLM (seed 1); grabación SnapProcess 20261202-110527
 2026-12-02-humo-fast,2026-12-02,,,,no,agente,983804d9dbd22c47447148b9eb22e2b50f50692137da035423fb388104f43935,Reproductor pyautogui sin pausas (seed 1); grabación SnapProcess 20261202-110822
 2026-12-01-humo-haiku,2026-12-01,,,,no,agente,,Agente Haiku con control del escritorio; prueba interrumpida; sin session.json
+2026-12-02-sandbox-klm,2026-12-02,,,,no,agente,e5e0224679752707989513192019cabc04452c444ed135a49cc9d17ae38d88ef,Reproductor pyautogui con ritmo KLM (seed 1) dentro de Windows Sandbox; formulario de facturas; grabación SnapProcess 20261202-124716

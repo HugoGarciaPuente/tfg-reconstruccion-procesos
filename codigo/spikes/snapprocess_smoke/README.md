@@ -5,7 +5,9 @@ Código desechable para la prueba de humo. El reproductor definitivo del banco d
 | Fichero | Qué hace |
 | --- | --- |
 | `replay.py` | Ejecuta una traza de acciones con entrada real del sistema (pyautogui, tecla a tecla) y tiempos del modelo KLM con semilla. Guarda la referencia en `acciones.jsonl` |
-| `trace_notepad.json` | Traza de prueba: Bloc de notas (clic, escritura, atajos, clic derecho, doble clic, rueda) y Calculadora |
+| `trace_notepad.json` | Traza de prueba: Bloc de notas (clic, escritura, atajos, clic derecho, doble clic, rueda) y Calculadora. Es la de la primera prueba de humo; con la comprobación de texto actual se rechaza por el `*` |
+| `trace_sandbox.json` | Traza del formulario de facturas dentro de Windows Sandbox (ventana maximizada; posiciones calibradas a 1920×1080) |
+| `common.py` | Protecciones comunes: la ventana objetivo debe estar delante antes de cada acción y el texto solo puede llevar caracteres que pyautogui escribe bien con el teclado español |
 | `compare.py` | Cruza `acciones.jsonl` con el `session.json` de SnapProcess y genera un informe en Markdown |
 | `act.py` | Ejecutor para un agente LLM: el agente mira (`shot`) y decide; `act.py` hace cada acción con pyautogui y la anota en `acciones.jsonl` |
 | `prompt_haiku.md` | Prompt del agente ejecutor (Haiku) para rellenar el formulario de prueba dentro de Windows Sandbox |

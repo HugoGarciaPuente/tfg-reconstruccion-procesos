@@ -19,6 +19,10 @@ Why:
   and gives coordinates in that image. This script scales them back to physical
   pixels, so the agent never converts coordinates.
 
+- Before every action (and every ``shot``) the target window, "Windows Sandbox"
+  by default, is brought to the front; if it does not stay in front the script
+  refuses to act (``--window ""`` disables the guard).
+
 Typing speed follows the Keystroke-Level Model (0.28 s per key with seeded
 jitter) so typing bursts look human; the agent's thinking time between actions
 is NOT removed and shows up in the recording as pauses.
@@ -38,6 +42,8 @@ from pathlib import Path
 ctypes.windll.shcore.SetProcessDpiAwareness(2)  # physical pixels, like SnapProcess
 
 import pyautogui  # noqa: E402
+
+from common import GuardError, check_text, ensure_foreground  # noqa: E402
 
 pyautogui.FAILSAFE = True
 pyautogui.PAUSE = 0
@@ -74,6 +80,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, required=True, help="run folder (acciones.jsonl, shots)")
     ap.add_argument("--step", type=int, default=0, help="step number of the script")
+    ap.add_argument("--window", default="Windows Sandbox",
+                    help='exact title of the window that must be in front ("" = no guard)')
     sub = ap.add_subparsers(dest="op", required=True)
     sub.add_parser("shot")
     for name in ("click", "double_click", "right_click"):
@@ -93,6 +101,14 @@ def main() -> None:
     p = sub.add_parser("launch")
     p.add_argument("cmd", nargs="+")
     args = ap.parse_args()
+
+    try:
+        if args.op == "type":
+            check_text(args.text)
+        if args.window:
+            ensure_foreground(args.window)
+    except GuardError as e:
+        raise SystemExit(f"ERROR: {e}") from None
 
     if args.op == "shot":
         shot(args.out)

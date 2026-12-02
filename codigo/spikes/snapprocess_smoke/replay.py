@@ -39,6 +39,8 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 import pyautogui  # noqa: E402
 import pygetwindow  # noqa: E402
 
+from common import GuardError, check_text, ensure_foreground  # noqa: E402
+
 pyautogui.FAILSAFE = True
 pyautogui.PAUSE = 0  # all waits are explicit
 
@@ -91,13 +93,15 @@ def target_point(action: dict, window) -> tuple[int, int]:
     return int(window.left + rx * window.width), int(window.top + ry * window.height)
 
 
-def run(trace: list[dict], out: Path, pace: str, seed: int) -> None:
+def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None) -> None:
     pacer = Pacer(pace, seed)
     log = (out / "acciones.jsonl").open("w", encoding="utf-8")
     window = None
     for i, action in enumerate(trace, 1):
         op = action["op"]
         time.sleep(pacer.before(action))
+        if guard and op in MOUSE_OPS | KEYBOARD_OPS:
+            ensure_foreground(guard)  # raises GuardError: never type into another window
         entry = {"i": i, "op": op, "t_start": now()}
 
         if op == "launch":
@@ -157,10 +161,18 @@ def main() -> None:
     ap.add_argument("--pace", choices=["klm", "fast"], default="klm")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--countdown", type=int, default=5)
+    ap.add_argument("--window", default=None,
+                    help="exact title of the window that must be in front for every input action")
     args = ap.parse_args()
 
-    args.out.mkdir(parents=True, exist_ok=True)
     trace = json.loads(args.trace.read_text(encoding="utf-8"))
+    for a in trace:
+        if a["op"] == "type":
+            try:
+                check_text(a["text"])
+            except GuardError as e:
+                raise SystemExit(f"ERROR en la traza: {e}") from None
+    args.out.mkdir(parents=True, exist_ok=True)
     # Placeholder for a scratch file inside the run folder (never a user file)
     scratch = args.out / "prueba-humo.txt"
     scratch.touch()
@@ -175,7 +187,10 @@ def main() -> None:
     for s in range(args.countdown, 0, -1):
         print(f"Empieza en {s} s (ratón a una esquina para abortar)...")
         time.sleep(1)
-    run(trace, args.out, args.pace, args.seed)
+    try:
+        run(trace, args.out, args.pace, args.seed, args.window)
+    except GuardError as e:
+        raise SystemExit(f"ERROR: {e}") from None
     print("Hecho. Detén la grabación en SnapProcess.")
 
 
