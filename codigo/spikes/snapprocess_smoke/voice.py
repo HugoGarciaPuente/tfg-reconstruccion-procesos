@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import subprocess
 import tempfile
+import threading
 import time
 import wave
 import winsound
@@ -47,20 +48,52 @@ def duration(wav: Path) -> float:
 
 
 class Speaker:
-    """Plays one phrase at a time without blocking; waits if the previous one is still playing."""
+    """Plays one phrase at a time without blocking; waits if the previous one is still playing.
 
-    def __init__(self) -> None:
+    Without ``device`` the phrase goes to the default output (winsound). With a
+    device name (e.g. "CABLE Input" of VB-CABLE) it goes only to that device,
+    through sounddevice, so it reaches the microphone of the Sandbox cleanly.
+    """
+
+    def __init__(self, device: str | None = None) -> None:
         self.busy_until = 0.0
+        self.device = None
+        self._thread: threading.Thread | None = None
+        if device:
+            import sounddevice as sd  # optional dependency, only for a chosen device
+
+            self._sd = sd
+            outputs = [(i, d["name"]) for i, d in enumerate(sd.query_devices()) if d["max_output_channels"] > 0
+                       and sd.query_hostapis(d["hostapi"])["name"] == "Windows WASAPI"]
+            matches = [i for i, name in outputs if device.lower() in name.lower()]
+            if not matches:
+                raise RuntimeError(f"No hay ninguna salida de audio «{device}»: {[n for _, n in outputs]}")
+            self.device = matches[0]
 
     def wait(self) -> float:
-        """Wait for the previous phrase (PlaySound would cut it); return the seconds waited."""
+        """Wait for the previous phrase (it would be cut); return the seconds waited."""
         waited = max(0.0, self.busy_until - time.time())
         time.sleep(waited)
+        if self._thread:
+            self._thread.join()
         return waited
 
     def play(self, wav: Path, seconds: float) -> None:
-        winsound.PlaySound(str(wav), winsound.SND_FILENAME | winsound.SND_ASYNC)
+        if self.device is None:
+            winsound.PlaySound(str(wav), winsound.SND_FILENAME | winsound.SND_ASYNC)
+        else:
+            self._thread = threading.Thread(target=self._play_device, args=(wav,), daemon=True)
+            self._thread.start()
         self.busy_until = time.time() + seconds
 
+    def _play_device(self, wav: Path) -> None:
+        with wave.open(str(wav)) as w:
+            data = w.readframes(w.getnframes())
+            rate, channels = w.getframerate(), w.getnchannels()
+        # auto_convert: WASAPI resamples the voice (22 kHz) to the device rate (48 kHz)
+        with self._sd.RawOutputStream(samplerate=rate, channels=channels, dtype="int16", device=self.device,
+                                      extra_settings=self._sd.WasapiSettings(auto_convert=True)) as s:
+            s.write(data)
+
     def finish(self) -> None:
-        time.sleep(max(0.0, self.busy_until - time.time()))
+        self.wait()

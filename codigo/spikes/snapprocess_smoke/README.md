@@ -20,7 +20,7 @@ El entorno aislado está en [`../sandbox/`](../sandbox/).
 ```powershell
 # entorno (una vez)
 python -m venv codigo/.venv
-codigo/.venv/Scripts/python -m pip install pyautogui
+codigo/.venv/Scripts/python -m pip install pyautogui av sounddevice   # av y sounddevice solo para la voz
 
 # 1. Abrir el Sandbox (ver ../sandbox/README.md), maximizarlo e iniciar la grabación en SnapProcess dentro
 # 2. Lanzar el reproductor (mover el ratón a una esquina lo aborta)
