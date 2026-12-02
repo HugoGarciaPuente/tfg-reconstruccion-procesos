@@ -1,31 +1,30 @@
-# Prueba de humo: ¿SnapProcess registra al agente? (#3)
+# Reproductor y control de calidad de las grabaciones (#3, #4)
 
-Código desechable para la prueba de humo. El reproductor definitivo del banco de pruebas se escribirá en el paquete de `codigo/` a partir de lo que se aprenda aquí.
+Código provisional. El reproductor definitivo del banco de pruebas se escribirá en el paquete de `codigo/` a partir de lo que se aprenda aquí. El protocolo de grabación está decidido en [ADR-001](../../../gestion/decisiones/ADR-001-ejecutor-de-guiones.md): el agente prepara la traza de cada guion y el reproductor graba la sesión dentro de Windows Sandbox.
 
 | Fichero | Qué hace |
 | --- | --- |
-| `replay.py` | Ejecuta una traza de acciones con entrada real del sistema (pyautogui, tecla a tecla) y tiempos del modelo KLM con semilla. Guarda la referencia en `acciones.jsonl` |
-| `trace_notepad.json` | Traza de prueba: Bloc de notas (clic, escritura, atajos, clic derecho, doble clic, rueda) y Calculadora. Es la de la primera prueba de humo; con la comprobación de texto actual se rechaza por el `*` |
-| `trace_sandbox.json` | Traza del formulario de facturas dentro de Windows Sandbox (ventana maximizada; posiciones calibradas a 1920×1080) |
-| `common.py` | Protecciones comunes: la ventana objetivo debe estar delante antes de cada acción y el texto solo puede llevar caracteres que pyautogui escribe bien con el teclado español |
+| `replay.py` | Ejecuta una traza con entrada real del sistema (pyautogui, tecla a tecla) y tiempos del modelo KLM con semilla. Guarda la referencia en `acciones.jsonl` |
+| `act.py` | Herramienta para preparar trazas paso a paso: `shot` hace una captura y cada orden prueba una acción, que queda anotada en `acciones.jsonl` |
 | `compare.py` | Cruza `acciones.jsonl` con el `session.json` de SnapProcess y genera un informe en Markdown |
-| `act.py` | Ejecutor para un agente LLM: el agente mira (`shot`) y decide; `act.py` hace cada acción con pyautogui y la anota en `acciones.jsonl` |
-| `prompt_haiku.md` | Prompt del agente ejecutor (Haiku) para rellenar el formulario de prueba dentro de Windows Sandbox |
+| `common.py` | Protecciones comunes: la ventana objetivo debe estar delante antes de cada acción, y el texto solo puede llevar caracteres que pyautogui escribe bien con el teclado español |
+| `trace_sandbox.json` | Traza del formulario de facturas dentro de Windows Sandbox (ventana maximizada; posiciones calibradas a 1920×1080) |
 
-El entorno aislado para grabar está en [`../sandbox/`](../sandbox/).
+El entorno aislado está en [`../sandbox/`](../sandbox/).
 
-## Cómo se ejecuta
+## Cómo se graba una sesión
 
 ```powershell
 # entorno (una vez)
 python -m venv codigo/.venv
 codigo/.venv/Scripts/python -m pip install pyautogui
 
-# 1. Iniciar la grabación en SnapProcess (sin micrófono)
+# 1. Abrir el Sandbox (ver ../sandbox/README.md), maximizarlo e iniciar la grabación en SnapProcess dentro
 # 2. Lanzar el reproductor (mover el ratón a una esquina lo aborta)
-codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/replay.py codigo/spikes/snapprocess_smoke/trace_notepad.json --out banco/sesiones/<fecha>-humo-klm --pace klm --seed 1
-# 3. Detener la grabación y comparar con la sesión de Documentos/SnapProcess/Recuperables/<sesión>
-codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/compare.py banco/sesiones/<fecha>-humo-klm/acciones.jsonl <carpeta de la sesión> --report banco/resultados/<fecha>-prueba-humo/informe-klm.md
+codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/replay.py codigo/spikes/snapprocess_smoke/trace_sandbox.json --out banco/sesiones/<sesión> --pace klm --seed 1 --window "Windows Sandbox"
+# 3. Detener y guardar la grabación; queda en banco/sesiones/sandbox/SnapProcess/Recuperables/<grabación>
+# 4. Control de calidad
+codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/compare.py banco/sesiones/<sesión>/acciones.jsonl banco/sesiones/sandbox/SnapProcess/Recuperables/<grabación> --offset 0 40 --report banco/resultados/<fecha>-<prueba>/informe.md
 ```
 
-Se ejecuta dos veces: con `--pace klm` (ritmo humano) y con `--pace fast` (sin pausas, para ver si SnapProcess pierde eventos: contador `Dropped`).
+La sesión vale si todas las acciones aparecen registradas (salvo `Ctrl+A`, que SnapProcess no registra), el error de los clics es de 0 px y `Dropped` es 0.

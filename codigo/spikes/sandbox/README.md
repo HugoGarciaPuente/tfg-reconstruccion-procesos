@@ -29,7 +29,7 @@ Después:
 
 1. Maximizar la ventana «Windows Sandbox»; las posiciones de `trace_sandbox.json` están calibradas así a 1920×1080.
 2. Dentro del Sandbox, iniciar la grabación en SnapProcess. Se guarda en `banco/sesiones/sandbox/SnapProcess/Recuperables/`.
-3. Ejecutar el reproductor o el agente desde el anfitrión con la protección de ventana (`--window "Windows Sandbox"`; en `act.py` viene activada por defecto).
+3. Ejecutar el reproductor desde el anfitrión con la protección de ventana (`--window "Windows Sandbox"`; en `act.py` viene activada por defecto).
 4. Al comparar, usar `compare.py --offset 0 40`. Las coordenadas grabadas empiezan debajo de la barra de título de la ventana.
 
 **Comprobado el 2026-12-02:** la entrada que el anfitrión envía a la ventana del Sandbox llega dentro sin la marca de entrada inyectada, y SnapProcess registra también el teclado (escritura y atajos). Resultados en `banco/resultados/2026-12-02-prueba-humo/informe.md`.

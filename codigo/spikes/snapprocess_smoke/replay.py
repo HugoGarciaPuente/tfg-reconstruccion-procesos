@@ -16,7 +16,8 @@ Every executed action is logged to ``acciones.jsonl`` (ground truth) with its
 start and end timestamps, so it can be compared with what SnapProcess recorded.
 
 Usage:
-    python replay.py trace_notepad.json --out <run_dir> [--pace klm|fast] [--seed 1]
+    python replay.py trace_sandbox.json --out <run_dir> [--pace klm|fast] [--seed 1]
+        [--window "Windows Sandbox"]
 
 Safety: moving the mouse to a screen corner aborts the run (pyautogui failsafe).
 """
@@ -27,7 +28,6 @@ import argparse
 import ctypes
 import json
 import random
-import subprocess
 import time
 from datetime import datetime
 from pathlib import Path
@@ -104,12 +104,7 @@ def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None) -
             ensure_foreground(guard)  # raises GuardError: never type into another window
         entry = {"i": i, "op": op, "t_start": now()}
 
-        if op == "launch":
-            subprocess.Popen(action["cmd"])
-            window = find_window(action["window"])
-            time.sleep(action.get("settle", 1.5))
-            entry["window"] = window.title
-        elif op == "focus":
+        if op == "focus":
             # SetForegroundWindow: not a mouse/keyboard event, SnapProcess should not log it
             window = find_window(action["window"])
             try:
@@ -173,12 +168,6 @@ def main() -> None:
             except GuardError as e:
                 raise SystemExit(f"ERROR en la traza: {e}") from None
     args.out.mkdir(parents=True, exist_ok=True)
-    # Placeholder for a scratch file inside the run folder (never a user file)
-    scratch = args.out / "prueba-humo.txt"
-    scratch.touch()
-    for a in trace:
-        if a["op"] == "launch":
-            a["cmd"] = [str(scratch) if c == "{scratch}" else c for c in a["cmd"]]
 
     meta = {"trace": args.trace.name, "pace": args.pace, "seed": args.seed,
             "screen": list(pyautogui.size()), "started": now()}

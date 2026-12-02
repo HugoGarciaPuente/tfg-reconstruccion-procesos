@@ -1,31 +1,27 @@
-"""Executor for an LLM agent: the agent looks and decides, this script acts.
+"""Step-by-step tool to prepare and try out traces before recording.
 
-The agent (e.g. Claude Haiku in a Claude Code session) never touches the mouse or
-keyboard itself. It calls this script once per action:
+The agent that writes a trace (Claude Code) looks at the screen and tries each
+action once with this script, then writes the trace that ``replay.py`` records:
 
     python act.py --out <run_dir> shot
     python act.py --out <run_dir> --step 2 click 640 360
     python act.py --out <run_dir> --step 3 type "Factura 12345 importe 250,00"
     python act.py --out <run_dir> --step 4 hotkey ctrl a
 
-Why:
-- Input goes through pyautogui (SendInput), key by key, never the clipboard.
-  The desktop-control tool of the agent app sent shortcuts unreliably (a stray
-  Ctrl+O opened an "Open" dialog twice).
-- Each action is timed inside this process and appended to ``acciones.jsonl``
-  (same format as ``replay.py``), so ``compare.py`` works unchanged and the agent
-  does not have to measure anything.
-- ``shot`` saves a screenshot downscaled to a fixed width; the agent reads it
-  and gives coordinates in that image. This script scales them back to physical
-  pixels, so the agent never converts coordinates.
+- Input goes through pyautogui (SendInput), key by key, never the clipboard,
+  exactly like ``replay.py``.
+- Each action is timed and appended to ``acciones.jsonl`` (same format as
+  ``replay.py``), so a trial run can be checked with ``compare.py``.
+- ``shot`` saves a screenshot downscaled to a fixed width; coordinates are given
+  in that image and scaled back to physical pixels here.
 
 - Before every action (and every ``shot``) the target window, "Windows Sandbox"
   by default, is brought to the front; if it does not stay in front the script
   refuses to act (``--window ""`` disables the guard).
 
 Typing speed follows the Keystroke-Level Model (0.28 s per key with seeded
-jitter) so typing bursts look human; the agent's thinking time between actions
-is NOT removed and shows up in the recording as pauses.
+jitter). Sessions for the benchmark are recorded with ``replay.py``, not with
+this script: the time spent deciding between calls would show up as pauses.
 """
 
 from __future__ import annotations
@@ -34,7 +30,6 @@ import argparse
 import ctypes
 import json
 import random
-import subprocess
 import time
 from datetime import datetime
 from pathlib import Path
@@ -98,8 +93,6 @@ def main() -> None:
     p.add_argument("keys", nargs="+")
     p = sub.add_parser("key")
     p.add_argument("key")
-    p = sub.add_parser("launch")
-    p.add_argument("cmd", nargs="+")
     args = ap.parse_args()
 
     try:
@@ -139,9 +132,6 @@ def main() -> None:
     elif args.op == "key":
         pyautogui.press(args.key)
         entry["keys"] = args.key
-    elif args.op == "launch":
-        subprocess.Popen(args.cmd)
-        entry["cmd"] = " ".join(args.cmd)
     entry["t_end"] = now()
     with (args.out / "acciones.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
