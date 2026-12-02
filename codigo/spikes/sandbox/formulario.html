@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registro de facturas</title>
+<style>
+  body { font-family: Segoe UI, sans-serif; margin: 40px; background: #f4f6f8; color: #1f2937; }
+  h1 { font-size: 24px; margin: 0 0 24px; }
+  form { background: #fff; border: 1px solid #d5dce6; border-radius: 8px; padding: 24px; max-width: 640px; }
+  label { display: block; margin-top: 16px; font-weight: 600; }
+  input, select, textarea { width: 100%; box-sizing: border-box; font-size: 16px; padding: 8px; margin-top: 4px; }
+  textarea { height: 140px; }
+  button { margin-top: 24px; font-size: 16px; padding: 10px 24px; }
+  #resultado { margin-top: 16px; font-weight: 600; }
+  .relleno { height: 600px; }
+</style>
+</head>
+<body>
+<h1>Registro de facturas</h1>
+<form id="f" onsubmit="event.preventDefault(); document.getElementById('resultado').textContent = 'Factura ' + numero.value + ' registrada (' + importe.value + ' €)';">
+  <label for="numero">Número de factura</label>
+  <input id="numero" name="numero" autocomplete="off">
+  <label for="cliente">Cliente</label>
+  <select id="cliente" name="cliente">
+    <option>Selecciona un cliente</option>
+    <option>Construcciones Atlántico</option>
+    <option>Distribuciones Miño</option>
+    <option>Talleres Ría</option>
+  </select>
+  <label for="importe">Importe (€)</label>
+  <input id="importe" name="importe" autocomplete="off">
+  <label for="notas">Notas</label>
+  <textarea id="notas" name="notas"></textarea>
+  <button type="submit">Registrar</button>
+  <div id="resultado"></div>
+</form>
+<div class="relleno"></div>
+</body>
+</html>
