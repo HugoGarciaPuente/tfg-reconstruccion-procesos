@@ -42,6 +42,7 @@ def compatible(action: dict, step: dict) -> bool:
     return op == "key" and event_type == "TypingBurst"
 # Window around each action in which a SnapProcess step is attributed to it (seconds)
 BEFORE, AFTER = 0.3, 1.0
+TYPE_TAIL = 0.3  # s: a burst starting this close to the end of a type action is not part of it
 
 
 def ts(s: str) -> float:
@@ -112,6 +113,16 @@ def main() -> None:
             hits = [i for i in hits if abs(steps[i]["X"] - a["x"]) + abs(steps[i]["Y"] - a["y"]) <= 5
                     and steps[i].get("Button") == button]
             hits = hits[: 2 if a["op"] == "double_click" else 1]
+        elif a["op"] == "type":
+            # The first burst always belongs to this action; a later one only if it starts well
+            # before the action ends (a pause inside the text). A burst starting at the very end
+            # is the next action's typing, stamped a few ms early by SnapProcess's clock.
+            bursts = [i for i in hits if steps[i]["EventType"] == "TypingBurst"]
+            hits = bursts[:1] + [i for i in bursts[1:] if steps[i]["_t"] <= t1 - TYPE_TAIL]
+        elif a["op"] == "key":
+            # A single key is one step: its Hotkey if SnapProcess logged one, else one burst
+            hotkeys = [i for i in hits if steps[i]["EventType"] == "Hotkey"]
+            hits = hotkeys[:1] or hits[:1]
         used.update(hits)
         label = a["op"] + (f" {a['keys']}" if "keys" in a else "") + (f" ({a['x']},{a['y']})" if "x" in a else "")
         if a["op"] == "type":
