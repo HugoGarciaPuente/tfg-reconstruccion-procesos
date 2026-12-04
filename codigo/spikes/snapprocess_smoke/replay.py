@@ -38,7 +38,6 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 
 import pyautogui  # noqa: E402
 import pygetwindow  # noqa: E402
-
 from common import GuardError, check_text, ensure_foreground  # noqa: E402
 from voice import DEFAULT_VOICE, Speaker, synthesize  # noqa: E402
 
@@ -94,8 +93,7 @@ def target_point(action: dict, window) -> tuple[int, int]:
     return int(window.left + rx * window.width), int(window.top + ry * window.height)
 
 
-def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None,
-        audio_device: str | None = None) -> None:
+def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None, audio_device: str | None = None) -> None:
     pacer = Pacer(pace, seed)
     log = (out / "acciones.jsonl").open("w", encoding="utf-8")
     window = None
@@ -120,8 +118,9 @@ def run(trace: list[dict], out: Path, pace: str, seed: int, guard: str | None,
             x, y = target_point(action, window)
             pyautogui.moveTo(x, y, duration=pacer.t("P"), tween=pyautogui.easeOutQuad)
             entry["t_start"] = now()  # the click itself, not the pointing
-            {"click": pyautogui.click, "double_click": pyautogui.doubleClick,
-             "right_click": pyautogui.rightClick}[op](x, y)
+            {"click": pyautogui.click, "double_click": pyautogui.doubleClick, "right_click": pyautogui.rightClick}[op](
+                x, y
+            )
             entry.update(x=x, y=y)
         elif op == "scroll":
             x, y = target_point(action, window)
@@ -166,10 +165,14 @@ def main() -> None:
     ap.add_argument("--pace", choices=["klm", "fast"], default="klm")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--countdown", type=int, default=5)
-    ap.add_argument("--window", default=None,
-                    help="exact title of the window that must be in front for every input action")
-    ap.add_argument("--audio-device", default=None,
-                    help='output for the narration, e.g. "CABLE Input" (default: speakers; needs sounddevice)')
+    ap.add_argument(
+        "--window", default=None, help="exact title of the window that must be in front for every input action"
+    )
+    ap.add_argument(
+        "--audio-device",
+        default=None,
+        help='output for the narration, e.g. "CABLE Input" (default: speakers; needs sounddevice)',
+    )
     args = ap.parse_args()
 
     trace = json.loads(args.trace.read_text(encoding="utf-8"))
@@ -188,8 +191,13 @@ def main() -> None:
         a["wav"], a["seconds"] = str(wav), synthesize(a["text"], wav, a.get("voice", DEFAULT_VOICE))
         print(f"Voz {n}/{len(phrases)}: {a['seconds']:.1f} s  {a['text']}")
 
-    meta = {"trace": args.trace.name, "pace": args.pace, "seed": args.seed,
-            "screen": list(pyautogui.size()), "started": now()}
+    meta = {
+        "trace": args.trace.name,
+        "pace": args.pace,
+        "seed": args.seed,
+        "screen": list(pyautogui.size()),
+        "started": now(),
+    }
     (args.out / "replay-meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     for s in range(args.countdown, 0, -1):

@@ -37,8 +37,22 @@ def synthesize(text: str, wav: Path, voice: str = DEFAULT_VOICE, rate: int = 0) 
         script, txt = Path(tmp) / "tts.ps1", Path(tmp) / "text.txt"
         script.write_text(_PS, encoding="utf-8-sig")
         txt.write_text(text, encoding="utf-8")
-        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
-                        voice, str(rate), str(wav.resolve()), str(txt)], check=True, capture_output=True)
+        subprocess.run(
+            [
+                "powershell",
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                str(script),
+                voice,
+                str(rate),
+                str(wav.resolve()),
+                str(txt),
+            ],
+            check=True,
+            capture_output=True,
+        )
     return duration(wav)
 
 
@@ -63,8 +77,11 @@ class Speaker:
             import sounddevice as sd  # optional dependency, only for a chosen device
 
             self._sd = sd
-            outputs = [(i, d["name"]) for i, d in enumerate(sd.query_devices()) if d["max_output_channels"] > 0
-                       and sd.query_hostapis(d["hostapi"])["name"] == "Windows WASAPI"]
+            outputs = [
+                (i, d["name"])
+                for i, d in enumerate(sd.query_devices())
+                if d["max_output_channels"] > 0 and sd.query_hostapis(d["hostapi"])["name"] == "Windows WASAPI"
+            ]
             matches = [i for i, name in outputs if device.lower() in name.lower()]
             if not matches:
                 raise RuntimeError(f"No hay ninguna salida de audio «{device}»: {[n for _, n in outputs]}")
@@ -91,8 +108,13 @@ class Speaker:
             data = w.readframes(w.getnframes())
             rate, channels = w.getframerate(), w.getnchannels()
         # auto_convert: WASAPI resamples the voice (22 kHz) to the device rate (48 kHz)
-        with self._sd.RawOutputStream(samplerate=rate, channels=channels, dtype="int16", device=self.device,
-                                      extra_settings=self._sd.WasapiSettings(auto_convert=True)) as s:
+        with self._sd.RawOutputStream(
+            samplerate=rate,
+            channels=channels,
+            dtype="int16",
+            device=self.device,
+            extra_settings=self._sd.WasapiSettings(auto_convert=True),
+        ) as s:
             s.write(data)
 
     def finish(self) -> None:

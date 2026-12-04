@@ -37,7 +37,6 @@ from pathlib import Path
 ctypes.windll.shcore.SetProcessDpiAwareness(2)  # physical pixels, like SnapProcess
 
 import pyautogui  # noqa: E402
-
 from common import GuardError, check_text, ensure_foreground  # noqa: E402
 
 pyautogui.FAILSAFE = True
@@ -75,8 +74,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, required=True, help="run folder (acciones.jsonl, shots)")
     ap.add_argument("--step", type=int, default=0, help="step number of the script")
-    ap.add_argument("--window", default="Windows Sandbox",
-                    help='exact title of the window that must be in front ("" = no guard)')
+    ap.add_argument(
+        "--window", default="Windows Sandbox", help='exact title of the window that must be in front ("" = no guard)'
+    )
     sub = ap.add_subparsers(dest="op", required=True)
     sub.add_parser("shot")
     for name in ("click", "double_click", "right_click"):
@@ -117,8 +117,9 @@ def main() -> None:
             pyautogui.scroll(args.amount, x, y)
             entry["amount"] = args.amount
         else:
-            {"click": pyautogui.click, "double_click": pyautogui.doubleClick,
-             "right_click": pyautogui.rightClick}[args.op](x, y)
+            {"click": pyautogui.click, "double_click": pyautogui.doubleClick, "right_click": pyautogui.rightClick}[
+                args.op
+            ](x, y)
         entry.update(x=x, y=y)
     elif args.op == "type":
         rng = random.Random(len(args.text))

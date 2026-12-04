@@ -12,7 +12,7 @@ Código provisional. El reproductor definitivo del banco de pruebas se escribir�
 | `trace_sandbox_voz.json` | La misma traza con cinco frases de narración (orden `say`) |
 | `trace_apps.json` | Proceso corto entre aplicaciones: abrir el correo de la factura en Thunderbird, registrarla en el formulario de Edge y anotarla en Calc (Sandbox con `-Aplicaciones`) |
 | `voice.py` | Sintetiza las frases con una voz de Windows y las reproduce sin detener las acciones (#13) |
-| `audio_check.py` | Busca cada frase en el `audio.m4a` de SnapProcess y mide su desfase respecto a `Audio.Started` (necesita PyAV: `pip install av`) |
+| `audio_check.py` | Busca cada frase en el `audio.m4a` de SnapProcess y mide su desfase respecto a `Audio.Started` (usa PyAV) |
 
 El entorno aislado está en [`../sandbox/`](../sandbox/).
 
@@ -20,8 +20,7 @@ El entorno aislado está en [`../sandbox/`](../sandbox/).
 
 ```powershell
 # entorno (una vez)
-python -m venv codigo/.venv
-codigo/.venv/Scripts/python -m pip install pyautogui av sounddevice   # av y sounddevice solo para la voz
+cd codigo && uv sync && cd ..   # crea codigo/.venv con las dependencias de los spikes (grupo «spikes»)
 
 # 1. Abrir el Sandbox (ver ../sandbox/README.md), maximizarlo e iniciar la grabación en SnapProcess dentro
 # 2. Lanzar el reproductor (mover el ratón a una esquina lo aborta)
