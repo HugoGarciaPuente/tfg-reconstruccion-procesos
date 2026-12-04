@@ -19,6 +19,8 @@ Formato:
 - **Hecho (aplicaciones preinstaladas):** LibreOffice y Thunderbird preparados una vez (`-Preparar`) y ejecutados desde `herramientas/apps/`; el Sandbox está listo en 38 s. Incidencias resueltas: runtime de Visual C++ junto a LibreOffice, memoria del Sandbox de vuelta a 4 GB y cierre con `wsb stop`.
 - **Decisión (ADR-003, #5):** mini-ERP web como núcleo; Calc y Thunderbird en pocos pasos; aplicaciones preinstaladas. El mini-ERP pasa a #16 (Sprint 1), después de elegir los procesos (#7, Sprint 1); la plantilla de la memoria (#6) pasa al Sprint 2.
 - **Siguiente:** crear el proyecto Python en `codigo/` y un primer tramo del pipeline sobre las sesiones de prueba que ya hay; avisar a los tutores (control equivocado, `Ctrl+A`, `Audio.Started`).
+- **Hecho (#18):** proyecto Python en `codigo/` (paquete `snap2bpmn`, uv, ruff, pytest; las dependencias de los spikes en el mismo entorno). ADR-004: la fase 1 lee `session.json` tal como lo escribe SnapProcess, y la línea temporal propia se construye en la fase 2. Ingesta de la fase 1, probada con una sesión sintética y con las 11 sesiones grabadas, que en local suman 25 carpetas y zips (42 pruebas en verde).
+- **Siguiente (pipeline):** servicio que vigila la carpeta de SnapProcess (fase 1) y línea temporal de eventos (fase 2).
 - **Bloqueos:** ninguno.
 
 ## 2026-12-02

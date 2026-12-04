@@ -14,7 +14,7 @@ SnapProcess deja cada sesión en una carpeta o en un zip con estos ficheros:
 - las capturas en `screenshots/`;
 - `audio.m4a`, si se grabó voz. En ese caso, `session.json` tiene un bloque `Audio` con el fichero y la hora de inicio y fin de la pista.
 
-Las 16 sesiones grabadas hasta el 2026-12-04 son todas de la versión 4 y tienen los mismos 26 campos por paso.
+Las 11 sesiones completas grabadas hasta el 2026-12-04 son todas de la versión 4 y tienen los mismos 26 campos por paso (el manifiesto tiene 12; la que falta es una prueba interrumpida sin `session.json`).
 
 El formato tiene rarezas que afectan a las fases siguientes:
 

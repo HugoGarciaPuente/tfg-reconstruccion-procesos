@@ -6,7 +6,7 @@ Estructura prevista del paquete:
 
 | Módulo | Fase del concepto |
 | --- | --- |
-| `ingest/` | Fase 1 · Captura y envío (servicio que vigila la carpeta de SnapProcess) |
+| `ingest/` | Fase 1 · Captura y envío. Ya existe la lectura de sesiones en el formato de SnapProcess (ADR-004); falta el servicio que vigila la carpeta de SnapProcess |
 | `preparation/` | Fase 2 · Preparación (línea temporal única, ruido, secretos) |
 | `interpretation/` | Fase 3 · Interpretación por tipo de entrada (`events/`, `image/`, `voice/`) |
 | `reconstruction/` | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
