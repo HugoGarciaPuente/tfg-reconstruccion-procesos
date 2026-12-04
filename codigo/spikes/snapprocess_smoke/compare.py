@@ -40,6 +40,8 @@ def compatible(action: dict, step: dict) -> bool:
         # SnapProcess stores the shortcut in "Button", e.g. "Ctrl+C" or "Esc"
         return (step.get("Button") or "").lower() == action["keys"].lower()
     return op == "key" and event_type == "TypingBurst"
+
+
 # Window around each action in which a SnapProcess step is attributed to it (seconds)
 BEFORE, AFTER = 0.3, 1.0
 TYPE_TAIL = 0.3  # s: a burst starting this close to the end of a type action is not part of it
@@ -68,8 +70,10 @@ def describe(step: dict) -> str:
     if step.get("DurationMilliseconds"):
         extra += f" {step['DurationMilliseconds'] / 1000:.2f}s"
     shot = "[captura]" if step.get("Screenshot") else ""
-    return (f"{step['EventType']} ({extra.strip()}) inj={step.get('InputInjected')} "
-            f"({step.get('X')},{step.get('Y')}) {ctrl.replace('ControlType.', '')} {shot}").strip()
+    return (
+        f"{step['EventType']} ({extra.strip()}) inj={step.get('InputInjected')} "
+        f"({step.get('X')},{step.get('Y')}) {ctrl.replace('ControlType.', '')} {shot}"
+    ).strip()
 
 
 def main() -> None:
@@ -77,8 +81,14 @@ def main() -> None:
     ap.add_argument("actions", type=Path)
     ap.add_argument("session", type=Path)
     ap.add_argument("--report", type=Path)
-    ap.add_argument("--offset", type=int, nargs=2, default=[0, 0], metavar=("DX", "DY"),
-                    help="origin of the recorded screen in host pixels (Windows Sandbox: 0 40)")
+    ap.add_argument(
+        "--offset",
+        type=int,
+        nargs=2,
+        default=[0, 0],
+        metavar=("DX", "DY"),
+        help="origin of the recorded screen in host pixels (Windows Sandbox: 0 40)",
+    )
     args = ap.parse_args()
 
     actions = [json.loads(line) for line in args.actions.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -91,13 +101,15 @@ def main() -> None:
         s["_t"] = ts(s["Timestamp"])
     used: set[int] = set()
 
-    out = ["# Prueba de humo: reproductor vs. SnapProcess", "",
-           f"- Fuente SnapProcess: `{source}`"]
+    out = ["# Prueba de humo: reproductor vs. SnapProcess", "", f"- Fuente SnapProcess: `{source}`"]
     if dx or dy:
         out.append(f"- Coordenadas del reproductor desplazadas ({-dx}, {-dy}) px al marco de la pantalla grabada")
     out += [f"- {k}: `{json.dumps(v, ensure_ascii=False)}`" for k, v in meta.items()]
-    out += ["", "| # | Acción del reproductor | Duración real | Pasos de SnapProcess en su ventana |",
-            "| --- | --- | --- | --- |"]
+    out += [
+        "",
+        "| # | Acción del reproductor | Duración real | Pasos de SnapProcess en su ventana |",
+        "| --- | --- | --- | --- |",
+    ]
 
     coord_err, typing = [], []
     missing = []
@@ -105,13 +117,19 @@ def main() -> None:
         if a["op"] not in INPUT_OPS:
             continue
         t0, t1 = ts(a["t_start"]), ts(a["t_end"])
-        hits = [i for i, s in enumerate(steps) if i not in used and t0 - BEFORE <= s["_t"] <= t1 + AFTER
-                and compatible(a, s)]
+        hits = [
+            i
+            for i, s in enumerate(steps)
+            if i not in used and t0 - BEFORE <= s["_t"] <= t1 + AFTER and compatible(a, s)
+        ]
         if a["op"] in {"click", "double_click", "right_click"}:
             # Match by position and button, one step per click (two for a double click)
             button = "Derecho" if a["op"] == "right_click" else "Izquierdo"
-            hits = [i for i in hits if abs(steps[i]["X"] - a["x"]) + abs(steps[i]["Y"] - a["y"]) <= 5
-                    and steps[i].get("Button") == button]
+            hits = [
+                i
+                for i in hits
+                if abs(steps[i]["X"] - a["x"]) + abs(steps[i]["Y"] - a["y"]) <= 5 and steps[i].get("Button") == button
+            ]
             hits = hits[: 2 if a["op"] == "double_click" else 1]
         elif a["op"] == "type":
             # The first burst always belongs to this action; a later one only if it starts well
@@ -139,14 +157,18 @@ def main() -> None:
                 typing.append((t1 - t0, s["DurationMilliseconds"] / 1000))
 
     other = [s for i, s in enumerate(steps) if i not in used]
-    out += ["", "## Resumen", "",
-            f"- Pasos registrados por SnapProcess: {len(steps)} → {dict(Counter(s['EventType'] for s in steps))}",
-            f"- `InputInjected`: {dict(Counter(s.get('InputInjected') for s in steps))}",
-            f"- Acciones de entrada sin ningún paso registrado: {missing or 'ninguna'}",
-            f"- Error de coordenadas en clics (|dx|+|dy| px): {coord_err or 'sin datos'}",
-            f"- Ráfagas de escritura (duración real s, duración SnapProcess s): {typing or 'sin datos'}",
-            f"- Pasos con captura: {sum(bool(s.get('Screenshot')) for s in steps)} de {len(steps)}",
-            f"- Pasos fuera de las ventanas de las acciones: {[describe(s) for s in other] or 'ninguno'}"]
+    out += [
+        "",
+        "## Resumen",
+        "",
+        f"- Pasos registrados por SnapProcess: {len(steps)} → {dict(Counter(s['EventType'] for s in steps))}",
+        f"- `InputInjected`: {dict(Counter(s.get('InputInjected') for s in steps))}",
+        f"- Acciones de entrada sin ningún paso registrado: {missing or 'ninguna'}",
+        f"- Error de coordenadas en clics (|dx|+|dy| px): {coord_err or 'sin datos'}",
+        f"- Ráfagas de escritura (duración real s, duración SnapProcess s): {typing or 'sin datos'}",
+        f"- Pasos con captura: {sum(bool(s.get('Screenshot')) for s in steps)} de {len(steps)}",
+        f"- Pasos fuera de las ventanas de las acciones: {[describe(s) for s in other] or 'ninguno'}",
+    ]
     text = "\n".join(out) + "\n"
     sys.stdout.reconfigure(encoding="utf-8")
     print(text)

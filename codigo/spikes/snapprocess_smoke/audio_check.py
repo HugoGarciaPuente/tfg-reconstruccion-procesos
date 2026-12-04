@@ -22,7 +22,6 @@ from array import array
 from pathlib import Path
 
 import av
-
 from compare import ts
 
 FRAME_S = 0.010  # envelope resolution
@@ -31,7 +30,7 @@ SEARCH_S = 6.0  # search window around the expected position
 
 def envelope(samples: array, rate: int) -> list[float]:
     n = int(rate * FRAME_S)
-    return [math.sqrt(sum(x * x for x in samples[i:i + n]) / n) for i in range(0, len(samples) - n + 1, n)]
+    return [math.sqrt(sum(x * x for x in samples[i : i + n]) / n) for i in range(0, len(samples) - n + 1, n)]
 
 
 def read_m4a(path: Path) -> tuple[array, int]:
@@ -58,7 +57,7 @@ def read_wav(path: Path, rate: int) -> list[float]:
 def ncc(a: list[float], b: list[float]) -> float:
     """Normalized cross-correlation of two equal-length sequences."""
     ma, mb = sum(a) / len(a), sum(b) / len(b)
-    num = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    num = sum((x - ma) * (y - mb) for x, y in zip(a, b, strict=True))
     den = math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
     return num / den if den else 0.0
 
@@ -78,16 +77,25 @@ def main() -> None:
     rec = envelope(samples, rate)
     track_s = len(samples) / rate
 
-    says = [json.loads(line) for line in args.actions.read_text(encoding="utf-8").splitlines()
-            if line.strip() and json.loads(line)["op"] == "say"]
+    says = [
+        json.loads(line)
+        for line in args.actions.read_text(encoding="utf-8").splitlines()
+        if line.strip() and json.loads(line)["op"] == "say"
+    ]
     rows, speech = [], []
     for s in says:
         ref = read_wav(args.actions.parent / "voz" / s["wav"], rate)
         expected = ts(s["t_start"]) - a_start
         e0 = round(expected / FRAME_S)
         lags = range(-round(SEARCH_S / FRAME_S), round(SEARCH_S / FRAME_S) + 1)
-        best = max(((ncc(ref, rec[e0 + k:e0 + k + len(ref)]), k) for k in lags
-                    if 0 <= e0 + k and e0 + k + len(ref) <= len(rec)), default=(0.0, 0))
+        best = max(
+            (
+                (ncc(ref, rec[e0 + k : e0 + k + len(ref)]), k)
+                for k in lags
+                if 0 <= e0 + k and e0 + k + len(ref) <= len(rec)
+            ),
+            default=(0.0, 0),
+        )
         score, lag = best
         found = e0 + lag
         speech.append((found, found + len(ref)))
@@ -99,12 +107,16 @@ def main() -> None:
     power = lambda xs: sum(x * x for x in xs) / max(len(xs), 1)  # noqa: E731
     snr = 10 * math.log10(power(in_speech) / power(silence)) if silence and power(silence) else float("nan")
 
-    out = ["# Voz: reproductor vs. SnapProcess", "",
-           f"- Pista `{audio['File']}`: {track_s:.2f} s; `Audio.Ended - Audio.Started`: {a_end - a_start:.2f} s "
-           f"(diferencia {a_end - a_start - track_s:+.2f} s)",
-           f"- Relación señal/ruido aproximada (frases frente a silencios): {snr:.1f} dB", "",
-           "| # | Frase | Esperada (s desde `Audio.Started`) | Desfase medido (s) | Correlación |",
-           "| --- | --- | --- | --- | --- |"]
+    out = [
+        "# Voz: reproductor vs. SnapProcess",
+        "",
+        f"- Pista `{audio['File']}`: {track_s:.2f} s; `Audio.Ended - Audio.Started`: {a_end - a_start:.2f} s "
+        f"(diferencia {a_end - a_start - track_s:+.2f} s)",
+        f"- Relación señal/ruido aproximada (frases frente a silencios): {snr:.1f} dB",
+        "",
+        "| # | Frase | Esperada (s desde `Audio.Started`) | Desfase medido (s) | Correlación |",
+        "| --- | --- | --- | --- | --- |",
+    ]
     out += [f"| {i} | {text} | {exp:.2f} | {lag:+.2f} | {score:.2f} |" for i, text, exp, lag, score in rows]
     text = "\n".join(out) + "\n"
     print(text)

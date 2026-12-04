@@ -50,7 +50,7 @@ Sesión, actividad, objeto de negocio, caso, variante, decisión de negocio, fri
 ## Comandos
 
 - Memoria: `cd memoria && latexmk -xelatex memoria_tfg.tex` (límite: 80 páginas).
-- Código: pendiente de crear el proyecto Python en `codigo/` (uv, ruff, pytest).
+- Código (desde `codigo/`): `uv sync`, `uv run pytest`, `uv run ruff check` y `uv run ruff format`. Paquete `snap2bpmn` en `codigo/src/`.
 
 ## Contexto del entorno
 

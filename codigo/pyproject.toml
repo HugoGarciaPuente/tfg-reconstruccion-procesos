@@ -1,0 +1,31 @@
+[project]
+name = "snap2bpmn"
+version = "0.1.0"
+description = "From SnapProcess sessions to navigable BPMN 2.0 models, plus the benchmark that evaluates them"
+readme = "README.md"
+authors = [{ name = "Hugo García Puente" }]
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+# Tools under spikes/ that record and check benchmark sessions (replayer, comparer, audio check)
+spikes = ["pyautogui", "pygetwindow", "pillow", "av", "sounddevice"]
+
+[tool.uv]
+default-groups = ["dev", "spikes"]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
