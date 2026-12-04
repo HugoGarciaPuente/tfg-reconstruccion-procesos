@@ -17,7 +17,8 @@ Formato:
 - **Hecho (#5):** LibreOffice 26.2.7 y Thunderbird 161.0 en el Sandbox, con perfiles sin ventanas de primer uso (Thunderbird solo con «Carpetas locales» y un correo de prueba). Al principio la instalación tardaba ~10 min por arranque. En dos sesiones de exploración, Calc registra la celda y el menú pulsados; con clics seguidos en Calc o Thunderbird, la mitad se quedan sin control y dos tienen el control de otro momento.
 - **Hecho (prueba limitada):** correo en Thunderbird → formulario en Edge → fila en Calc con el reproductor KLM: todas las acciones registradas, 0 px. Arreglada la atribución de ráfagas en `compare.py`.
 - **Hecho (aplicaciones preinstaladas):** LibreOffice y Thunderbird preparados una vez (`-Preparar`) y ejecutados desde `herramientas/apps/`; el Sandbox está listo en 38 s. Incidencias resueltas: runtime de Visual C++ junto a LibreOffice, memoria del Sandbox de vuelta a 4 GB y cierre con `wsb stop`.
-- **Siguiente:** mini-ERP y ADR-003 (#5); avisar a los tutores (control equivocado, `Ctrl+A`, `Audio.Started`).
+- **Decisión (ADR-003, #5):** mini-ERP web como núcleo; Calc y Thunderbird en pocos pasos; aplicaciones preinstaladas. El mini-ERP pasa a #16 (Sprint 1), después de elegir los procesos (#7, Sprint 1); la plantilla de la memoria (#6) pasa al Sprint 2.
+- **Siguiente:** crear el proyecto Python en `codigo/` y un primer tramo del pipeline sobre las sesiones de prueba que ya hay; avisar a los tutores (control equivocado, `Ctrl+A`, `Audio.Started`).
 - **Bloqueos:** ninguno.
 
 ## 2026-12-02
