@@ -21,6 +21,7 @@ Formato:
 - **Siguiente:** crear el proyecto Python en `codigo/` y un primer tramo del pipeline sobre las sesiones de prueba que ya hay; avisar a los tutores (control equivocado, `Ctrl+A`, `Audio.Started`).
 - **Hecho (#18):** proyecto Python en `codigo/` (paquete `snap2bpmn`, uv, ruff, pytest; las dependencias de los spikes en el mismo entorno). ADR-004: la fase 1 lee `session.json` tal como lo escribe SnapProcess, y la línea temporal propia se construye en la fase 2. Ingesta de la fase 1, probada con una sesión sintética y con las 11 sesiones grabadas, que en local suman 25 carpetas y zips (42 pruebas en verde).
 - **Siguiente (pipeline):** servicio que vigila la carpeta de SnapProcess (fase 1) y línea temporal de eventos (fase 2).
+- **Hecho (cierre del Sprint 0):** revisión y borrador de retrospectiva en `sprints/sprint-00.md`; riesgos revisados (nuevo R8: control mal registrado por SnapProcess); propuesta del Sprint 1 (`sprints/sprint-01.md`) con #7, #20 y #16; #21 (servicio de la fase 1) al backlog; tablero y milestones al día.
 - **Bloqueos:** ninguno.
 
 ## 2026-12-02
