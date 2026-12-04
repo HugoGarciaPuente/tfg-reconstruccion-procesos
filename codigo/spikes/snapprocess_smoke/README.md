@@ -10,6 +10,7 @@ Código provisional. El reproductor definitivo del banco de pruebas se escribir�
 | `common.py` | Protecciones comunes: la ventana objetivo debe estar delante antes de cada acción, y el texto solo puede llevar caracteres que pyautogui escribe bien con el teclado español |
 | `trace_sandbox.json` | Traza del formulario de facturas dentro de Windows Sandbox (ventana maximizada; posiciones calibradas a 1920×1080) |
 | `trace_sandbox_voz.json` | La misma traza con cinco frases de narración (orden `say`) |
+| `trace_apps.json` | Proceso corto entre aplicaciones: abrir el correo de la factura en Thunderbird, registrarla en el formulario de Edge y anotarla en Calc (Sandbox con `-Aplicaciones`) |
 | `voice.py` | Sintetiza las frases con una voz de Windows y las reproduce sin detener las acciones (#13) |
 | `audio_check.py` | Busca cada frase en el `audio.m4a` de SnapProcess y mide su desfase respecto a `Audio.Started` (necesita PyAV: `pip install av`) |
 

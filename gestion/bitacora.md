@@ -13,6 +13,13 @@ Formato:
 
 ---
 
+## 2026-12-04
+- **Hecho (#5):** LibreOffice 26.2.7 y Thunderbird 161.0 en el Sandbox, con perfiles sin ventanas de primer uso (Thunderbird solo con «Carpetas locales» y un correo de prueba). Al principio la instalación tardaba ~10 min por arranque. En dos sesiones de exploración, Calc registra la celda y el menú pulsados; con clics seguidos en Calc o Thunderbird, la mitad se quedan sin control y dos tienen el control de otro momento.
+- **Hecho (prueba limitada):** correo en Thunderbird → formulario en Edge → fila en Calc con el reproductor KLM: todas las acciones registradas, 0 px. Arreglada la atribución de ráfagas en `compare.py`.
+- **Hecho (aplicaciones preinstaladas):** LibreOffice y Thunderbird preparados una vez (`-Preparar`) y ejecutados desde `herramientas/apps/`; el Sandbox está listo en 38 s. Incidencias resueltas: runtime de Visual C++ junto a LibreOffice, memoria del Sandbox de vuelta a 4 GB y cierre con `wsb stop`.
+- **Siguiente:** mini-ERP y ADR-003 (#5); avisar a los tutores (control equivocado, `Ctrl+A`, `Audio.Started`).
+- **Bloqueos:** ninguno.
+
 ## 2026-12-02
 - **Hecho:** prueba de humo de SnapProcess (#3). Un agente generalista (Haiku) no sirve como ejecutor (escribe pegando y tarda 5–8 s por acción). Reproductor con tiempos KLM y comparador; dos grabaciones (ritmo KLM y sin pausas): los clics simulados se registran con 0 px de error y `InputInjected=true`, el teclado simulado no se registra, `Dropped=0`.
 - **Hecho (tarde):** grabación dentro de Windows Sandbox. El teclado simulado sí se registra ahí y toda la entrada llega con `InputInjected=false` (17/18 acciones; falta `Ctrl+A`). Haiku con un ejecutor propio (`act.py`) completa el guion, pero su latencia queda grabada (2,7–11,9 s entre acciones). Decisión del protocolo (ADR-001, #4): el agente prepara la traza y el reproductor graba en el Sandbox. Se retiran del repositorio los restos de las pruebas con otras herramientas.

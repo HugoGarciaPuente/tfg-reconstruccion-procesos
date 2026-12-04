@@ -2,7 +2,7 @@
 # El .wsb queda en una carpeta ignorada por git (contiene rutas locales).
 #
 # Uso (desde la raíz del repositorio):
-#   powershell -ExecutionPolicy Bypass -File codigo\spikes\sandbox\crear_wsb.ps1 [-Microfono]
+#   powershell -ExecutionPolicy Bypass -File codigo\spikes\sandbox\crear_wsb.ps1 [-Microfono] [-Aplicaciones] [-Preparar]
 #   Start-Process herramientas\sandbox\snapprocess.wsb
 #
 # Dentro del Sandbox:
@@ -12,8 +12,11 @@
 # Sin red, sin portapapeles compartido ni GPU: el Sandbox no ve nada del equipo salvo estas tres
 # carpetas. El micrófono del equipo solo se pasa al Sandbox con -Microfono (sesiones con voz).
 
-param([switch]$Microfono)
+param([switch]$Microfono, [switch]$Aplicaciones, [switch]$Preparar)
 $audio = if ($Microfono) { "Enable" } else { "Disable" }
+$argumentos = ""
+if ($Aplicaciones) { $argumentos += " -Aplicaciones" }
+if ($Preparar) { $argumentos += " -Preparar" }
 
 $repo = (Resolve-Path "$PSScriptRoot\..\..\..").Path
 $salida = Join-Path $repo "banco\sesiones\sandbox"
@@ -47,11 +50,11 @@ $wsb = @"
     </MappedFolder>
   </MappedFolders>
   <LogonCommand>
-    <Command>powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\sandbox-config\arranque.ps1</Command>
+    <Command>powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\sandbox-config\arranque.ps1$argumentos</Command>
   </LogonCommand>
 </Configuration>
 "@
 
 $fichero = Join-Path $destino "snapprocess.wsb"
 [System.IO.File]::WriteAllText($fichero, $wsb, (New-Object System.Text.UTF8Encoding($false)))
-"Creado: $fichero (microfono: $audio)"
+"Creado: $fichero (microfono: $audio; argumentos:$argumentos)"

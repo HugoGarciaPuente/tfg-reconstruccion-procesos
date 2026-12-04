@@ -7,6 +7,7 @@ Las grabaciones de prueba se hacen dentro de Windows Sandbox: un Windows limpio 
 | `crear_wsb.ps1` | Genera `herramientas/sandbox/snapprocess.wsb` con las rutas del equipo (fuera de git) |
 | `arranque.ps1` | Se ejecuta al abrir el Sandbox: teclado español, enlaza las grabaciones de SnapProcess con la carpeta compartida, abre el formulario en Edge y lanza SnapProcess |
 | `formulario.html` | Formulario de registro de facturas para las pruebas |
+| `apps/` | Perfiles preparados de LibreOffice y Thunderbird (sin ventanas de primer uso; Thunderbird solo con «Carpetas locales» y un correo de prueba) |
 
 Carpetas compartidas con el Sandbox: `herramientas/` (solo lectura), `codigo/spikes/sandbox/` (solo lectura) y `banco/sesiones/sandbox/` (lectura y escritura; ahí quedan las grabaciones y `arranque.log`).
 
@@ -31,6 +32,27 @@ Después:
 2. Dentro del Sandbox, iniciar la grabación en SnapProcess. Se guarda en `banco/sesiones/sandbox/SnapProcess/Recuperables/`.
 3. Ejecutar el reproductor desde el anfitrión con la protección de ventana (`--window "Windows Sandbox"`; en `act.py` viene activada por defecto).
 4. Al comparar, usar `compare.py --offset 0 40`. Las coordenadas grabadas empiezan debajo de la barra de título de la ventana.
+5. Cerrar el Sandbox con `wsb stop --id <id>` (el id lo da `wsb list`). Si se fuerza el cierre, la máquina virtual sigue ocupando memoria unos minutos, y el siguiente Sandbox puede no arrancar.
+
+```powershell
+wsb stop --id (wsb list | Select-Object -First 1).Trim()
+```
+
+## Aplicaciones de oficina (#5)
+
+LibreOffice Calc y Thunderbird se ejecutan desde `herramientas/apps/`, una copia preinstalada (fuera de git) que el Sandbox ve como carpeta de solo lectura. Arrancan con los perfiles de `apps/`, sin ventanas de primer uso.
+
+**Preparación** (una vez, unos 7 minutos):
+
+1. Descargar los MSI oficiales en `herramientas/instaladores/libreoffice/` y `herramientas/instaladores/thunderbird/`.
+2. Ejecutar `crear_wsb.ps1 -Preparar` y abrir el Sandbox. El arranque instala ambas aplicaciones y copia los programas, junto con el runtime de Visual C++ que necesita LibreOffice, a `banco/sesiones/sandbox/apps/`. Cuando `arranque.log` diga «Preparacion terminada», cerrar el Sandbox.
+3. Mover `banco/sesiones/sandbox/apps` a `herramientas/apps`.
+
+**Uso:** `crear_wsb.ps1 -Aplicaciones`. Con la copia preinstalada, el Sandbox está listo en unos 40 s. Sin ella, instala desde los MSI en cada arranque, que lleva unos 10 minutos.
+
+Al pulsar «Grabar», SnapProcess pregunta si se quiere grabar la voz; la grabación no empieza hasta responder.
+
+Resultados: `banco/resultados/2026-12-04-aplicaciones-sandbox/informe.md`.
 
 ## Sesiones con voz (ADR-002)
 
