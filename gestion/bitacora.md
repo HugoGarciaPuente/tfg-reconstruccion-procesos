@@ -13,6 +13,11 @@ Formato:
 
 ---
 
+## 2026-12-07
+- **Hecho (#7):** propuesta de cinco procesos candidatos (`banco/procesos/candidatos.md`), con variantes, decisiones, fricciones y una valoración de cada uno. Decisión (ADR-005): P1 (facturas), P2 (pedidos) y P4 (reclamaciones) para empezar; se revisará tras probar el reconstructor.
+- **Siguiente:** enviar la propuesta a los tutores; mini-ERP (#16) con las pantallas de P1, P2 y P4; línea temporal (#20).
+- **Bloqueos:** ninguno.
+
 ## 2026-12-04
 - **Hecho (#5):** LibreOffice 26.2.7 y Thunderbird 161.0 en el Sandbox, con perfiles sin ventanas de primer uso (Thunderbird solo con «Carpetas locales» y un correo de prueba). Al principio la instalación tardaba ~10 min por arranque. En dos sesiones de exploración, Calc registra la celda y el menú pulsados; con clics seguidos en Calc o Thunderbird, la mitad se quedan sin control y dos tienen el control de otro momento.
 - **Hecho (prueba limitada):** correo en Thunderbird → formulario en Edge → fila en Calc con el reproductor KLM: todas las acciones registradas, 0 px. Arreglada la atribución de ráfagas en `compare.py`.
