@@ -18,6 +18,8 @@ Formato:
 - **Hecho (#16):** mini-ERP estático (HTML + JS en Edge, sin red) con las pantallas de P1, P2 y P4, y doce casos (cuatro variantes por proceso) que se generan por ejecución: datos del mini-ERP, correo para Thunderbird y hoja para Calc (`snap2bpmn.bench.cases`). Una traza por proceso (`snap2bpmn.bench.traces`). ADR-006.
 - **Hecho (grabaciones):** P1 v3, P2 v3 y P4 v2 en el Sandbox: todas las acciones registradas, 0 px y `Dropped=0`, con el proceso completo. Las primeras de P1 y P4 pasaron el control de calidad, pero sus clics fallaban porque la pantalla salía desplazada (el foco en la zona principal). Arreglado y repetido. Hallazgos: el control de calidad de la captura no basta, hay que comprobar el resultado del caso (nuevo R9); SnapProcess registra el control de la pantalla siguiente en los clics que cambian de pantalla (3 de 18 correctos) y no registra la flecha abajo en un desplegable, que se sustituyó por botones de opción.
 - **Siguiente:** revisar la PR de #16; línea temporal (#20); avisar a los tutores de los fallos de SnapProcess.
+- **Hecho (#20):** línea temporal de la fase 2 (`snap2bpmn.preparation`, formato `snap2bpmn-timeline/1`). Decisiones del estudiante (ADR-007): JSON propio, voz sin corregir el desfase y secretos tapados ahora en los textos (las capturas, en la fase 3). La calidad del control (`named`, `unnamed`, `stale`, `missing`) acierta en el mini-ERP: 11 de 12 `named` son correctos. En las 8 sesiones con referencia, cada acción del reproductor tiene su evento y el único sobrante es el clic para parar, marcado como ruido.
+- **Siguiente:** revisar la PR de #20; avisar a los tutores de los fallos de SnapProcess; siguiente paso del pipeline (interpretación de eventos, fase 3).
 - **Bloqueos:** ninguno.
 
 ## 2026-12-04

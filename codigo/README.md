@@ -7,7 +7,7 @@ Estructura prevista del paquete:
 | Módulo | Fase del concepto |
 | --- | --- |
 | `ingest/` | Fase 1 · Captura y envío. Ya existe la lectura de sesiones en el formato de SnapProcess (ADR-004); falta el servicio que vigila la carpeta de SnapProcess |
-| `preparation/` | Fase 2 · Preparación (línea temporal única, ruido, secretos) |
+| `preparation/` | Fase 2 · Preparación. Ya existe la línea temporal de eventos (ADR-007): códigos estables, calidad del control, evidencias (captura y tramo de voz), ruido marcado y secretos tapados en los textos. Uso: `uv run python -m snap2bpmn.preparation <sesión> -o timeline.json` |
 | `interpretation/` | Fase 3 · Interpretación por tipo de entrada (`events/`, `image/`, `voice/`) |
 | `reconstruction/` | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
 | `strategies/` | Combinaciones intercambiables de entrada y modelo |

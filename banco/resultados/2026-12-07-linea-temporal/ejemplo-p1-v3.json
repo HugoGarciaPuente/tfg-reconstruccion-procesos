@@ -1,0 +1,1173 @@
+{
+ "format": "snap2bpmn-timeline/1",
+ "session": {
+  "id": "88dde950291f4e3786b90dc11820f246",
+  "name": "Grabación 2026-12-07 13-10",
+  "client": {
+   "name": "SnapProcess",
+   "format_version": 4
+  },
+  "started": "2026-12-07T13:08:31.8119619+01:00",
+  "ended": "2026-12-07T13:10:00.3679833+01:00",
+  "duration": 88.556,
+  "dropped": 0,
+  "screens": [
+   [
+    0,
+    0,
+    1920,
+    980
+   ]
+  ],
+  "audio": null
+ },
+ "events": [
+  {
+   "seq": 1,
+   "id": "da3c656932ef4ee49dfdd3d4ec883c8e",
+   "t": 11.73,
+   "duration": null,
+   "time": "2026-12-07T13:08:43.5418532+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    1154,
+    949
+   ],
+   "app": "explorer",
+   "window": null,
+   "control": {
+    "name": null,
+    "role": "pane",
+    "automation_id": null,
+    "rect": [
+     0,
+     920,
+     1920,
+     60
+    ],
+    "path": []
+   },
+   "control_quality": "unnamed",
+   "evidence": {
+    "screenshot": "screenshots/step-0001.webp",
+    "screenshot_t": 11.92,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 2,
+   "id": "90620fa9abf4489787bdd2ef1debba30",
+   "t": 15.12,
+   "duration": null,
+   "time": "2026-12-07T13:08:46.9316702+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    73,
+    137
+   ],
+   "app": "thunderbird",
+   "window": "Carpetas locales - Mozilla Thunderbird",
+   "control": {
+    "name": "Carpetas locales",
+    "role": "pane",
+    "automation_id": null,
+    "rect": [
+     56,
+     56,
+     1864,
+     836
+    ],
+    "path": [
+     "Carpetas locales - Mozilla Thunderbird"
+    ]
+   },
+   "control_quality": "named",
+   "evidence": {
+    "screenshot": "screenshots/step-0002.webp",
+    "screenshot_t": 15.177,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 3,
+   "id": "8f756b552961430fb006678fe35d626f",
+   "t": 17.992,
+   "duration": null,
+   "time": "2026-12-07T13:08:49.8043138+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    203,
+    173
+   ],
+   "app": "thunderbird",
+   "window": "Carpetas locales - Mozilla Thunderbird",
+   "control": {
+    "name": null,
+    "role": "group",
+    "automation_id": null,
+    "rect": [
+     137,
+     163,
+     176,
+     20
+    ],
+    "path": [
+     "Bandeja de entrada",
+     "Carpetas locales"
+    ]
+   },
+   "control_quality": "unnamed",
+   "evidence": {
+    "screenshot": "screenshots/step-0003.webp",
+    "screenshot_t": 18.054,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 4,
+   "id": "3b850eff84f14f0a9314b5d71c539cd5",
+   "t": 20.237,
+   "duration": null,
+   "time": "2026-12-07T13:08:52.0486018+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    720,
+    147
+   ],
+   "app": "thunderbird",
+   "window": "Bandeja de entrada - Carpetas locales - Mozilla Thunderbird",
+   "control": null,
+   "control_quality": "missing",
+   "evidence": {
+    "screenshot": "screenshots/step-0004.webp",
+    "screenshot_t": 20.271,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [
+    "uia_busy"
+   ],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 5,
+   "id": "9d6c749ec43143808b21a68891e73134",
+   "t": 28.114,
+   "duration": null,
+   "time": "2026-12-07T13:08:59.9263552+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    1210,
+    949
+   ],
+   "app": "explorer",
+   "window": null,
+   "control": {
+    "name": null,
+    "role": "pane",
+    "automation_id": null,
+    "rect": [
+     0,
+     920,
+     1920,
+     60
+    ],
+    "path": []
+   },
+   "control_quality": "unnamed",
+   "evidence": {
+    "screenshot": "screenshots/step-0005.webp",
+    "screenshot_t": 28.208,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 6,
+   "id": "e412d9af37914d9db9315fa0bcaf4c53",
+   "t": 30.519,
+   "duration": null,
+   "time": "2026-12-07T13:09:02.3306641+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    149,
+    230
+   ],
+   "app": "msedge",
+   "window": "Inicio · Mini-ERP",
+   "control": {
+    "name": "Pedidos de compra",
+    "role": "hyperlink",
+    "automation_id": null,
+    "rect": [
+     0,
+     205,
+     299,
+     48
+    ],
+    "path": [
+     "Menú principal",
+     "Pedidos de compra · Mini-ERP"
+    ]
+   },
+   "control_quality": "stale",
+   "evidence": {
+    "screenshot": "screenshots/step-0006.webp",
+    "screenshot_t": 30.551,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 7,
+   "id": "b110fa60c93c47838fe6c548d24bbd01",
+   "t": 34.01,
+   "duration": null,
+   "time": "2026-12-07T13:09:05.8215001+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    565,
+    302
+   ],
+   "app": "msedge",
+   "window": "Pedidos de compra · Mini-ERP",
+   "control": null,
+   "control_quality": "missing",
+   "evidence": {
+    "screenshot": "screenshots/step-0007.webp",
+    "screenshot_t": 34.069,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [
+    "uia_timeout"
+   ],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 8,
+   "id": "d723eaee3796437fba3b5beec8c06b43",
+   "t": 34.633,
+   "duration": 3.139,
+   "time": "2026-12-07T13:09:06.4448281+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "msedge",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 9,
+   "id": "449739dd94a440378ec3813ba71f65c2",
+   "t": 38.084,
+   "duration": null,
+   "time": "2026-12-07T13:09:09.8959939+01:00",
+   "kind": "key",
+   "button": null,
+   "direction": null,
+   "keys": "enter",
+   "position": null,
+   "app": "msedge",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 10,
+   "id": "2d28860d4f3b4baa8095a1fa3dd3b727",
+   "t": 41.633,
+   "duration": null,
+   "time": "2026-12-07T13:09:13.4452849+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    418,
+    420
+   ],
+   "app": "msedge",
+   "window": "Pedidos de compra · Mini-ERP",
+   "control": {
+    "name": "Estado",
+    "role": "text",
+    "automation_id": null,
+    "rect": [
+     371,
+     418,
+     61,
+     27
+    ],
+    "path": [
+     "Estado",
+     "Pedido de compra PC-2026-0143 · Mini-ERP"
+    ]
+   },
+   "control_quality": "stale",
+   "evidence": {
+    "screenshot": "screenshots/step-0010.webp",
+    "screenshot_t": 41.681,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 11,
+   "id": "d92e81ca848243e5a1dc4be963c0f8b2",
+   "t": 44.036,
+   "duration": null,
+   "time": "2026-12-07T13:09:15.8476584+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    502,
+    526
+   ],
+   "app": "msedge",
+   "window": "Pedido de compra PC-2026-0143 · Mini-ERP",
+   "control": {
+    "name": "Número de factura",
+    "role": "edit",
+    "automation_id": "inv-number",
+    "rect": [
+     371,
+     524,
+     450,
+     47
+    ],
+    "path": [
+     "Nueva factura de proveedor · Mini-ERP"
+    ]
+   },
+   "control_quality": "stale",
+   "evidence": {
+    "screenshot": "screenshots/step-0011.webp",
+    "screenshot_t": 44.088,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 12,
+   "id": "53d10f36b3fd42139661d4771b62c91d",
+   "t": 47.06,
+   "duration": null,
+   "time": "2026-12-07T13:09:18.8715773+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    595,
+    553
+   ],
+   "app": "msedge",
+   "window": "Nueva factura de proveedor · Mini-ERP",
+   "control": {
+    "name": "Número de factura",
+    "role": "edit",
+    "automation_id": "inv-number",
+    "rect": [
+     371,
+     524,
+     450,
+     47
+    ],
+    "path": [
+     "Nueva factura de proveedor · Mini-ERP"
+    ]
+   },
+   "control_quality": "named",
+   "evidence": {
+    "screenshot": "screenshots/step-0012.webp",
+    "screenshot_t": 47.141,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 13,
+   "id": "22fb1fe4ef2846bcb02e1b626b8dd2cf",
+   "t": 47.476,
+   "duration": 1.507,
+   "time": "2026-12-07T13:09:19.2876942+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "msedge",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 14,
+   "id": "ff9538ea0a354aa9ad1848b68c685ec9",
+   "t": 52.209,
+   "duration": null,
+   "time": "2026-12-07T13:09:24.0210619+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    459,
+    766
+   ],
+   "app": "msedge",
+   "window": "Nueva factura de proveedor · Mini-ERP",
+   "control": {
+    "name": "Importe (€)",
+    "role": "edit",
+    "automation_id": "inv-amount",
+    "rect": [
+     371,
+     733,
+     175,
+     47
+    ],
+    "path": [
+     "Nueva factura de proveedor · Mini-ERP"
+    ]
+   },
+   "control_quality": "named",
+   "evidence": {
+    "screenshot": "screenshots/step-0014.webp",
+    "screenshot_t": 52.245,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 15,
+   "id": "99a1444830454b19a8f6318a95336075",
+   "t": 52.501,
+   "duration": 1.286,
+   "time": "2026-12-07T13:09:24.3125727+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "msedge",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 16,
+   "id": "150347e934814f2b8dadf5eac121c3a9",
+   "t": 56.772,
+   "duration": null,
+   "time": "2026-12-07T13:09:28.5843785+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    853,
+    869
+   ],
+   "app": "msedge",
+   "window": "Nueva factura de proveedor · Mini-ERP",
+   "control": {
+    "name": "Factura TR-0982 · Mini-ERP",
+    "role": "document",
+    "automation_id": "RootWebArea",
+    "rect": [
+     0,
+     29,
+     1920,
+     892
+    ],
+    "path": []
+   },
+   "control_quality": "stale",
+   "evidence": {
+    "screenshot": "screenshots/step-0016.webp",
+    "screenshot_t": 56.835,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 17,
+   "id": "54b1dff7621e434898d581a11ddbe759",
+   "t": 59.887,
+   "duration": null,
+   "time": "2026-12-07T13:09:31.6985777+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    467,
+    526
+   ],
+   "app": "msedge",
+   "window": "Factura TR-0982 · Mini-ERP",
+   "control": {
+    "name": "Responder por correo · Mini-ERP",
+    "role": "document",
+    "automation_id": "RootWebArea",
+    "rect": [
+     0,
+     29,
+     1920,
+     892
+    ],
+    "path": []
+   },
+   "control_quality": "stale",
+   "evidence": {
+    "screenshot": "screenshots/step-0017.webp",
+    "screenshot_t": 59.964,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 18,
+   "id": "5f0354969c1d4f669d41f29c2c7c05ab",
+   "t": 61.94,
+   "duration": null,
+   "time": "2026-12-07T13:09:33.7524142+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    397,
+    432
+   ],
+   "app": "msedge",
+   "window": "Responder por correo · Mini-ERP",
+   "control": {
+    "name": "Discrepancia de importe",
+    "role": "radiobutton",
+    "automation_id": null,
+    "rect": [
+     389,
+     419,
+     17,
+     17
+    ],
+    "path": [
+     "Plantilla",
+     "Responder por correo · Mini-ERP"
+    ]
+   },
+   "control_quality": "named",
+   "evidence": {
+    "screenshot": "screenshots/step-0018.webp",
+    "screenshot_t": 61.993,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 19,
+   "id": "385f066a5ec44e8db636f8c2b32d4675",
+   "t": 63.989,
+   "duration": null,
+   "time": "2026-12-07T13:09:35.8011378+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    421,
+    837
+   ],
+   "app": "msedge",
+   "window": "Responder por correo · Mini-ERP",
+   "control": {
+    "name": "D31",
+    "role": "custom",
+    "automation_id": null,
+    "rect": [
+     359,
+     822,
+     106,
+     21
+    ],
+    "path": [
+     "Hoja Facturas pendientes",
+     "file:///C:/Users/WDAGUtilityAccount/Desktop/facturas-pendientes.fods - Hojas de cálculo de LibreOffice"
+    ]
+   },
+   "control_quality": "stale",
+   "evidence": {
+    "screenshot": "screenshots/step-0019.webp",
+    "screenshot_t": 64.057,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 20,
+   "id": "0a85c9cb02c14333a4ccbf75f46024de",
+   "t": 66.168,
+   "duration": null,
+   "time": "2026-12-07T13:09:37.9800882+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    1099,
+    949
+   ],
+   "app": "explorer",
+   "window": null,
+   "control": null,
+   "control_quality": "missing",
+   "evidence": {
+    "screenshot": "screenshots/step-0020.webp",
+    "screenshot_t": 66.229,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [
+    "uia_busy"
+   ],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 21,
+   "id": "1d729f02763345baa1ba2047450fde94",
+   "t": 68.976,
+   "duration": null,
+   "time": "2026-12-07T13:09:40.7877364+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    92,
+    264
+   ],
+   "app": "soffice.bin",
+   "window": "facturas-pendientes.fods • LibreOffice Calc",
+   "control": {
+    "name": "A4",
+    "role": "custom",
+    "automation_id": null,
+    "rect": [
+     41,
+     255,
+     106,
+     21
+    ],
+    "path": [
+     "Hoja Facturas pendientes",
+     "file:///C:/Users/WDAGUtilityAccount/Desktop/facturas-pendientes.fods - Hojas de cálculo de LibreOffice"
+    ]
+   },
+   "control_quality": "named",
+   "evidence": {
+    "screenshot": "screenshots/step-0021.webp",
+    "screenshot_t": 69.038,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 22,
+   "id": "3c9cbe26e3bb40fb92847be68d8742a8",
+   "t": 69.343,
+   "duration": 2.336,
+   "time": "2026-12-07T13:09:41.1553897+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 23,
+   "id": "708e2e851437477c84e3a0d76fbc25f6",
+   "t": 72.161,
+   "duration": null,
+   "time": "2026-12-07T13:09:43.9728358+01:00",
+   "kind": "key",
+   "button": null,
+   "direction": null,
+   "keys": "tab",
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 24,
+   "id": "ab4fdcaab73c44e5995c71e69f915061",
+   "t": 72.169,
+   "duration": 1.673,
+   "time": "2026-12-07T13:09:43.9809531+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 25,
+   "id": "d85c1b9b949147efad33b6c86319dadf",
+   "t": 74.098,
+   "duration": null,
+   "time": "2026-12-07T13:09:45.9104485+01:00",
+   "kind": "key",
+   "button": null,
+   "direction": null,
+   "keys": "tab",
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 26,
+   "id": "99a411bff20d418e94ec8b4848806ac0",
+   "t": 74.103,
+   "duration": 3.236,
+   "time": "2026-12-07T13:09:45.915052+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 27,
+   "id": "0c7f361c3bf24c4d9bb3f590fe4699a1",
+   "t": 77.743,
+   "duration": null,
+   "time": "2026-12-07T13:09:49.5545042+01:00",
+   "kind": "key",
+   "button": null,
+   "direction": null,
+   "keys": "tab",
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 28,
+   "id": "0db54b1552a34299850d17d8c75203f1",
+   "t": 77.744,
+   "duration": 1.178,
+   "time": "2026-12-07T13:09:49.5556567+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 29,
+   "id": "c552c58a5edb4d91baf719179da44ea5",
+   "t": 79.303,
+   "duration": null,
+   "time": "2026-12-07T13:09:51.1152546+01:00",
+   "kind": "key",
+   "button": null,
+   "direction": null,
+   "keys": "tab",
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 30,
+   "id": "2ac29bb3a6a7463d8b8a2eccde75481f",
+   "t": 79.311,
+   "duration": 2.583,
+   "time": "2026-12-07T13:09:51.1233017+01:00",
+   "kind": "typing",
+   "button": null,
+   "direction": null,
+   "keys": null,
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 31,
+   "id": "6229baf66d684c0891dc9b4a9ca3af6e",
+   "t": 82.287,
+   "duration": null,
+   "time": "2026-12-07T13:09:54.0987836+01:00",
+   "kind": "key",
+   "button": null,
+   "direction": null,
+   "keys": "enter",
+   "position": null,
+   "app": "soffice.bin",
+   "window": null,
+   "control": null,
+   "control_quality": null,
+   "evidence": {
+    "screenshot": null,
+    "screenshot_t": null,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": null,
+   "sensitive": false,
+   "redactions": []
+  },
+  {
+   "seq": 32,
+   "id": "09dfba5e14f943e99fbd25ec151b9ccd",
+   "t": 85.563,
+   "duration": null,
+   "time": "2026-12-07T13:09:57.3748187+01:00",
+   "kind": "click",
+   "button": "left",
+   "direction": null,
+   "keys": null,
+   "position": [
+    1264,
+    950
+   ],
+   "app": "explorer",
+   "window": null,
+   "control": {
+    "name": null,
+    "role": "pane",
+    "automation_id": null,
+    "rect": [
+     0,
+     920,
+     1920,
+     60
+    ],
+    "path": []
+   },
+   "control_quality": "unnamed",
+   "evidence": {
+    "screenshot": "screenshots/step-0032.webp",
+    "screenshot_t": 85.622,
+    "audio": null,
+    "ocr_hint": null
+   },
+   "injected": false,
+   "client_masked": false,
+   "client_errors": [],
+   "noise": "recorder_stop",
+   "sensitive": false,
+   "redactions": []
+  }
+ ]
+}

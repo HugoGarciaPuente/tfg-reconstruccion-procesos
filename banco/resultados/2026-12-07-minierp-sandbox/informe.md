@@ -48,7 +48,7 @@ Las sesiones fallidas se conservan en local como prueba del fallo y figuran en e
 
 ### Desplegable sustituido por botones de opción
 
-En el primer intento de P1 (12:32; informe `acciones-p1-v3-desplegable.md`), la plantilla de respuesta se elegía en un desplegable. La flecha abajo dentro de la lista abierta **no quedó registrada** (`key down` sin paso; 33 pasos, `Dropped=0`). Como SnapProcess no registra esa tecla, todas las elecciones del mini-ERP pasaron a ser botones de opción, cuyo clic sí queda registrado con su nombre (`RadioButton 'Discrepancia de importe'`). La sesión de ese intento no se conservó.
+En el primer intento de P1 (12:32; informe `acciones-p1-v3-desplegable.md`), la plantilla de respuesta se elegía en un desplegable. La flecha abajo dentro de la lista abierta **no quedó registrada** (`key down` sin paso; 33 pasos, `Dropped=0`). Como SnapProcess no registra esa tecla, todas las elecciones del mini-ERP pasaron a ser botones de opción, cuyo clic sí queda registrado con su nombre (`RadioButton 'Discrepancia de importe'`). De ese intento queda solo la copia de recuperación de SnapProcess (`banco/sesiones/sandbox/SnapProcess/Recuperables/20261207-123240-Grabacion-a94076`), sin carpeta de sesión ni fila en el manifiesto.
 
 ### Nombre del control en Edge
 
