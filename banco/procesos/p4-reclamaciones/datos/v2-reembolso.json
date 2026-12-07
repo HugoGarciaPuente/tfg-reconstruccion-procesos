@@ -1,0 +1,23 @@
+{
+  "process": "p4-reclamaciones",
+  "variant": "v2-reembolso",
+  "description": "Producto defectuoso dentro de plazo, sin stock y por menos de 200 €: se reembolsa.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C06",
+    "sales_order_id": "PV-2026-0305",
+    "code": "A-106",
+    "quantity": 1
+  },
+  "expected_outcome": "Reembolso",
+  "emails": [
+    {
+      "from_name": "Academia Tambre",
+      "from": "secretaria@academia-tambre.example",
+      "subject": "Destructora averiada",
+      "date": "2026-12-09T09:20:00+01:00",
+      "body": "Buenos días:\n\nLa destructora de papel que compramos en noviembre ha dejado de funcionar.\nQuerríamos que nos la cambien o nos devuelvan el dinero.\n\nUn saludo,\nSecretaría\nAcademia Tambre"
+    }
+  ],
+  "erp": {}
+}

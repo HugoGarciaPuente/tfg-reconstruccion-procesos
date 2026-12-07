@@ -1,0 +1,23 @@
+{
+  "process": "p4-reclamaciones",
+  "variant": "v3-fuera-de-plazo",
+  "description": "La compra tiene más de 30 días: se rechaza la reclamación.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C03",
+    "sales_order_id": "PV-2026-0288",
+    "code": "A-104",
+    "quantity": 1
+  },
+  "expected_outcome": "Rechazada",
+  "emails": [
+    {
+      "from_name": "Librería Faro",
+      "from": "libreria@libreria-faro.example",
+      "subject": "Monitor con fallos",
+      "date": "2026-12-09T09:45:00+01:00",
+      "body": "Buenos días:\n\nEl monitor que les compramos en octubre se apaga solo cada poco tiempo.\nQuerríamos devolverlo.\n\nUn saludo,\nLibrería\nLibrería Faro"
+    }
+  ],
+  "erp": {}
+}

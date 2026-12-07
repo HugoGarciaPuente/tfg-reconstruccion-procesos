@@ -2,8 +2,10 @@
 # Prepara un escritorio limpio para grabar con SnapProcess.
 # -Aplicaciones: abre tambien LibreOffice Calc y Thunderbird con perfiles preparados (sin ventanas de
 # primer uso). -Preparar: instala ambos y copia los programas a salida\apps (ver el paso 4b).
+# -Caso: graba un caso del banco (ADR-006) con herramientas\sandbox\caso, generado por crear_wsb.ps1:
+# el mini-ERP con los datos del caso en Edge, el correo del caso en Thunderbird y la hoja del proceso en Calc.
 
-param([switch]$Aplicaciones, [switch]$Preparar)
+param([switch]$Aplicaciones, [switch]$Preparar, [switch]$Caso)
 
 $escritorio = "C:\Users\WDAGUtilityAccount\Desktop"
 $salida = Join-Path $escritorio "salida"
@@ -27,8 +29,20 @@ if (-not (Test-Path $enlace)) {
   Write-Log "Enlace $enlace -> $destino : $(Test-Path $enlace)"
 }
 
-# 3. Formulario de prueba en el escritorio
-Copy-Item "C:\sandbox-config\formulario.html" $escritorio -Force
+# 3. Formulario de prueba o caso del banco en el escritorio. Se copian porque las carpetas compartidas
+#    son de solo lectura y Calc tiene que poder guardar la hoja.
+$carpetaCaso = Join-Path $escritorio "herramientas\sandbox\caso"
+$hoja = $null
+if ($Caso) {
+  $info = Get-Content (Join-Path $carpetaCaso "caso.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+  Copy-Item (Join-Path $carpetaCaso "minierp") $escritorio -Recurse -Force
+  Copy-Item (Join-Path $carpetaCaso "datos.js") (Join-Path $escritorio "minierp") -Force
+  $hoja = Join-Path $escritorio $info.sheet
+  Copy-Item (Join-Path $carpetaCaso $info.sheet) $hoja -Force
+  Write-Log "Caso $($info.case_id): mini-ERP y hoja $($info.sheet) en el escritorio"
+} else {
+  Copy-Item "C:\sandbox-config\formulario.html" $escritorio -Force
+}
 
 # 4. Qué aplicaciones hay disponibles (el Sandbox no trae las apps de la Store)
 foreach ($app in "notepad.exe", "calc.exe", "msedge.exe") {
@@ -108,9 +122,16 @@ if ($Aplicaciones) {
   $perfilTb = Join-Path $env:APPDATA "Thunderbird\Profiles\tfg"
   New-Item -ItemType Directory -Force $perfilTb | Out-Null
   Copy-Item "$apps\thunderbird-perfil\*" $perfilTb -Recurse -Force
+  if ($Caso) {
+    Copy-Item (Join-Path $carpetaCaso "Inbox") (Join-Path $perfilTb "Mail\Local Folders\Inbox") -Force
+    Write-Log "Bandeja de entrada del caso copiada"
+  }
 
   Write-Log "scalc: $(Test-Path $scalc) | thunderbird: $(Test-Path $tb)"
-  if (Test-Path $scalc) { Start-Process $scalc; Write-Log "Calc con ventana en $(Wait-AppWindow soffice.bin) s" }
+  if (Test-Path $scalc) {
+    if ($hoja) { Start-Process $scalc -ArgumentList "`"$hoja`"" } else { Start-Process $scalc }
+    Write-Log "Calc con ventana en $(Wait-AppWindow soffice.bin) s"
+  }
   if (Test-Path $tb) {
     Start-Process $tb -ArgumentList "-profile", "`"$perfilTb`""
     Write-Log "Thunderbird con ventana en $(Wait-AppWindow thunderbird) s"
@@ -121,9 +142,16 @@ if ($Aplicaciones) {
 #    El ejecutor del agente corre en el anfitrión y no puede lanzar programas aquí dentro.
 $edge = (Get-Command msedge.exe -ErrorAction SilentlyContinue).Source
 if (-not $edge) { $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" }
-$url = "file:///C:/Users/WDAGUtilityAccount/Desktop/formulario.html"
-Start-Process $edge -ArgumentList "--no-first-run", "--no-default-browser-check", "--start-maximized", "--app=$url"
-Write-Log "Edge lanzado con el formulario ($edge)"
+$pagina = if ($Caso) { "minierp/index.html" } else { "formulario.html" }
+$url = "file:///C:/Users/WDAGUtilityAccount/Desktop/$pagina"
+# --force-renderer-accessibility: Chromium builds its accessibility tree lazily, and UI Automation
+# (which SnapProcess uses to name the clicked control) can get an outdated tree
+Start-Process $edge -ArgumentList "--no-first-run", "--no-default-browser-check", "--start-maximized",
+  "--force-renderer-accessibility", "--app=$url"
+Write-Log "Edge lanzado con $pagina ($edge)"
+# Wait for Edge before SnapProcess: the taskbar order (Calc, Thunderbird, Edge, SnapProcess) must not
+# change between boots, because the traces click on it
+Write-Log "Edge con ventana en $(Wait-AppWindow msedge 60) s"
 
 # 6. Abrir SnapProcess (la grabación la inicia el usuario)
 Start-Process (Join-Path $escritorio "herramientas\SnapProcess.exe")

@@ -1,0 +1,23 @@
+{
+  "process": "p4-reclamaciones",
+  "variant": "v4-escalado",
+  "description": "Sin stock y el reembolso supera 200 €: se escala a un responsable.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C02",
+    "sales_order_id": "PV-2026-0312",
+    "code": "A-106",
+    "quantity": 2
+  },
+  "expected_outcome": "Escalada",
+  "emails": [
+    {
+      "from_name": "Hostelería Cíes",
+      "from": "pedidos@hosteleria-cies.example",
+      "subject": "Destructoras averiadas",
+      "date": "2026-12-09T10:15:00+01:00",
+      "body": "Buenos días:\n\nLas dos destructoras de papel que recibimos a finales de noviembre no encienden.\nEsperamos su respuesta.\n\nUn saludo,\nPedidos\nHostelería Cíes"
+    }
+  ],
+  "erp": {}
+}

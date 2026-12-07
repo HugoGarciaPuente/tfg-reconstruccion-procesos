@@ -1,0 +1,31 @@
+{
+  "id": "p2-pedidos",
+  "name": "Tramitación de pedidos de cliente",
+  "sheet": {
+    "file": "registro-pedidos.fods",
+    "name": "Pedidos",
+    "columns": [
+      "Fecha",
+      "Pedido",
+      "Cliente",
+      "Importe",
+      "Estado"
+    ],
+    "rows": [
+      [
+        "2026-11-28",
+        "PV-2026-0312",
+        "C02",
+        238.0,
+        "Entregado"
+      ],
+      [
+        "2026-12-01",
+        "PV-2026-0315",
+        "C05",
+        259.6,
+        "Entregado"
+      ]
+    ]
+  }
+}

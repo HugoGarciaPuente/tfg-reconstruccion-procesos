@@ -1,0 +1,26 @@
+{
+  "process": "p2-pedidos",
+  "variant": "v4-limite-credito",
+  "description": "El pedido supera el límite de crédito del cliente: queda bloqueado hasta el pago anticipado.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C05",
+    "lines": [
+      {
+        "code": "A-101",
+        "quantity": 5
+      }
+    ]
+  },
+  "expected_outcome": "Bloqueado",
+  "emails": [
+    {
+      "from_name": "Oficinas Lérez",
+      "from": "compras@oficinas-lerez.example",
+      "subject": "Pedido de tóner",
+      "date": "2026-12-09T10:10:00+01:00",
+      "body": "Buenos días:\n\nNecesitamos 5 tóneres negros TN-240 (A-101) lo antes posible.\n\nGracias.\n\nUn saludo,\nCompras\nOficinas Lérez"
+    }
+  ],
+  "erp": {}
+}

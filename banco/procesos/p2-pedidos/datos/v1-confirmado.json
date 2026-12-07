@@ -1,0 +1,30 @@
+{
+  "process": "p2-pedidos",
+  "variant": "v1-confirmado",
+  "description": "Cliente conocido, con stock y dentro de su límite de crédito: se confirma el pedido.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C06",
+    "lines": [
+      {
+        "code": "A-100",
+        "quantity": 10
+      },
+      {
+        "code": "A-102",
+        "quantity": 20
+      }
+    ]
+  },
+  "expected_outcome": "Confirmado",
+  "emails": [
+    {
+      "from_name": "Academia Tambre",
+      "from": "secretaria@academia-tambre.example",
+      "subject": "Pedido de material",
+      "date": "2026-12-09T08:50:00+01:00",
+      "body": "Buenos días:\n\nQueremos hacer el siguiente pedido:\n- 10 cajas de papel A4 (A-100)\n- 20 archivadores AZ (A-102)\n\nGracias.\n\nUn saludo,\nSecretaría\nAcademia Tambre"
+    }
+  ],
+  "erp": {}
+}

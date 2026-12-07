@@ -1,0 +1,31 @@
+{
+  "id": "p1-facturas",
+  "name": "Registro de facturas de proveedor",
+  "sheet": {
+    "file": "facturas-pendientes.fods",
+    "name": "Facturas pendientes",
+    "columns": [
+      "Fecha",
+      "Factura",
+      "Pedido",
+      "Importe",
+      "Estado"
+    ],
+    "rows": [
+      [
+        "2026-11-05",
+        "F-2026-0098",
+        "PC-2026-0131",
+        310.0,
+        "Pagada"
+      ],
+      [
+        "2026-11-16",
+        "PO-1187",
+        "PC-2026-0136",
+        890.0,
+        "Pendiente de pago"
+      ]
+    ]
+  }
+}

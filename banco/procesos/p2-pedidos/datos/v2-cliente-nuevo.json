@@ -1,0 +1,30 @@
+{
+  "process": "p2-pedidos",
+  "variant": "v2-cliente-nuevo",
+  "description": "El cliente no existe: se da de alta y después se confirma el pedido.",
+  "work_date": "2026-12-09",
+  "request": {
+    "new_customer": {
+      "name": "Asesores Navia",
+      "nif": "B15100007",
+      "email": "oficina@asesores-navia.example"
+    },
+    "lines": [
+      {
+        "code": "A-105",
+        "quantity": 2
+      }
+    ]
+  },
+  "expected_outcome": "Confirmado",
+  "emails": [
+    {
+      "from_name": "Asesores Navia",
+      "from": "oficina@asesores-navia.example",
+      "subject": "Pedido de teclados",
+      "date": "2026-12-09T09:15:00+01:00",
+      "body": "Buenos días:\n\nSomos una asesoría nueva en la zona y querríamos comprarles 2 teclados inalámbricos (A-105).\nNuestros datos: Asesores Navia, NIF B15100007, correo oficina@asesores-navia.example.\n\nGracias.\n\nUn saludo,\nOficina\nAsesores Navia"
+    }
+  ],
+  "erp": {}
+}

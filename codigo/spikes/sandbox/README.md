@@ -5,7 +5,7 @@ Las grabaciones de prueba se hacen dentro de Windows Sandbox: un Windows limpio 
 | Fichero | Qué hace |
 | --- | --- |
 | `crear_wsb.ps1` | Genera `herramientas/sandbox/snapprocess.wsb` con las rutas del equipo (fuera de git) |
-| `arranque.ps1` | Se ejecuta al abrir el Sandbox: teclado español, enlaza las grabaciones de SnapProcess con la carpeta compartida, abre el formulario en Edge y lanza SnapProcess |
+| `arranque.ps1` | Se ejecuta al abrir el Sandbox: teclado español, enlaza las grabaciones de SnapProcess con la carpeta compartida, abre el formulario (o el mini-ERP con `-Caso`) en Edge y lanza SnapProcess |
 | `formulario.html` | Formulario de registro de facturas para las pruebas |
 | `apps/` | Perfiles preparados de LibreOffice y Thunderbird (sin ventanas de primer uso; Thunderbird solo con «Carpetas locales» y un correo de prueba) |
 
@@ -53,6 +53,24 @@ LibreOffice Calc y Thunderbird se ejecutan desde `herramientas/apps/`, una copia
 Al pulsar «Grabar», SnapProcess pregunta si se quiere grabar la voz; la grabación no empieza hasta responder.
 
 Resultados: `banco/resultados/2026-12-04-aplicaciones-sandbox/informe.md`.
+
+## Casos del banco con el mini-ERP (#16)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File codigo\spikes\sandbox\crear_wsb.ps1 -Caso banco\procesos\p1-facturas\datos\v3-incidencia.json
+Start-Process herramientas\sandbox\snapprocess.wsb
+```
+
+`-Caso` genera el caso en `herramientas/sandbox/caso/` (con `snap2bpmn.bench.cases`, desde el entorno de `codigo/.venv`), copia allí el mini-ERP e implica `-Aplicaciones`. El arranque:
+
+1. copia el mini-ERP con los datos del caso y la hoja del proceso al escritorio;
+2. pone el correo del caso en la bandeja de entrada de Thunderbird;
+3. abre Calc con la hoja, Thunderbird y el mini-ERP en Edge (`--force-renderer-accessibility`);
+4. espera a la ventana de Edge antes de lanzar SnapProcess, para que la barra de tareas quede siempre en el mismo orden: Calc, Thunderbird, Edge y SnapProcess. Las trazas pulsan en ella.
+
+Después se graba como en «Uso», con la traza del caso (`banco/procesos/<proceso>/trazas/<variante>.json`). Hay que comprobar en las capturas que el proceso terminó como dice el caso: el control de calidad de la captura no lo garantiza.
+
+Resultados: `banco/resultados/2026-12-07-minierp-sandbox/informe.md`.
 
 ## Sesiones con voz (ADR-002)
 
