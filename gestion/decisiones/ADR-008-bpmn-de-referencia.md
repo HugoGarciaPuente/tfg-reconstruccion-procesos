@@ -62,6 +62,7 @@ El estudiante elige **A en las cuatro**. Cada proceso tiene en `banco/procesos/<
   - las fricciones (tipo, tarea y descripción).
 
   Una fricción se da en todas las variantes que pasan por su tarea, salvo que indique sus variantes.
+- **`referencia.png`:** imagen del diagrama generada con bpmn-cli, para verlo sin modelador. Se muestran juntas en `banco/procesos/README.md`, que explica cómo regenerarlas.
 
 **Condiciones:** se escriben en un subconjunto común a FEEL y a Python: comparaciones, `+`, `-`, `and`, `or` y `not(...)`, sobre datos con nombre como `invoice.amount > 1000`. Un modelador las lee como FEEL (`expressionLanguage` del fichero), y `snap2bpmn.bench.reference` las evalúa con los datos de cada caso.
 
