@@ -14,8 +14,8 @@ Formato:
 ---
 
 ## 2026-12-07
-- **Hecho (#7):** propuesta de cinco procesos candidatos (`banco/procesos/candidatos.md`), con variantes, decisiones, fricciones y una valoración de cada uno. Decisión (ADR-005): P1 (facturas), P2 (pedidos) y P4 (reclamaciones) para empezar; se revisará tras probar el reconstructor.
-- **Siguiente:** enviar la propuesta a los tutores; mini-ERP (#16) con las pantallas de P1, P2 y P4; línea temporal (#20).
+- **Hecho (#7):** propuesta de cinco procesos candidatos (`banco/procesos/candidatos.md`), con variantes, decisiones, fricciones y una valoración de cada uno. Decisión (ADR-005): P1 (facturas), P2 (pedidos) y P4 (reclamaciones) para empezar; se revisará tras probar el reconstructor. No hace falta enviar la propuesta a los tutores.
+- **Siguiente:** mini-ERP (#16) con las pantallas de P1, P2 y P4; línea temporal (#20).
 - **Bloqueos:** ninguno.
 
 ## 2026-12-04

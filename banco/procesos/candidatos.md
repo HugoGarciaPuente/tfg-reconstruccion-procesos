@@ -169,4 +169,4 @@ Salen de los ADR ya aceptados y del concepto:
 1. ~~Qué 3 o 4 procesos entran en el banco.~~ **Decidido:** P1, P2 y P4 para empezar; se ampliarán o cambiarán tras probar el reconstructor (ADR-005).
 2. Si cada proceso incluye una decisión que solo se explica con la voz. Esto concreta los niveles de narración del ADR-002 (punto 3).
 3. Cuántos casos por sesión: uno, o varios seguidos para probar la delimitación de casos.
-4. Qué se envía a los tutores: esta propuesta completa o solo la elección.
+4. ~~Qué se envía a los tutores.~~ **Decidido:** no hace falta enviarles la propuesta.

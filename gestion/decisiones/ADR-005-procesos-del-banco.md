@@ -29,6 +29,6 @@ La elección es provisional. Cuando haya pruebas con el reconstructor de proceso
 ## Consecuencias
 
 - El mini-ERP (#16) empieza con las pantallas de pedidos de compra, facturas, clientes, artículos y stock, pedidos y reclamaciones.
-- Siguen abiertos tres puntos de `candidatos.md`: la decisión que solo explica la voz (ADR-002, punto 3), cuántos casos hay por sesión y qué se envía a los tutores.
+- Siguen abiertos dos puntos de `candidatos.md`: la decisión que solo explica la voz (ADR-002, punto 3) y cuántos casos hay por sesión. La propuesta no se envía a los tutores.
 - Si se cambian los procesos después de grabar sesiones, habrá que rehacer guiones, trazas y diagramas de referencia. Conviene revisar esta elección pronto, con las primeras pruebas del reconstructor.
 - La decisión será acertada si los tres procesos permiten ver diferencias entre los tipos de entrada (eventos, imagen y voz) en el banco.
