@@ -1,0 +1,83 @@
+{
+  "format": "snap2bpmn-reference/1",
+  "process": "p2-pedidos",
+  "bpmn": "referencia.bpmn",
+  "facts": {
+    "customer.found": "El cliente del correo existe en el ERP (la búsqueda lo encuentra)",
+    "customer.outstanding": "Riesgo pendiente del cliente, en su ficha del ERP (0 si es nuevo)",
+    "customer.credit_limit": "Límite de crédito del cliente, en su ficha del ERP (el que se da al darlo de alta, si es nuevo)",
+    "order.total": "Total del pedido, en la pantalla del pedido nuevo",
+    "order.short_lines": "Líneas cuya cantidad supera el stock que da la consulta de stock"
+  },
+  "variants": {
+    "v1-confirmado": [
+      "Task_RevisarCorreo",
+      "Task_BuscarCliente",
+      "Task_IntroducirLineas",
+      "Task_ConsultarStock",
+      "Task_Confirmar",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v2-cliente-nuevo": [
+      "Task_RevisarCorreo",
+      "Task_BuscarCliente",
+      "Task_AltaCliente",
+      "Task_IntroducirLineas",
+      "Task_ConsultarStock",
+      "Task_Confirmar",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v3-entrega-parcial": [
+      "Task_RevisarCorreo",
+      "Task_BuscarCliente",
+      "Task_IntroducirLineas",
+      "Task_ConsultarStock",
+      "Task_EntregaParcial",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v4-limite-credito": [
+      "Task_RevisarCorreo",
+      "Task_BuscarCliente",
+      "Task_IntroducirLineas",
+      "Task_ConsultarStock",
+      "Task_Bloquear",
+      "Task_Responder",
+      "Task_Anotar"
+    ]
+  },
+  "frictions": [
+    {
+      "id": "P2-F1",
+      "type": "search",
+      "task": "Task_BuscarCliente",
+      "description": "El cliente se busca por su nombre"
+    },
+    {
+      "id": "P2-F2",
+      "type": "copy",
+      "task": "Task_AltaCliente",
+      "description": "Nombre, NIF y correo del cliente nuevo copiados del correo al ERP"
+    },
+    {
+      "id": "P2-F3",
+      "type": "copy",
+      "task": "Task_IntroducirLineas",
+      "description": "Artículos y cantidades copiados del correo al ERP"
+    },
+    {
+      "id": "P2-F4",
+      "type": "wait",
+      "task": "Task_ConsultarStock",
+      "description": "La consulta de stock tarda 3 s (ADR-006)"
+    },
+    {
+      "id": "P2-F5",
+      "type": "copy",
+      "task": "Task_Anotar",
+      "description": "Datos del pedido copiados del ERP a la hoja"
+    }
+  ]
+}

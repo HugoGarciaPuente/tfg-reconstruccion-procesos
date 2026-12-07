@@ -1,0 +1,68 @@
+{
+  "format": "snap2bpmn-reference/1",
+  "process": "p4-reclamaciones",
+  "bpmn": "referencia.bpmn",
+  "facts": {
+    "claim.days_since_order": "Días entre la fecha del pedido (pantalla de la reclamación nueva) y la fecha de trabajo",
+    "claim.quantity": "Unidades reclamadas, en el correo del cliente",
+    "claim.refund": "Importe que habría que reembolsar: precio del artículo en el pedido por las unidades reclamadas",
+    "article.stock": "Stock del artículo reclamado, que da la consulta de stock"
+  },
+  "variants": {
+    "v1-sustitucion": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_AbrirReclamacion",
+      "Task_ConsultarStock",
+      "Task_Sustituir",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v2-reembolso": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_AbrirReclamacion",
+      "Task_ConsultarStock",
+      "Task_Reembolsar",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v3-fuera-de-plazo": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_AbrirReclamacion",
+      "Task_Rechazar",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v4-escalado": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_AbrirReclamacion",
+      "Task_ConsultarStock",
+      "Task_Escalar",
+      "Task_Responder",
+      "Task_Anotar"
+    ]
+  },
+  "frictions": [
+    {
+      "id": "P4-F1",
+      "type": "search",
+      "task": "Task_BuscarPedido",
+      "description": "El pedido se busca por el nombre del cliente, porque el correo no trae su número"
+    },
+    {
+      "id": "P4-F2",
+      "type": "wait",
+      "task": "Task_ConsultarStock",
+      "description": "La consulta de stock tarda 3 s (ADR-006)"
+    },
+    {
+      "id": "P4-F3",
+      "type": "copy",
+      "task": "Task_Anotar",
+      "description": "Datos de la reclamación copiados del ERP a la hoja"
+    }
+  ]
+}

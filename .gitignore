@@ -28,6 +28,12 @@ investigacion/bibliografia/pendientes/*
 !.env.example
 .claude/settings.local.json
 
+# Agent skills installed locally (npx skills) and bpmn-cli renders
+.agents/
+.claude/skills/
+skills-lock.json
+.bpmn-render/
+
 # =====================================================================
 # Ficheros generados
 # =====================================================================

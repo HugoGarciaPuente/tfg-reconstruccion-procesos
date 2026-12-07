@@ -1,0 +1,62 @@
+{
+  "format": "snap2bpmn-reference/1",
+  "process": "p1-facturas",
+  "bpmn": "referencia.bpmn",
+  "facts": {
+    "purchase_order.found": "El pedido de compra que cita la factura existe en el ERP (la búsqueda lo encuentra)",
+    "purchase_order.amount": "Importe del pedido de compra, en su ficha del ERP",
+    "invoice.amount": "Importe de la factura, en el correo del proveedor"
+  },
+  "variants": {
+    "v1-registro-directo": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_IntroducirFactura",
+      "Task_Registrar",
+      "Task_Anotar"
+    ],
+    "v2-aprobacion": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_IntroducirFactura",
+      "Task_Aprobacion",
+      "Task_Anotar"
+    ],
+    "v3-incidencia": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_IntroducirFactura",
+      "Task_Incidencia",
+      "Task_Responder",
+      "Task_Anotar"
+    ],
+    "v4-sin-pedido": [
+      "Task_RevisarCorreo",
+      "Task_BuscarPedido",
+      "Task_IntroducirFactura",
+      "Task_Rechazar",
+      "Task_Responder",
+      "Task_Anotar"
+    ]
+  },
+  "frictions": [
+    {
+      "id": "P1-F1",
+      "type": "search",
+      "task": "Task_BuscarPedido",
+      "description": "El pedido se busca en el listado de pedidos de compra por su número"
+    },
+    {
+      "id": "P1-F2",
+      "type": "copy",
+      "task": "Task_IntroducirFactura",
+      "description": "Número e importe de la factura copiados del correo al ERP"
+    },
+    {
+      "id": "P1-F3",
+      "type": "copy",
+      "task": "Task_Anotar",
+      "description": "Datos de la factura copiados del ERP a la hoja"
+    }
+  ]
+}
