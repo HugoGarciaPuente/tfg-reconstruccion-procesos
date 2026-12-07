@@ -1,0 +1,23 @@
+{
+  "process": "p4-reclamaciones",
+  "variant": "v1-sustitucion",
+  "description": "Producto defectuoso dentro de plazo y con stock: se sustituye.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C04",
+    "sales_order_id": "PV-2026-0307",
+    "code": "A-105",
+    "quantity": 1
+  },
+  "expected_outcome": "Sustitución",
+  "emails": [
+    {
+      "from_name": "Clínica Mandeo",
+      "from": "administracion@clinica-mandeo.example",
+      "subject": "Teclado defectuoso",
+      "date": "2026-12-09T08:55:00+01:00",
+      "body": "Buenos días:\n\nEl teclado inalámbrico que nos enviaron a finales de noviembre no funciona: algunas teclas no responden.\nQuerríamos una solución.\n\nUn saludo,\nAdministración\nClínica Mandeo"
+    }
+  ],
+  "erp": {}
+}

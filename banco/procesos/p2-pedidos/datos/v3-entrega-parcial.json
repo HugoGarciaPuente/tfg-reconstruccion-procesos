@@ -1,0 +1,26 @@
+{
+  "process": "p2-pedidos",
+  "variant": "v3-entrega-parcial",
+  "description": "No hay stock suficiente: se confirma una entrega parcial.",
+  "work_date": "2026-12-09",
+  "request": {
+    "customer_id": "C01",
+    "lines": [
+      {
+        "code": "A-103",
+        "quantity": 6
+      }
+    ]
+  },
+  "expected_outcome": "Entrega parcial",
+  "emails": [
+    {
+      "from_name": "Construcciones Atlántico",
+      "from": "compras@construcciones-atlantico.example",
+      "subject": "Pedido de sillas",
+      "date": "2026-12-09T09:40:00+01:00",
+      "body": "Buenos días:\n\nNecesitamos 6 sillas de oficina ergonómicas (A-103) para la nueva oficina de obra.\n\nGracias.\n\nUn saludo,\nCompras\nConstrucciones Atlántico"
+    }
+  ],
+  "erp": {}
+}

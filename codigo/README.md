@@ -11,7 +11,7 @@ Estructura prevista del paquete:
 | `interpretation/` | Fase 3 · Interpretación por tipo de entrada (`events/`, `image/`, `voice/`) |
 | `reconstruction/` | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
 | `strategies/` | Combinaciones intercambiables de entrada y modelo |
-| `bench/` | Ejecutor de guiones y evaluación |
+| `bench/` | Banco de pruebas. Ya existen los casos (`cases`: une los datos comunes con los de un caso y genera los datos del mini-ERP, el correo y la hoja de Calc) y las trazas del reproductor (`traces`); falta la evaluación |
 | `viewer/` | Fase 5 · Visor navegable |
 
 Los módulos se crean a medida que se necesitan.
@@ -35,3 +35,10 @@ Python 3.14. Grupos de dependencias:
 | `spikes` | Herramientas de `spikes/` para grabar y comprobar sesiones: reproductor (`pyautogui`, `pygetwindow`, `pillow`), voz y análisis de audio (`av`, `sounddevice`) |
 
 `spikes/` contiene los experimentos del Sprint 0 (reproductor, comparador, Sandbox). No forma parte del paquete.
+
+`minierp/` es el mini-ERP de los procesos del banco (ADR-006): una página estática (`index.html`, `app.js`, `styles.css`) que se abre en Edge sin servidor. Los datos de cada caso van en `minierp/datos.js`, que genera `snap2bpmn.bench.cases` y no se sube a git:
+
+```powershell
+uv run python -m snap2bpmn.bench.cases ..\banco\procesos\p1-facturas\datos\v3-incidencia.json <carpeta>
+uv run python -m snap2bpmn.bench.traces   # vuelve a generar las trazas de banco/procesos/*/trazas/
+```

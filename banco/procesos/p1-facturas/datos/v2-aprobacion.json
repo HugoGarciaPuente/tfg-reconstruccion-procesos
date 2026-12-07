@@ -1,0 +1,23 @@
+{
+  "process": "p1-facturas",
+  "variant": "v2-aprobacion",
+  "description": "La factura cuadra con el pedido pero supera 1.000 €: se envía a aprobación.",
+  "work_date": "2026-12-09",
+  "request": {
+    "supplier_id": "S05",
+    "invoice_number": "IB-2026-0457",
+    "purchase_order_id": "PC-2026-0145",
+    "amount": 2150.0
+  },
+  "expected_outcome": "Pendiente de aprobación",
+  "emails": [
+    {
+      "from_name": "Informática Breogán",
+      "from": "facturacion@informatica-breogan.example",
+      "subject": "Factura IB-2026-0457",
+      "date": "2026-12-09T09:05:00+01:00",
+      "body": "Buenos días:\n\nAdjuntamos los datos de la factura IB-2026-0457 por los equipos informáticos de su pedido PC-2026-0145.\nImporte total: 2.150,00 €. Vencimiento: 08/01/2027.\n\nUn saludo,\nFacturación\nInformática Breogán"
+    }
+  ],
+  "erp": {}
+}

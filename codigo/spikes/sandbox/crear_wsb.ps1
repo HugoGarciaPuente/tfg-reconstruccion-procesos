@@ -3,6 +3,7 @@
 #
 # Uso (desde la raíz del repositorio):
 #   powershell -ExecutionPolicy Bypass -File codigo\spikes\sandbox\crear_wsb.ps1 [-Microfono] [-Aplicaciones] [-Preparar]
+#     [-Caso banco\procesos\<proceso>\datos\<variante>.json]
 #   Start-Process herramientas\sandbox\snapprocess.wsb
 #
 # Dentro del Sandbox:
@@ -11,17 +12,32 @@
 #   - C:\sandbox-config        -> codigo\spikes\sandbox\ (solo lectura: arranque y formulario)
 # Sin red, sin portapapeles compartido ni GPU: el Sandbox no ve nada del equipo salvo estas tres
 # carpetas. El micrófono del equipo solo se pasa al Sandbox con -Microfono (sesiones con voz).
+#
+# -Caso prepara un caso del banco (ADR-006): genera en herramientas\sandbox\caso\ los datos del mini-ERP,
+# el correo de Thunderbird y la hoja de Calc, y copia allí el mini-ERP. Implica -Aplicaciones.
 
-param([switch]$Microfono, [switch]$Aplicaciones, [switch]$Preparar)
+param([switch]$Microfono, [switch]$Aplicaciones, [switch]$Preparar, [string]$Caso)
 $audio = if ($Microfono) { "Enable" } else { "Disable" }
 $argumentos = ""
-if ($Aplicaciones) { $argumentos += " -Aplicaciones" }
+if ($Aplicaciones -or $Caso) { $argumentos += " -Aplicaciones" }
 if ($Preparar) { $argumentos += " -Preparar" }
 
 $repo = (Resolve-Path "$PSScriptRoot\..\..\..").Path
 $salida = Join-Path $repo "banco\sesiones\sandbox"
 $destino = Join-Path $repo "herramientas\sandbox"
 New-Item -ItemType Directory -Force $salida, $destino | Out-Null
+
+if ($Caso) {
+  # The case folder is inside herramientas\, which the Sandbox already sees (read-only)
+  $carpetaCaso = Join-Path $destino "caso"
+  if (Test-Path $carpetaCaso) { Remove-Item -Recurse -Force $carpetaCaso }
+  $python = Join-Path $repo "codigo\.venv\Scripts\python.exe"
+  & $python -m snap2bpmn.bench.cases (Resolve-Path $Caso).Path $carpetaCaso
+  if ($LASTEXITCODE -ne 0) { throw "No se pudo generar el caso $Caso" }
+  Copy-Item (Join-Path $repo "codigo\minierp") (Join-Path $carpetaCaso "minierp") -Recurse
+  Remove-Item (Join-Path $carpetaCaso "minierp\datos.js") -ErrorAction SilentlyContinue
+  $argumentos += " -Caso"
+}
 
 $wsb = @"
 <Configuration>

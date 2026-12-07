@@ -1,0 +1,23 @@
+{
+  "process": "p1-facturas",
+  "variant": "v1-registro-directo",
+  "description": "La factura cuadra con el pedido y no supera 1.000 €: se registra.",
+  "work_date": "2026-12-09",
+  "request": {
+    "supplier_id": "S01",
+    "invoice_number": "F-2026-0123",
+    "purchase_order_id": "PC-2026-0141",
+    "amount": 250.0
+  },
+  "expected_outcome": "Registrada",
+  "emails": [
+    {
+      "from_name": "Distribuciones Miño",
+      "from": "facturacion@distribuciones-mino.example",
+      "subject": "Factura F-2026-0123",
+      "date": "2026-12-09T08:41:00+01:00",
+      "body": "Buenos días:\n\nLes remitimos la factura F-2026-0123 correspondiente a su pedido PC-2026-0141 (suministro de material de oficina de noviembre).\nImporte total: 250,00 €. Vencimiento: 08/01/2027.\n\nUn saludo,\nDepartamento de facturación\nDistribuciones Miño"
+    }
+  ],
+  "erp": {}
+}

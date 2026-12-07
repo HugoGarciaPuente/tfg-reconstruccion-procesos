@@ -1,0 +1,23 @@
+{
+  "process": "p1-facturas",
+  "variant": "v3-incidencia",
+  "description": "El importe de la factura no coincide con el del pedido: se registra una incidencia y se responde al proveedor.",
+  "work_date": "2026-12-09",
+  "request": {
+    "supplier_id": "S03",
+    "invoice_number": "TR-0982",
+    "purchase_order_id": "PC-2026-0143",
+    "amount": 655.0
+  },
+  "expected_outcome": "Incidencia",
+  "emails": [
+    {
+      "from_name": "Talleres Ría",
+      "from": "administracion@talleres-ria.example",
+      "subject": "Factura TR-0982",
+      "date": "2026-12-09T09:30:00+01:00",
+      "body": "Buenos días:\n\nLes enviamos la factura TR-0982 por la reparación de la carretilla del almacén (pedido PC-2026-0143).\nImporte total: 655,00 €. Vencimiento: 08/01/2027.\n\nUn saludo,\nAdministración\nTalleres Ría"
+    }
+  ],
+  "erp": {}
+}

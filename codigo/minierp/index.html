@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mini-ERP Arume</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand" id="company">Mini-ERP</span>
+  <span class="workdate" id="workdate"></span>
+  <span class="user">Usuario: Administración</span>
+</header>
+<nav class="side" aria-label="Menú principal">
+  <a href="#/">Inicio</a>
+  <p class="section">Compras</p>
+  <a href="#/compras/pedidos">Pedidos de compra</a>
+  <a href="#/compras/facturas">Facturas de proveedor</a>
+  <p class="section">Ventas</p>
+  <a href="#/ventas/clientes">Clientes</a>
+  <a href="#/ventas/pedidos">Pedidos de cliente</a>
+  <p class="section">Almacén</p>
+  <a href="#/almacen/articulos">Artículos y stock</a>
+  <p class="section">Posventa</p>
+  <a href="#/posventa/reclamaciones">Reclamaciones</a>
+  <p class="section">Correo</p>
+  <a href="#/correo/enviados">Correos enviados</a>
+</nav>
+<main id="view" tabindex="-1"></main>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

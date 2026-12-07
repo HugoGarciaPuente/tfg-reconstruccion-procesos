@@ -15,7 +15,9 @@ Formato:
 
 ## 2026-12-07
 - **Hecho (#7):** propuesta de cinco procesos candidatos (`banco/procesos/candidatos.md`), con variantes, decisiones, fricciones y una valoración de cada uno. Decisión (ADR-005): P1 (facturas), P2 (pedidos) y P4 (reclamaciones) para empezar; se revisará tras probar el reconstructor. No hace falta enviar la propuesta a los tutores.
-- **Siguiente:** mini-ERP (#16) con las pantallas de P1, P2 y P4; línea temporal (#20).
+- **Hecho (#16):** mini-ERP estático (HTML + JS en Edge, sin red) con las pantallas de P1, P2 y P4, y doce casos (cuatro variantes por proceso) que se generan por ejecución: datos del mini-ERP, correo para Thunderbird y hoja para Calc (`snap2bpmn.bench.cases`). Una traza por proceso (`snap2bpmn.bench.traces`). ADR-006.
+- **Hecho (grabaciones):** P1 v3, P2 v3 y P4 v2 en el Sandbox: todas las acciones registradas, 0 px y `Dropped=0`, con el proceso completo. Las primeras de P1 y P4 pasaron el control de calidad, pero sus clics fallaban porque la pantalla salía desplazada (el foco en la zona principal). Arreglado y repetido. Hallazgos: el control de calidad de la captura no basta, hay que comprobar el resultado del caso (nuevo R9); SnapProcess registra el control de la pantalla siguiente en los clics que cambian de pantalla (3 de 18 correctos) y no registra la flecha abajo en un desplegable, que se sustituyó por botones de opción.
+- **Siguiente:** revisar la PR de #16; línea temporal (#20); avisar a los tutores de los fallos de SnapProcess.
 - **Bloqueos:** ninguno.
 
 ## 2026-12-04
