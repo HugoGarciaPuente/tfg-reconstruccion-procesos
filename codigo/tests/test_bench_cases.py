@@ -49,7 +49,8 @@ def expected_p2(request: dict, data: dict) -> str:
     total = sum(articles[line["code"]]["price"] * line["quantity"] for line in request["lines"])
     customer = by("customers", "id", data).get(request.get("customer_id"))
     if customer is None:
-        customer = {"credit_limit": float("inf"), "outstanding": 0.0}  # new customer, created on the spot
+        # new customer, created on the spot with the credit limit of the case
+        customer = {"credit_limit": request["new_customer"]["credit_limit"], "outstanding": 0.0}
     if customer["outstanding"] + total > customer["credit_limit"]:
         return "Bloqueado"
     if any(articles[line["code"]]["stock"] < line["quantity"] for line in request["lines"]):
