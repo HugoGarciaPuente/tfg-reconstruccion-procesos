@@ -89,7 +89,7 @@ El estudiante elige **formato A, voz B y secretos A**.
 ## Consecuencias
 
 - Las fases 3 y 4 leen solo la línea temporal. La decisión del ADR-004 será acertada si no necesitan `session.json`.
-- La línea temporal de las 20 sesiones grabadas (28 ficheros, contando las copias) se genera sin valores desconocidos. En las 8 sesiones con referencia del reproductor, cada acción tiene su evento y el único evento sobrante es el clic para parar, marcado como ruido (pruebas en `codigo/tests/test_timeline_recorded.py`).
+- La línea temporal de las 14 sesiones grabadas del manifiesto se genera sin valores desconocidos. En las 9 sesiones con referencia del reproductor, cada acción tiene su evento (salvo `Ctrl+A`, que SnapProcess no registra) y el único evento sobrante es el clic para parar, marcado como ruido (pruebas en `codigo/tests/test_timeline_recorded.py`).
 - Sin corrección del audio, cada frase de la sesión con voz cae en el tramo de la acción que la sigue (comprobado en la prueba). Si en sesiones más largas el error crece, se revisará la decisión de la voz.
 - La exportación a un estándar (OCEL 2.0 o XES) queda para la fase 4, cuando haya casos y objetos de negocio.
 - Queda pendiente tapar los secretos en las capturas (fase 3, con OCR).

@@ -25,9 +25,10 @@ cd codigo && uv sync && cd ..   # crea codigo/.venv con las dependencias de los 
 # 1. Abrir el Sandbox (ver ../sandbox/README.md), maximizarlo e iniciar la grabación en SnapProcess dentro
 # 2. Lanzar el reproductor (mover el ratón a una esquina lo aborta)
 codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/replay.py codigo/spikes/snapprocess_smoke/trace_sandbox.json --out banco/sesiones/<sesión> --pace klm --seed 1 --window "Windows Sandbox"
-# 3. Detener y guardar la grabación; queda en banco/sesiones/sandbox/SnapProcess/Recuperables/<grabación>
+# 3. Detener y guardar la grabación; mover el ZIP de banco/sesiones/sandbox/SnapProcess/ a banco/sesiones/<sesión>/grabacion.zip
+#    y borrar la copia de recuperación (banco/sesiones/sandbox/SnapProcess/Recuperables/)
 # 4. Control de calidad
-codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/compare.py banco/sesiones/<sesión>/acciones.jsonl banco/sesiones/sandbox/SnapProcess/Recuperables/<grabación> --offset 0 40 --report banco/resultados/<fecha>-<prueba>/informe.md
+codigo/.venv/Scripts/python codigo/spikes/snapprocess_smoke/compare.py banco/sesiones/<sesión>/acciones.jsonl banco/sesiones/<sesión>/grabacion.zip --offset 0 40 --report banco/resultados/<fecha>-<prueba>/informe.md
 ```
 
 La sesión vale si todas las acciones aparecen registradas (salvo `Ctrl+A`, que SnapProcess no registra), el error de los clics es de 0 px y `Dropped` es 0.
