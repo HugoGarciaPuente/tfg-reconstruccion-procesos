@@ -11,26 +11,28 @@
 
 ## Resultados
 
-**Conversión:** los 28 `session.json` de `banco/sesiones/` se convierten sin valores desconocidos del cliente. Corresponden a 20 sesiones distintas, porque algunas grabaciones están dos veces (la copia de recuperación de SnapProcess y la carpeta `grabacion/` de la sesión). Las cifras siguientes cuentan cada sesión una vez: 455 eventos.
+Cifras recalculadas sobre las 14 sesiones del manifiesto, después de ordenar `banco/sesiones/` (2026-12-07; una carpeta por sesión con su `grabacion.zip`, sin duplicados ni pruebas descartadas).
+
+**Conversión:** las 14 grabaciones se convierten sin valores desconocidos del cliente: 292 eventos.
 
 | Clics | Escritura | Teclas | Rueda |
 | --- | --- | --- | --- |
-| 278 | 91 | 77 | 9 |
+| 184 | 54 | 45 | 9 |
 
-**Coincidencia con el reproductor:** en las 8 sesiones con `acciones.jsonl` y la grabación descomprimida (2026-12-04 y 2026-12-07), cada clic, escritura y tecla del reproductor tiene su evento, del mismo tipo y en su ventana de tiempo, y los clics en el mismo punto. En las 8, el único evento sobrante es el último clic, en la barra de tareas para parar la grabación, y queda marcado como `recorder_stop`. En las 20 sesiones el último evento es ese clic.
+**Coincidencia con el reproductor:** en las 9 sesiones reproducidas en el Sandbox con `acciones.jsonl` (2026-12-02, 2026-12-04 y 2026-12-07), cada acción de entrada del reproductor (clic, doble clic, clic derecho, rueda, escritura, tecla y atajo) tiene su evento, del mismo tipo y en su ventana de tiempo, y los clics en el mismo punto. La única excepción es `Ctrl+A`, que SnapProcess no registra (ADR-001), en las tres sesiones del 2026-12-02 que lo usan. En las 9, el único evento sobrante es el último clic, en la barra de tareas para parar la grabación, y queda marcado como `recorder_stop`. En las 14 sesiones el último evento es ese clic.
 
 **Voz:** en la sesión con voz por cable (`2026-12-02-sandbox-voz-cable`), sin corregir el desfase de la pista, cada una de las 5 frases empieza dentro del tramo de audio de la acción que la sigue.
 
-**Calidad del control en los 278 clics:**
+**Calidad del control en los 184 clics:**
 
 | Aplicación | `named` | `unnamed` | `stale` | `missing` |
 | --- | --- | --- | --- | --- |
-| Edge (`msedge`) | 54 | 23 | 55 | 7 |
-| Barra de tareas y escritorio (`explorer`) | — | 55 | — | 4 |
-| Thunderbird | 10 | 22 | — | 6 |
-| LibreOffice (`soffice.bin`) | 9 | 1 | — | 11 |
-| Otras (Bloc de notas, Chrome y otras, en las pruebas fuera del Sandbox del 2026-11-16 y el 2026-12-02) | 17 | 1 | — | 3 |
-| **Total** | **90** | **102** | **55** | **31** |
+| Edge (`msedge`) | 44 | 6 | 35 | 6 |
+| Barra de tareas y escritorio (`explorer`) | — | 34 | — | 3 |
+| Thunderbird | 5 | 13 | — | 5 |
+| LibreOffice (`soffice.bin`) | 7 | 1 | — | 8 |
+| Otras (Bloc de notas, aplicación de Claude y `ApplicationFrameHost`, en las dos pruebas de humo fuera del Sandbox del 2026-12-02) | 14 | — | — | 3 |
+| **Total** | **70** | **54** | **35** | **25** |
 
 `stale` solo se detecta en páginas web, así que en las demás aplicaciones un control de otro momento puede quedar como `named`.
 

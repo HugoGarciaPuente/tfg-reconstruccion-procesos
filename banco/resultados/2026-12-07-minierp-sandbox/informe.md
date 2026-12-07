@@ -44,11 +44,11 @@ Las primeras grabaciones de P1 y P4 (12:54 y 12:57) pasan el control de calidad 
 
 **Consecuencia para el banco:** el control de calidad de ADR-001 comprueba la captura, no el proceso. Hace falta comprobar también el resultado del caso, porque una sesión que pasa el control puede tener la variante equivocada (P4 habría quedado como «sustitución» en el ERP y «reembolso» en el correo y la hoja). Por ahora se comprueba a mano con las capturas.
 
-Las sesiones fallidas se conservan en local como prueba del fallo y figuran en el manifiesto como no válidas. La primera de P2 es válida, pero se grabó con el mini-ERP anterior al arreglo.
+Las sesiones fallidas se descartaron al ordenar las sesiones (2026-12-07) y ya no figuran en el manifiesto; quedan sus informes de control de calidad en esta carpeta. La primera de P2 es válida, pero se grabó con el mini-ERP anterior al arreglo.
 
 ### Desplegable sustituido por botones de opción
 
-En el primer intento de P1 (12:32; informe `acciones-p1-v3-desplegable.md`), la plantilla de respuesta se elegía en un desplegable. La flecha abajo dentro de la lista abierta **no quedó registrada** (`key down` sin paso; 33 pasos, `Dropped=0`). Como SnapProcess no registra esa tecla, todas las elecciones del mini-ERP pasaron a ser botones de opción, cuyo clic sí queda registrado con su nombre (`RadioButton 'Discrepancia de importe'`). De ese intento queda solo la copia de recuperación de SnapProcess (`banco/sesiones/sandbox/SnapProcess/Recuperables/20261207-123240-Grabacion-a94076`), sin carpeta de sesión ni fila en el manifiesto.
+En el primer intento de P1 (12:32; informe `acciones-p1-v3-desplegable.md`), la plantilla de respuesta se elegía en un desplegable. La flecha abajo dentro de la lista abierta **no quedó registrada** (`key down` sin paso; 33 pasos, `Dropped=0`). Como SnapProcess no registra esa tecla, todas las elecciones del mini-ERP pasaron a ser botones de opción, cuyo clic sí queda registrado con su nombre (`RadioButton 'Discrepancia de importe'`). La grabación de ese intento no tenía carpeta de sesión ni fila en el manifiesto y se descartó al ordenar las sesiones (2026-12-07).
 
 ### Nombre del control en Edge
 

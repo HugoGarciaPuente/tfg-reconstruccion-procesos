@@ -2,8 +2,8 @@
 
 Inputs:
   - ``acciones.jsonl`` written by ``replay.py`` (what the agent did, with times)
-  - a SnapProcess session folder (``session.json``; falls back to ``clicks.jsonl``,
-    which only contains clicks)
+  - a SnapProcess session: the zip it saves (``grabacion.zip``) or a folder with
+    ``session.json`` (falls back to ``clicks.jsonl``, which only contains clicks)
 
 Output: a Markdown report on stdout (and in ``--report`` if given) with, for each
 input action, the SnapProcess steps recorded in its time window, plus a summary
@@ -11,7 +11,7 @@ input action, the SnapProcess steps recorded in its time window, plus a summary
 burst duration vs. real typing time, screenshots).
 
 Usage:
-    python compare.py <run_dir>/acciones.jsonl <snapprocess_session_dir> [--report informe.md]
+    python compare.py <run_dir>/acciones.jsonl <run_dir>/grabacion.zip [--report informe.md]
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ import argparse
 import json
 import re
 import sys
+import zipfile
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -54,6 +55,10 @@ def ts(s: str) -> float:
 
 
 def load_steps(session_dir: Path) -> tuple[list[dict], dict, str]:
+    if zipfile.is_zipfile(session_dir):
+        d = json.loads(zipfile.ZipFile(session_dir).read("session.json").decode("utf-8-sig"))
+        meta = {k: d.get(k) for k in ("Version", "Started", "Ended", "Dropped", "Limits")}
+        return d["Steps"], meta, f"session.json ({session_dir.name})"
     sj = session_dir / "session.json"
     if sj.exists():
         d = json.loads(sj.read_text(encoding="utf-8-sig"))

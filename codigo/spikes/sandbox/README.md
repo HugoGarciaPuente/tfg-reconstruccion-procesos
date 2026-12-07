@@ -29,7 +29,7 @@ Start-Process herramientas\sandbox\snapprocess.wsb
 Después:
 
 1. Maximizar la ventana «Windows Sandbox»; las posiciones de `trace_sandbox.json` están calibradas así a 1920×1080.
-2. Dentro del Sandbox, iniciar la grabación en SnapProcess. Se guarda en `banco/sesiones/sandbox/SnapProcess/Recuperables/`.
+2. Dentro del Sandbox, iniciar la grabación en SnapProcess. Al guardarla, el ZIP queda en `banco/sesiones/sandbox/SnapProcess/` y la copia de recuperación en `Recuperables/`. El ZIP se mueve a `banco/sesiones/<sesión>/grabacion.zip` y la copia de recuperación se borra (ver `../../../banco/sesiones/README.md`).
 3. Ejecutar el reproductor desde el anfitrión con la protección de ventana (`--window "Windows Sandbox"`; en `act.py` viene activada por defecto).
 4. Al comparar, usar `compare.py --offset 0 40`. Las coordenadas grabadas empiezan debajo de la barra de título de la ventana.
 5. Cerrar el Sandbox con `wsb stop --id <id>` (el id lo da `wsb list`). Si se fuerza el cierre, la máquina virtual sigue ocupando memoria unos minutos, y el siguiente Sandbox puede no arrancar.

@@ -1,14 +1,15 @@
 """Phase 1 on the sessions recorded for the benchmark.
 
 Recorded sessions are not in git (``banco/sesiones/``), so these tests are skipped
-where they are missing. Where the replayer's reference (``acciones.jsonl``) is next
-to the recording, every click it made must be in the session at the same point.
+where they are missing. Each session folder holds the zip SnapProcess saved
+(``grabacion.zip``) and, if the replayer made it, its reference (``acciones.jsonl``).
+Where the replayer ran inside Windows Sandbox, every click it made must be in the
+session at the same point.
 """
 
 from __future__ import annotations
 
 import json
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -21,25 +22,29 @@ SANDBOX_OFFSET = (0, 40)
 
 
 def recorded_sessions() -> list[Path]:
-    """Session folders and zips. A zip without session.json is not a session: the manifest
-    records it as an interrupted test (2026-12-01-humo-haiku)."""
+    """The recording of each session folder (``banco/sesiones/<session>/grabacion.zip``)."""
     if not SESSIONS.is_dir():
         return []
-    folders = sorted({p.parent for p in SESSIONS.rglob("session.json")})
-    zips = [p for p in sorted(SESSIONS.rglob("*.zip")) if "session.json" in zipfile.ZipFile(p).namelist()]
-    return folders + zips
+    return sorted(SESSIONS.glob("*/grabacion.zip"))
+
+
+def replayed_in_sandbox(folder: Path) -> bool:
+    """Whether the replayer made the session inside Windows Sandbox (its reference starts by focusing
+    the Sandbox window). The smoke tests of 2026-12-02 ran on the host, and the Haiku agent's session
+    was made with act.py, without the replayer's timed reference."""
+    actions = folder / "acciones.jsonl"
+    if not (actions.is_file() and (folder / "replay-meta.json").is_file()):
+        return False
+    first = json.loads(actions.read_text(encoding="utf-8").splitlines()[0])
+    return first["op"] == "focus" and first.get("window") == "Windows Sandbox"
 
 
 def replayed_sessions() -> list[Path]:
-    """Benchmark folders with the replayer's reference and the unzipped recording."""
-    if not SESSIONS.is_dir():
-        return []
-    return sorted(
-        p.parent for p in SESSIONS.glob("*/grabacion/session.json") if (p.parents[1] / "acciones.jsonl").is_file()
-    )
+    """Recordings of the sessions the replayer made inside Windows Sandbox."""
+    return [p for p in recorded_sessions() if replayed_in_sandbox(p.parent)]
 
 
-@pytest.mark.parametrize("path", recorded_sessions(), ids=lambda p: p.name)
+@pytest.mark.parametrize("path", recorded_sessions(), ids=lambda p: p.parent.name)
 def test_recorded_session_loads(path: Path) -> None:
     session = load_session(path)
     assert session.version == 4
