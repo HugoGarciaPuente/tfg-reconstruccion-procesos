@@ -21,8 +21,8 @@ Los procesos elegidos (ADR-005) y su BPMN de referencia (ADR-008). Cada carpeta 
 
 ## Regenerar las imágenes
 
-Las imágenes salen del `.bpmn` y hay que regenerarlas al cambiarlo (desde la raíz del repositorio, con Node 24 o posterior):
+Las imágenes salen del `.bpmn` y hay que regenerarlas al cambiarlo (desde la raíz del repositorio, con Node 24 o posterior). En PowerShell se usa `npx.cmd`, porque la directiva de ejecución de Windows bloquea `npx.ps1`:
 
 ```powershell
-foreach ($p in "p1-facturas", "p2-pedidos", "p4-reclamaciones") { npx -y @miragon/bpmn-cli@0.10.0 render "banco/procesos/$p/referencia.bpmn" -o "banco/procesos/$p/referencia.png" }
+foreach ($p in "p1-facturas", "p2-pedidos", "p4-reclamaciones") { npx.cmd -y @miragon/bpmn-cli@0.10.0 render "banco/procesos/$p/referencia.bpmn" -o "banco/procesos/$p/referencia.png" }
 ```
