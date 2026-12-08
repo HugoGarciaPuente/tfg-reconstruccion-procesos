@@ -1,0 +1,850 @@
+{
+ "format": "snap2bpmn-interpretation/1",
+ "session": {
+  "id": "88dde950291f4e3786b90dc11820f246",
+  "name": "Grabación 2026-12-07 13-10"
+ },
+ "timeline": "snap2bpmn-timeline/1",
+ "interpreter": {
+  "name": "ocr",
+  "model": "windows-ocr:es-ES"
+ },
+ "inputs": [
+  "events",
+  "image"
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "kind": "click",
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [],
+   "objects": [],
+   "redactions": [],
+   "seconds": 0.44
+  },
+  {
+   "seq": 2,
+   "kind": "click",
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "> Carpetas locales",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Q",
+     "value": "Carpetas locales"
+    }
+   ],
+   "objects": [],
+   "redactions": [],
+   "seconds": 0.218
+  },
+  {
+   "seq": 3,
+   "kind": "click",
+   "screen": "No se encontró ningún mensaje",
+   "target": {
+    "text": "e Bandeja de entrada",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Band"
+    }
+   ],
+   "objects": [],
+   "redactions": [],
+   "seconds": 0.185
+  },
+  {
+   "seq": 4,
+   "kind": "click",
+   "screen": "O",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bandeja de entrada O"
+    }
+   ],
+   "objects": [
+    {
+     "type": "email",
+     "id": "administracion@talleres-ria.example"
+    },
+    {
+     "type": "id",
+     "id": "TR-0982"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.158
+  },
+  {
+   "seq": 5,
+   "kind": "click",
+   "screen": "e",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bandeja de entrada"
+    },
+    {
+     "label": "Importe total",
+     "value": "655,99 € . Vencimiento: e8/e1/2Ô27."
+    }
+   ],
+   "objects": [
+    {
+     "type": "email",
+     "id": "administracion@talleres-ria.example"
+    },
+    {
+     "type": "id",
+     "id": "TR-0982"
+    },
+    {
+     "type": "email",
+     "id": "administracion@arume.example"
+    },
+    {
+     "type": "id",
+     "id": "TR-9982"
+    },
+    {
+     "type": "amount",
+     "id": "655,99 €"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.246
+  },
+  {
+   "seq": 6,
+   "kind": "click",
+   "screen": "Inicio",
+   "target": {
+    "text": "Bandeja de salida",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [],
+   "redactions": [],
+   "seconds": 0.175
+  },
+  {
+   "seq": 7,
+   "kind": "click",
+   "screen": "Pedidos de compra",
+   "target": {
+    "text": "Facturas pendientes de aprobación",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    },
+    {
+     "label": "Buscar por número o proveedor",
+     "value": ""
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "PC-2026-0131"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0136"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0141"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0142"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0144"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0145"
+    },
+    {
+     "type": "amount",
+     "id": "310,00 €"
+    },
+    {
+     "type": "amount",
+     "id": "890,00 €"
+    },
+    {
+     "type": "amount",
+     "id": "250,00 €"
+    },
+    {
+     "type": "amount",
+     "id": "5,00 €"
+    },
+    {
+     "type": "amount",
+     "id": "320,00 €"
+    },
+    {
+     "type": "amount",
+     "id": "2.150,00 €"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.235
+  },
+  {
+   "seq": 8,
+   "kind": "typing",
+   "typed": {
+    "field": "Buscar por número o proveedor",
+    "value": "PC-2026-0143",
+    "before": "",
+    "evidence": [
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "seq": 10,
+   "kind": "click",
+   "screen": "Pedidos de compra",
+   "target": {
+    "text": "PC-2026-0131",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    },
+    {
+     "label": "Buscar por número o proveedor",
+     "value": "PC-2026-0143"
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    },
+    {
+     "type": "amount",
+     "id": "615,00 €"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.208
+  },
+  {
+   "seq": 11,
+   "kind": "click",
+   "screen": "Pedido de compra PC-2026-0143",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    },
+    {
+     "type": "amount",
+     "id": "615,00 €"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.181
+  },
+  {
+   "seq": 12,
+   "kind": "click",
+   "screen": "Nueva factura de proveedor",
+   "target": {
+    "text": "Número de factura",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ría"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Número de factura",
+     "value": ""
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Importe (€)",
+     "value": ""
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.197
+  },
+  {
+   "seq": 13,
+   "kind": "typing",
+   "typed": {
+    "field": "Número de factura",
+    "value": "TR-0982",
+    "before": "",
+    "evidence": [
+     12,
+     14
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "kind": "click",
+   "screen": "Nueva factura de proveedor",
+   "target": {
+    "text": "Importe (€)",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ría"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Número de factura",
+     "value": "TR-0982"
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    },
+    {
+     "type": "id",
+     "id": "TR-0982"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.203
+  },
+  {
+   "seq": 15,
+   "kind": "typing",
+   "typed": {
+    "field": "Importe (€)",
+    "value": "655,00",
+    "before": null,
+    "evidence": [
+     14,
+     16
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "kind": "click",
+   "screen": "Nueva factura de proveedor",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ría"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Número de factura",
+     "value": "TR-0982"
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Importe (€)",
+     "value": "655,00"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    },
+    {
+     "type": "id",
+     "id": "TR-0982"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.206
+  },
+  {
+   "seq": 17,
+   "kind": "click",
+   "screen": "Factura TR-0982",
+   "target": {
+    "text": "Número de factura",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "TR-0982"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    },
+    {
+     "type": "amount",
+     "id": "655,00 €"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.184
+  },
+  {
+   "seq": 18,
+   "kind": "click",
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Estado",
+    "kind": "checkbox"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Para",
+     "value": "administracion@talleres-ria.example"
+    },
+    {
+     "label": "Asunto",
+     "value": ""
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "email",
+     "id": "administracion@talleres-ria.example"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.193
+  },
+  {
+   "seq": 19,
+   "kind": "click",
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Enviar",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Para",
+     "value": "administracion@talleres-ria.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "@ Discrepancia de importe"
+    },
+    {
+     "label": "Asunto",
+     "value": "Factura TR-0982: importe distinto del pedido"
+    },
+    {
+     "label": "Factura TR-0982",
+     "value": "importe distinto del pedido"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "email",
+     "id": "administracion@talleres-ria.example"
+    },
+    {
+     "type": "id",
+     "id": "TR-0982"
+    },
+    {
+     "type": "id",
+     "id": "PC-2026-0143"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.21
+  },
+  {
+   "seq": 20,
+   "kind": "click",
+   "screen": "Correos enviados",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Factura TR-0982",
+     "value": "importe distinto del pedido"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "objects": [
+    {
+     "type": "email",
+     "id": "administracion@talleres-ria.example"
+    },
+    {
+     "type": "id",
+     "id": "TR-0982"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.177
+  },
+  {
+   "seq": 21,
+   "kind": "click",
+   "screen": "LYI",
+   "target": {
+    "text": "2026 1-16",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "E-2026-0098 RÇ-2026-0L",
+     "value": ""
+    },
+    {
+     "label": "Promedio",
+     "value": "; Suma: 0"
+    },
+    {
+     "label": "Factura",
+     "value": ""
+    },
+    {
+     "label": "RQ-1187",
+     "value": ""
+    },
+    {
+     "label": "Pedido",
+     "value": ""
+    },
+    {
+     "label": "RÇ-2026-0L",
+     "value": ""
+    },
+    {
+     "label": "D",
+     "value": ""
+    },
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "2026-11-05",
+     "value": "2026 1-16 RQ-1187"
+    },
+    {
+     "label": "lm",
+     "value": ""
+    },
+    {
+     "label": "Estado",
+     "value": ""
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "E-2026-0098"
+    },
+    {
+     "type": "id",
+     "id": "RQ-1187"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.219
+  },
+  {
+   "seq": 22,
+   "kind": "typing",
+   "typed": {
+    "field": "2026-11-05 E-2026-0098 RÇ-2026-0L",
+    "value": "2026-12-0918-0982",
+    "before": null,
+    "evidence": [
+     21,
+     32
+    ]
+   }
+  },
+  {
+   "seq": 24,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     21,
+     32
+    ]
+   }
+  },
+  {
+   "seq": 26,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     21,
+     32
+    ]
+   }
+  },
+  {
+   "seq": 28,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     21,
+     32
+    ]
+   }
+  },
+  {
+   "seq": 30,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     21,
+     32
+    ]
+   }
+  },
+  {
+   "seq": 32,
+   "kind": "click",
+   "screen": "LYI",
+   "target": {
+    "text": "Español (España)",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "Promedio",
+     "value": "; Suma: 0"
+    },
+    {
+     "label": "Factura",
+     "value": ""
+    },
+    {
+     "label": "Pedido",
+     "value": ""
+    },
+    {
+     "label": "lm",
+     "value": ""
+    },
+    {
+     "label": "D",
+     "value": ""
+    },
+    {
+     "label": "2026-11-05 E-2026-0098 RÇ-2026-0L",
+     "value": "2026-12-0918-0982"
+    },
+    {
+     "label": "2026-11-16 RQ-1187",
+     "value": ""
+    },
+    {
+     "label": "RÇ-2026-0L",
+     "value": ""
+    },
+    {
+     "label": "RÇ-2026-01",
+     "value": ""
+    },
+    {
+     "label": "Estado",
+     "value": ""
+    }
+   ],
+   "objects": [
+    {
+     "type": "id",
+     "id": "E-2026-0098"
+    },
+    {
+     "type": "id",
+     "id": "RQ-1187"
+    }
+   ],
+   "redactions": [],
+   "seconds": 0.27
+  }
+ ],
+ "stats": {
+  "screenshots": 18,
+  "errors": 0,
+  "seconds": 3.905,
+  "prompt_tokens": 0,
+  "output_tokens": 0
+ }
+}

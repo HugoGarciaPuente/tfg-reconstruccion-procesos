@@ -1,0 +1,784 @@
+{
+ "format": "snap2bpmn-interpretation/1",
+ "session": {
+  "id": "10dcd8b00e9a475aba85d13cfaeedcb9",
+  "name": "Grabación 2026-12-07 13-13"
+ },
+ "timeline": "snap2bpmn-timeline/1",
+ "interpreter": {
+  "name": "vlm",
+  "model": "qwen3-vl:4b-instruct",
+  "image_width": 1280,
+  "temperature": 0,
+  "context": 8192,
+  "max_answer": 2048
+ },
+ "inputs": [
+  "events",
+  "image"
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "kind": "click",
+   "screen": "Thunderbird - Carpeta local",
+   "target": {
+    "text": "Importar",
+    "kind": "button"
+   },
+   "fields": [],
+   "objects": [],
+   "redactions": [],
+   "seconds": 3.676,
+   "usage": {
+    "prompt_tokens": 1184,
+    "output_tokens": 47
+   }
+  },
+  {
+   "seq": 2,
+   "kind": "click",
+   "screen": "Carpetas locales",
+   "target": {
+    "text": "Carpetas locales",
+    "kind": "tab"
+   },
+   "fields": [],
+   "objects": [],
+   "redactions": [],
+   "seconds": 3.694,
+   "usage": {
+    "prompt_tokens": 1191,
+    "output_tokens": 47
+   }
+  },
+  {
+   "seq": 3,
+   "kind": "click",
+   "screen": "Carpetas locales",
+   "target": {
+    "text": "Bandeja de entrada",
+    "kind": "list_item"
+   },
+   "fields": [],
+   "objects": [],
+   "redactions": [],
+   "seconds": 3.724,
+   "usage": {
+    "prompt_tokens": 1191,
+    "output_tokens": 49
+   }
+  },
+  {
+   "seq": 4,
+   "kind": "click",
+   "screen": "Bandeja de entrada - Carpetas locales - Mozilla Thunderbird",
+   "target": {
+    "text": "Destructora averiada",
+    "kind": "list_item"
+   },
+   "fields": [],
+   "objects": [],
+   "redactions": [],
+   "seconds": 3.877,
+   "usage": {
+    "prompt_tokens": 1197,
+    "output_tokens": 59
+   }
+  },
+  {
+   "seq": 5,
+   "kind": "click",
+   "screen": "Correo electrónico",
+   "target": {
+    "text": "Academia Tambre",
+    "kind": "button"
+   },
+   "fields": [],
+   "objects": [],
+   "redactions": [],
+   "seconds": 3.743,
+   "usage": {
+    "prompt_tokens": 1184,
+    "output_tokens": 46
+   }
+  },
+  {
+   "seq": 6,
+   "kind": "click",
+   "screen": "Inicio",
+   "target": {
+    "text": "Pedidos de cliente",
+    "kind": "menu"
+   },
+   "fields": [
+    {
+     "label": "Facturas pendientes de aprobación",
+     "value": "0"
+    },
+    {
+     "label": "Pedidos bloqueados",
+     "value": "0"
+    },
+    {
+     "label": "Reclamaciones registradas",
+     "value": "1"
+    }
+   ],
+   "objects": [
+    {
+     "type": "order",
+     "id": "0"
+    },
+    {
+     "type": "order",
+     "id": "0"
+    },
+    {
+     "type": "claim",
+     "id": "1"
+    }
+   ],
+   "redactions": [],
+   "seconds": 5.612,
+   "usage": {
+    "prompt_tokens": 1189,
+    "output_tokens": 171
+   }
+  },
+  {
+   "seq": 7,
+   "kind": "click",
+   "screen": "Pedidos de cliente",
+   "target": {
+    "text": "Buscar por número o cliente",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Buscar por número o cliente",
+     "value": ""
+    }
+   ],
+   "objects": [
+    {
+     "type": "pedido",
+     "id": "PV-2026-0288"
+    },
+    {
+     "type": "cliente",
+     "id": "Librería Faro"
+    },
+    {
+     "type": "pedido",
+     "id": "PV-2026-0301"
+    },
+    {
+     "type": "cliente",
+     "id": "Construcciones Atlántico"
+    },
+    {
+     "type": "pedido",
+     "id": "PV-2026-0305"
+    },
+    {
+     "type": "cliente",
+     "id": "Academia Tambre"
+    },
+    {
+     "type": "pedido",
+     "id": "PV-2026-0307"
+    },
+    {
+     "type": "cliente",
+     "id": "Clínica Mandeo"
+    },
+    {
+     "type": "pedido",
+     "id": "PV-2026-0312"
+    },
+    {
+     "type": "cliente",
+     "id": "Hostelería Cies"
+    },
+    {
+     "type": "pedido",
+     "id": "PV-2026-0315"
+    },
+    {
+     "type": "cliente",
+     "id": "Oficinas Lérez"
+    }
+   ],
+   "redactions": [],
+   "seconds": 8.24,
+   "usage": {
+    "prompt_tokens": 1191,
+    "output_tokens": 376
+   }
+  },
+  {
+   "seq": 8,
+   "kind": "typing",
+   "typed": {
+    "field": "Buscar por número o cliente",
+    "value": "Tambre",
+    "before": "",
+    "evidence": [
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "seq": 10,
+   "kind": "click",
+   "screen": "Pedidos de cliente",
+   "target": {
+    "text": "PV-2026-3305",
+    "kind": "cell"
+   },
+   "fields": [
+    {
+     "label": "Buscar por número o cliente",
+     "value": "Tambre"
+    }
+   ],
+   "objects": [
+    {
+     "type": "pedido",
+     "id": "PV-2026-3305"
+    },
+    {
+     "type": "cliente",
+     "id": "Academia Tambre"
+    }
+   ],
+   "redactions": [],
+   "seconds": 4.831,
+   "usage": {
+    "prompt_tokens": 1191,
+    "output_tokens": 131
+   }
+  },
+  {
+   "seq": 11,
+   "kind": "click",
+   "screen": "Pedido PV-2026-0305",
+   "target": {
+    "text": "Registra recepción",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Cliente",
+     "value": "Academia Tambre"
+    },
+    {
+     "label": "Fecha",
+     "value": "18/11/2026"
+    },
+    {
+     "label": "Estado",
+     "value": "Entregado"
+    },
+    {
+     "label": "Total",
+     "value": "119,00 €"
+    }
+   ],
+   "objects": [
+    {
+     "type": "order",
+     "id": "PV-2026-0305"
+    },
+    {
+     "type": "customer",
+     "id": "Academia Tambre"
+    },
+    {
+     "type": "item",
+     "id": "A-106"
+    }
+   ],
+   "redactions": [],
+   "seconds": 6.137,
+   "usage": {
+    "prompt_tokens": 1199,
+    "output_tokens": 224
+   }
+  },
+  {
+   "seq": 12,
+   "kind": "click",
+   "screen": "Nueva reclamación · pedido PV-2026-0305 · Mini-ERP",
+   "target": {
+    "text": "Consultar stock...",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Cliente",
+     "value": "Academia Tambre"
+    },
+    {
+     "label": "Fecha del pedido",
+     "value": "18/11/2026"
+    },
+    {
+     "label": "Total del pedido",
+     "value": "119,00 €"
+    },
+    {
+     "label": "Artículo reclamado",
+     "value": "A-106 · Destructora de papel (1 uds.)"
+    },
+    {
+     "label": "Cantidad reclamada",
+     "value": "1"
+    },
+    {
+     "label": "Motivo",
+     "value": "Producto defectuoso"
+    },
+    {
+     "label": "Stock del artículo",
+     "value": "Consultar stock..."
+    }
+   ],
+   "objects": [
+    {
+     "type": "order",
+     "id": "PV-2026-0305"
+    },
+    {
+     "type": "customer",
+     "id": "Academia Tambre"
+    },
+    {
+     "type": "item",
+     "id": "A-106"
+    },
+    {
+     "type": "claim",
+     "id": "Nueva reclamación · pedido PV-2026-0305"
+    }
+   ],
+   "redactions": [],
+   "seconds": 8.191,
+   "usage": {
+    "prompt_tokens": 1205,
+    "output_tokens": 355
+   }
+  },
+  {
+   "seq": 13,
+   "kind": "click",
+   "screen": "Nueva reclamación · pedido PV-2026-0305 · Mini-ERP",
+   "target": {
+    "text": "Reg. tools",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Cliente",
+     "value": "Academia Tambre"
+    },
+    {
+     "label": "Fecha del pedido",
+     "value": "18/11/2026"
+    },
+    {
+     "label": "Total del pedido",
+     "value": "119,00 €"
+    },
+    {
+     "label": "Artículo reclamado",
+     "value": "A-106 · Destructora de papel (1 uds.)"
+    },
+    {
+     "label": "Cantidad reclamada",
+     "value": "1"
+    },
+    {
+     "label": "Motivo",
+     "value": "Producto defectuoso"
+    },
+    {
+     "label": "Stock del artículo",
+     "value": "0 unidades"
+    }
+   ],
+   "objects": [
+    {
+     "type": "order",
+     "id": "PV-2026-0305"
+    },
+    {
+     "type": "customer",
+     "id": "Academia Tambre"
+    },
+    {
+     "type": "item",
+     "id": "A-106"
+    },
+    {
+     "type": "claim",
+     "id": "Nueva reclamación · pedido PV-2026-0305"
+    }
+   ],
+   "redactions": [],
+   "seconds": 8.238,
+   "usage": {
+    "prompt_tokens": 1205,
+    "output_tokens": 354
+   }
+  },
+  {
+   "seq": 14,
+   "kind": "click",
+   "screen": "Reclamación RC-0022 · Mini-ERP",
+   "target": {
+    "text": "Responsar al cliente",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Cliente",
+     "value": "Academia Tambre"
+    },
+    {
+     "label": "Pedido",
+     "value": "PV-2026-0305"
+    },
+    {
+     "label": "Fecha",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo",
+     "value": "A-106 · Destructora de papel (1 uds.)"
+    },
+    {
+     "label": "Motivo",
+     "value": "Producto defectuoso"
+    },
+    {
+     "label": "Resolución",
+     "value": "Reembolso"
+    },
+    {
+     "label": "Importe",
+     "value": "119,00 €"
+    }
+   ],
+   "objects": [
+    {
+     "type": "claim",
+     "id": "RC-0022"
+    },
+    {
+     "type": "customer",
+     "id": "Academia Tambre"
+    },
+    {
+     "type": "order",
+     "id": "PV-2026-0305"
+    },
+    {
+     "type": "item",
+     "id": "A-106"
+    }
+   ],
+   "redactions": [],
+   "seconds": 8.021,
+   "usage": {
+    "prompt_tokens": 1197,
+    "output_tokens": 336
+   }
+  },
+  {
+   "seq": 15,
+   "kind": "click",
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Reembolso",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "secretaria@academia-tambre.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "Reembolso"
+    },
+    {
+     "label": "Asunto",
+     "value": "Reclamación del pedido PV-2026-0305: reembolso"
+    },
+    {
+     "label": "Mensaje",
+     "value": "Buenos días:\nSentimos las molestias. Les reembolsaremos 119,00 € del pedido PV-2026-0305 en los próximos días.\nUn saludo"
+    }
+   ],
+   "objects": [
+    {
+     "type": "claim",
+     "id": "PV-2026-0305"
+    }
+   ],
+   "redactions": [],
+   "seconds": 6.229,
+   "usage": {
+    "prompt_tokens": 1191,
+    "output_tokens": 231
+   }
+  },
+  {
+   "seq": 16,
+   "kind": "click",
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Enviar",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "secretaria@academia-tambre.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "Reembolso"
+    },
+    {
+     "label": "Asunto",
+     "value": "Reclamación del pedido PV-2026-0305: reembolso"
+    },
+    {
+     "label": "Mensaje",
+     "value": "Buenos días:\nSentimos las molestias. Les reembolsaremos 119,00 € del pedido PV-2026-0305 en los próximos días.\nUn saludo"
+    }
+   ],
+   "objects": [
+    {
+     "type": "claim",
+     "id": "PV-2026-0305"
+    }
+   ],
+   "redactions": [],
+   "seconds": 6.333,
+   "usage": {
+    "prompt_tokens": 1191,
+    "output_tokens": 228
+   }
+  },
+  {
+   "seq": 17,
+   "kind": "click",
+   "screen": "Correos enviados - Mini-ERP",
+   "target": {
+    "text": "Buscar",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Para",
+     "value": "secretaria@academia-tambre.example"
+    },
+    {
+     "label": "Asunto",
+     "value": "Reclamación del pedido PV-2026-0305: reembolso"
+    }
+   ],
+   "objects": [
+    {
+     "type": "claim",
+     "id": "PV-2026-0305"
+    }
+   ],
+   "redactions": [],
+   "seconds": 5.433,
+   "usage": {
+    "prompt_tokens": 1184,
+    "output_tokens": 173
+   }
+  },
+  {
+   "seq": 18,
+   "kind": "click",
+   "screen": "registro-reclamaciones.fods • LibreOffice Calc",
+   "target": {
+    "text": "2026-11-20",
+    "kind": "cell"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": "2026-11-20"
+    },
+    {
+     "label": "Reclamación",
+     "value": "RC-0021"
+    },
+    {
+     "label": "Pedido",
+     "value": "PV-2026-030"
+    },
+    {
+     "label": "Resolución",
+     "value": "Sustitución"
+    },
+    {
+     "label": "Importe",
+     "value": "0"
+    }
+   ],
+   "objects": [
+    {
+     "type": "claim",
+     "id": "RC-0021"
+    },
+    {
+     "type": "order",
+     "id": "PV-2026-030"
+    }
+   ],
+   "redactions": [],
+   "seconds": 6.357,
+   "usage": {
+    "prompt_tokens": 1196,
+    "output_tokens": 235
+   }
+  },
+  {
+   "seq": 19,
+   "kind": "typing",
+   "typed": {
+    "field": "2026-11-20",
+    "value": null,
+    "before": null,
+    "evidence": [
+     18,
+     29
+    ]
+   }
+  },
+  {
+   "seq": 21,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     18,
+     29
+    ]
+   }
+  },
+  {
+   "seq": 23,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     18,
+     29
+    ]
+   }
+  },
+  {
+   "seq": 25,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     18,
+     29
+    ]
+   }
+  },
+  {
+   "seq": 27,
+   "kind": "typing",
+   "typed": {
+    "field": null,
+    "value": null,
+    "before": null,
+    "evidence": [
+     18,
+     29
+    ]
+   }
+  },
+  {
+   "seq": 29,
+   "kind": "click",
+   "screen": "registro-reclamaciones.fods • LibreOffice Calc",
+   "target": {
+    "text": "Reclamaciones",
+    "kind": "tab"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": "2026-11-20"
+    },
+    {
+     "label": "Reclamación",
+     "value": "RC-0021"
+    },
+    {
+     "label": "Pedido",
+     "value": "PV-2026-030"
+    },
+    {
+     "label": "Resolución",
+     "value": "Sustitución"
+    },
+    {
+     "label": "Importe",
+     "value": "0"
+    }
+   ],
+   "objects": [
+    {
+     "type": "claim",
+     "id": "RC-0021"
+    },
+    {
+     "type": "order",
+     "id": "PV-2026-030"
+    },
+    {
+     "type": "resolution",
+     "id": "Sustitución"
+    }
+   ],
+   "redactions": [],
+   "seconds": 6.522,
+   "usage": {
+    "prompt_tokens": 1184,
+    "output_tokens": 250
+   }
+  }
+ ],
+ "stats": {
+  "screenshots": 17,
+  "errors": 0,
+  "seconds": 98.856,
+  "prompt_tokens": 20270,
+  "output_tokens": 3312
+ }
+}

@@ -13,6 +13,12 @@ Formato:
 
 ---
 
+## 2026-12-08
+- **Hecho (diagramas):** PNG de los tres BPMN de referencia junto a cada `referencia.bpmn` y un `banco/procesos/README.md` con las imágenes y el comando para regenerarlas (`npx.cmd`, porque PowerShell bloquea `npx.ps1`).
+- **Hecho (#29):** interpretación de las capturas de la fase 3 (`snap2bpmn.interpretation`, formato `snap2bpmn-interpretation/1`). Decisiones del estudiante (ADR-009): solo imagen por ahora, campos estructurados, dos intérpretes locales (OCR de Windows con reglas y `qwen3-vl:4b-instruct` en Ollama) y lo tecleado deducido comparando capturas. La variante con razonamiento de Qwen3-VL se descartó: no respondía en 6 de 18 capturas. Resultados (`banco/resultados/2026-12-07-interpretacion/`): los dos aciertan los 10 valores tecleados del mini-ERP y ninguno de los 20 de Calc (la tabla no encaja en el modelo de campos y algunos valores no se ven enteros); elemento pulsado, 22 de 71 con el OCR y 49 de 71 con el VLM; 0,2 s frente a 5,45 s por captura. Una ejecución se repitió porque el portátil se suspendió a mitad.
+- **Siguiente:** revisar la PR de #29; decidir cómo tratar lo tecleado en tablas (leer filas, otra fuente o desconocido); que las trazas guarden el texto esperado de cada clic; medir el OCR con sesiones nuevas; fase 4 (reconstrucción).
+- **Bloqueos:** ninguno.
+
 ## 2026-12-07
 - **Hecho (#7):** propuesta de cinco procesos candidatos (`banco/procesos/candidatos.md`), con variantes, decisiones, fricciones y una valoración de cada uno. Decisión (ADR-005): P1 (facturas), P2 (pedidos) y P4 (reclamaciones) para empezar; se revisará tras probar el reconstructor. No hace falta enviar la propuesta a los tutores.
 - **Hecho (#16):** mini-ERP estático (HTML + JS en Edge, sin red) con las pantallas de P1, P2 y P4, y doce casos (cuatro variantes por proceso) que se generan por ejecución: datos del mini-ERP, correo para Thunderbird y hoja para Calc (`snap2bpmn.bench.cases`). Una traza por proceso (`snap2bpmn.bench.traces`). ADR-006.

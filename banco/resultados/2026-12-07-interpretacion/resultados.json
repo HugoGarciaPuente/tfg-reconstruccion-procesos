@@ -1,0 +1,1692 @@
+{
+ "sessions": {
+  "2026-12-07-p1-v3-klm-2": {
+   "ocr": {
+    "typed": {
+     "total": 8,
+     "exact": 3,
+     "loose": 3
+    },
+    "targets": {
+     "total": 17,
+     "match": 5,
+     "empty": 6
+    },
+    "screenshots": 18,
+    "errors": 0,
+    "seconds": 3.905,
+    "seconds_per_screenshot": 0.217,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "PC-2026-0143",
+       "got": "PC-2026-0143",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "expected": "TR-0982",
+       "got": "TR-0982",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "expected": "655,00",
+       "got": "655,00",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 22,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": "2026-12-0918-0982",
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 24,
+       "app": "soffice.bin",
+       "expected": "TR-0982",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 26,
+       "app": "soffice.bin",
+       "expected": "PC-2026-0143",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 28,
+       "app": "soffice.bin",
+       "expected": "655,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 30,
+       "app": "soffice.bin",
+       "expected": "Incidencia",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "> Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "e Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Pedidos de compra",
+       "got": "Bandeja de salida",
+       "match": false
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Facturas pendientes de aprobación",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "PC-2026-0143 in the results",
+       "got": "PC-2026-0131",
+       "match": false
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Registrar factura de este pedido",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Numero de factura",
+       "got": "Número de factura",
+       "match": true
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Importe",
+       "got": "Importe (€)",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Registrar incidencia (amount differs from the order)",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 17,
+       "app": "msedge",
+       "note": "Responder al proveedor",
+       "got": "Número de factura",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "msedge",
+       "note": "template: Discrepancia de importe",
+       "got": "Estado",
+       "match": false
+      },
+      {
+       "seq": 19,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 20,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 21,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "2026 1-16",
+       "match": false
+      }
+     ]
+    }
+   },
+   "vlm": {
+    "typed": {
+     "total": 8,
+     "exact": 3,
+     "loose": 3
+    },
+    "targets": {
+     "total": 17,
+     "match": 10,
+     "empty": 0
+    },
+    "screenshots": 18,
+    "errors": 0,
+    "seconds": 102.698,
+    "seconds_per_screenshot": 5.705,
+    "prompt_tokens": 21439,
+    "output_tokens": 3323,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "PC-2026-0143",
+       "got": "PC-2026-0143",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "expected": "TR-0982",
+       "got": "TR-0982",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "expected": "655,00",
+       "got": "655,00",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 22,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 24,
+       "app": "soffice.bin",
+       "expected": "TR-0982",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 26,
+       "app": "soffice.bin",
+       "expected": "PC-2026-0143",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 28,
+       "app": "soffice.bin",
+       "expected": "655,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 30,
+       "app": "soffice.bin",
+       "expected": "Incidencia",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "Importar",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "Bandera de entrada",
+       "match": false
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "Factura TR-0982",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "Buscar",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Pedidos de compra",
+       "got": "Pedidos de compra",
+       "match": true
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por número o proveedor",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "PC-2026-0143 in the results",
+       "got": "PC-2026-0143",
+       "match": true
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Registrar factura de este pedido",
+       "got": "Registrar factura de este pedido",
+       "match": true
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Numero de factura",
+       "got": "Número de factura",
+       "match": true
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Importe",
+       "got": "Importe (€)",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Registrar incidencia (amount differs from the order)",
+       "got": "Registrar incidencia",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "msedge",
+       "note": "Responder al proveedor",
+       "got": "Responder al proveedor",
+       "match": true
+      },
+      {
+       "seq": 18,
+       "app": "msedge",
+       "note": "template: Discrepancia de importe",
+       "got": "Discrepancia de importe",
+       "match": true
+      },
+      {
+       "seq": 19,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 20,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "Buscar",
+       "match": false
+      },
+      {
+       "seq": 21,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "A4",
+       "match": false
+      }
+     ]
+    }
+   }
+  },
+  "2026-12-07-p2-v3-klm": {
+   "ocr": {
+    "typed": {
+     "total": 8,
+     "exact": 3,
+     "loose": 3
+    },
+    "targets": {
+     "total": 19,
+     "match": 7,
+     "empty": 8
+    },
+    "screenshots": 20,
+    "errors": 0,
+    "seconds": 4.016,
+    "seconds_per_screenshot": 0.201,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "Atlantico",
+       "got": "Atlantico",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "expected": "A-103",
+       "got": "A-103",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "expected": "6",
+       "got": "6",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 24,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 26,
+       "app": "soffice.bin",
+       "expected": "PV-2026-0316",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 28,
+       "app": "soffice.bin",
+       "expected": "C01",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 30,
+       "app": "soffice.bin",
+       "expected": "894,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 32,
+       "app": "soffice.bin",
+       "expected": "Entrega parcial",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "> Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "e Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Clientes",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por nombre o NIF",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "Construcciones Atlantico in the results",
+       "got": "Construcciones Atlántico",
+       "match": true
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Nuevo pedido",
+       "got": "r, ido",
+       "match": false
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Articulo (codigo)",
+       "got": "Artículo (código)",
+       "match": true
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Cantidad",
+       "got": "Cantidad",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Anadir linea",
+       "got": "Añadir línea",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "msedge",
+       "note": "Consultar stock",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "msedge",
+       "note": "Confirmar entrega parcial (stock 4 < 6)",
+       "got": "Total del pedido: 894,00 €",
+       "match": false
+      },
+      {
+       "seq": 19,
+       "app": "msedge",
+       "note": "Responder al cliente",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 20,
+       "app": "msedge",
+       "note": "template: Entrega parcial",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 21,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 22,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 23,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "Facturas de proveedor",
+       "match": false
+      }
+     ]
+    }
+   },
+   "vlm": {
+    "typed": {
+     "total": 8,
+     "exact": 3,
+     "loose": 3
+    },
+    "targets": {
+     "total": 19,
+     "match": 11,
+     "empty": 0
+    },
+    "screenshots": 20,
+    "errors": 0,
+    "seconds": 102.712,
+    "seconds_per_screenshot": 5.136,
+    "prompt_tokens": 23831,
+    "output_tokens": 3037,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "Atlantico",
+       "got": "Atlantico",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "expected": "A-103",
+       "got": "A-103",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "expected": "6",
+       "got": "6",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 24,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 26,
+       "app": "soffice.bin",
+       "expected": "PV-2026-0316",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 28,
+       "app": "soffice.bin",
+       "expected": "C01",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 30,
+       "app": "soffice.bin",
+       "expected": "894,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 32,
+       "app": "soffice.bin",
+       "expected": "Entrega parcial",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "Importar",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "Pedido de sillas",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "Un saludo,",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Clientes",
+       "got": "Clientes",
+       "match": true
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por nombre o NIF",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "Construcciones Atlantico in the results",
+       "got": "Constructores Atlántico",
+       "match": false
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Nuevo pedido",
+       "got": "Nuevo pedido",
+       "match": true
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Articulo (codigo)",
+       "got": "Artículo (código)",
+       "match": true
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Cantidad",
+       "got": "Cantidad",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Anadir linea",
+       "got": "Añadir línea",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "msedge",
+       "note": "Consultar stock",
+       "got": "Consular stock",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "msedge",
+       "note": "Confirmar entrega parcial (stock 4 < 6)",
+       "got": "Confirmar entrega parcial",
+       "match": true
+      },
+      {
+       "seq": 19,
+       "app": "msedge",
+       "note": "Responder al cliente",
+       "got": "Responder al cliente",
+       "match": true
+      },
+      {
+       "seq": 20,
+       "app": "msedge",
+       "note": "template: Entrega parcial",
+       "got": "Entrega parcial",
+       "match": true
+      },
+      {
+       "seq": 21,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 22,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "Buscar",
+       "match": false
+      },
+      {
+       "seq": 23,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "A4",
+       "match": false
+      }
+     ]
+    }
+   }
+  },
+  "2026-12-07-p2-v3-klm-2": {
+   "ocr": {
+    "typed": {
+     "total": 8,
+     "exact": 3,
+     "loose": 3
+    },
+    "targets": {
+     "total": 19,
+     "match": 7,
+     "empty": 8
+    },
+    "screenshots": 20,
+    "errors": 0,
+    "seconds": 3.998,
+    "seconds_per_screenshot": 0.2,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "Atlantico",
+       "got": "Atlantico",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "expected": "A-103",
+       "got": "A-103",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "expected": "6",
+       "got": "6",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 24,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 26,
+       "app": "soffice.bin",
+       "expected": "PV-2026-0316",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 28,
+       "app": "soffice.bin",
+       "expected": "C01",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 30,
+       "app": "soffice.bin",
+       "expected": "894,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 32,
+       "app": "soffice.bin",
+       "expected": "Entrega parcial",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "> Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "e Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Clientes",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por nombre o NIF",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "Construcciones Atlantico in the results",
+       "got": "Construcciones Atlántico",
+       "match": true
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Nuevo pedido",
+       "got": "r, ido",
+       "match": false
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Articulo (codigo)",
+       "got": "Artículo (código)",
+       "match": true
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Cantidad",
+       "got": "Cantidad",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Anadir linea",
+       "got": "Añadir línea",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "msedge",
+       "note": "Consultar stock",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "msedge",
+       "note": "Confirmar entrega parcial (stock 4 < 6)",
+       "got": "Total del pedido: 894,00 €",
+       "match": false
+      },
+      {
+       "seq": 19,
+       "app": "msedge",
+       "note": "Responder al cliente",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 20,
+       "app": "msedge",
+       "note": "template: Entrega parcial",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 21,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 22,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 23,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "Facturas de proveedor",
+       "match": false
+      }
+     ]
+    }
+   },
+   "vlm": {
+    "typed": {
+     "total": 8,
+     "exact": 3,
+     "loose": 3
+    },
+    "targets": {
+     "total": 19,
+     "match": 11,
+     "empty": 0
+    },
+    "screenshots": 20,
+    "errors": 0,
+    "seconds": 104.522,
+    "seconds_per_screenshot": 5.226,
+    "prompt_tokens": 23831,
+    "output_tokens": 3114,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "Atlantico",
+       "got": "Atlantico",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "expected": "A-103",
+       "got": "A-103",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "expected": "6",
+       "got": "6",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 24,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 26,
+       "app": "soffice.bin",
+       "expected": "PV-2026-0316",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 28,
+       "app": "soffice.bin",
+       "expected": "C01",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 30,
+       "app": "soffice.bin",
+       "expected": "894,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 32,
+       "app": "soffice.bin",
+       "expected": "Entrega parcial",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "Importar",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "Pedido de sillas",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "13:15",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Clientes",
+       "got": "Clientes",
+       "match": true
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por nombre o NIF",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "Construcciones Atlantico in the results",
+       "got": "Constructores Atlántico",
+       "match": false
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Nuevo pedido",
+       "got": "Nuevo pedido",
+       "match": true
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Articulo (codigo)",
+       "got": "Artículo (código)",
+       "match": true
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Cantidad",
+       "got": "Cantidad",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Anadir linea",
+       "got": "Añadir línea",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "msedge",
+       "note": "Consultar stock",
+       "got": "Consular stock",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "msedge",
+       "note": "Confirmar entrega parcial (stock 4 < 6)",
+       "got": "Confirmar entrega parcial",
+       "match": true
+      },
+      {
+       "seq": 19,
+       "app": "msedge",
+       "note": "Responder al cliente",
+       "got": "Responder al cliente",
+       "match": true
+      },
+      {
+       "seq": 20,
+       "app": "msedge",
+       "note": "template: Entrega parcial",
+       "got": "Entrega parcial",
+       "match": true
+      },
+      {
+       "seq": 21,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 22,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "Buscar",
+       "match": false
+      },
+      {
+       "seq": 23,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "A4",
+       "match": false
+      }
+     ]
+    }
+   }
+  },
+  "2026-12-07-p4-v2-klm-2": {
+   "ocr": {
+    "typed": {
+     "total": 6,
+     "exact": 1,
+     "loose": 1
+    },
+    "targets": {
+     "total": 16,
+     "match": 3,
+     "empty": 6
+    },
+    "screenshots": 17,
+    "errors": 0,
+    "seconds": 3.357,
+    "seconds_per_screenshot": 0.197,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "Tambre",
+       "got": "Tambre",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 19,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 21,
+       "app": "soffice.bin",
+       "expected": "RC-0022",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 23,
+       "app": "soffice.bin",
+       "expected": "PV-2026-0305",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 25,
+       "app": "soffice.bin",
+       "expected": "Reembolso",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 27,
+       "app": "soffice.bin",
+       "expected": "119,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "> Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "e Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Pedidos de cliente",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por número o cliente",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "PV-2026-0305 in the results",
+       "got": "PV-2026-0288",
+       "match": false
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Registrar reclamacion",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Consultar stock",
+       "got": "Consult;n e stock..",
+       "match": false
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "note": "Reembolso (no stock, 119 EUR)",
+       "got": "Ree. u -)lso",
+       "match": false
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Responder al cliente",
+       "got": "Responõl cliente",
+       "match": false
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "note": "template: Reembolso",
+       "got": "Producto defectuoso",
+       "match": false
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "2026 1-20 RC-0021 RV-2026-03 Sustitución",
+       "match": false
+      }
+     ]
+    }
+   },
+   "vlm": {
+    "typed": {
+     "total": 6,
+     "exact": 1,
+     "loose": 1
+    },
+    "targets": {
+     "total": 16,
+     "match": 6,
+     "empty": 0
+    },
+    "screenshots": 17,
+    "errors": 0,
+    "seconds": 98.856,
+    "seconds_per_screenshot": 5.815,
+    "prompt_tokens": 20270,
+    "output_tokens": 3312,
+    "detail": {
+     "typed": [
+      {
+       "seq": 8,
+       "app": "msedge",
+       "expected": "Tambre",
+       "got": "Tambre",
+       "exact": true,
+       "loose": true
+      },
+      {
+       "seq": 19,
+       "app": "soffice.bin",
+       "expected": "2026-12-09",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 21,
+       "app": "soffice.bin",
+       "expected": "RC-0022",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 23,
+       "app": "soffice.bin",
+       "expected": "PV-2026-0305",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 25,
+       "app": "soffice.bin",
+       "expected": "Reembolso",
+       "got": null,
+       "exact": false,
+       "loose": false
+      },
+      {
+       "seq": 27,
+       "app": "soffice.bin",
+       "expected": "119,00",
+       "got": null,
+       "exact": false,
+       "loose": false
+      }
+     ],
+     "targets": [
+      {
+       "seq": 1,
+       "app": "explorer",
+       "note": "taskbar: Thunderbird",
+       "got": "Importar",
+       "match": false
+      },
+      {
+       "seq": 2,
+       "app": "thunderbird",
+       "note": "expand Carpetas locales (collapsed on a fresh profile)",
+       "got": "Carpetas locales",
+       "match": true
+      },
+      {
+       "seq": 3,
+       "app": "thunderbird",
+       "note": "Bandeja de entrada",
+       "got": "Bandeja de entrada",
+       "match": true
+      },
+      {
+       "seq": 4,
+       "app": "thunderbird",
+       "note": "the case email",
+       "got": "Destructora averiada",
+       "match": false
+      },
+      {
+       "seq": 5,
+       "app": "explorer",
+       "note": "taskbar: Edge (mini-ERP)",
+       "got": "Academia Tambre",
+       "match": false
+      },
+      {
+       "seq": 6,
+       "app": "msedge",
+       "note": "menu: Pedidos de cliente",
+       "got": "Pedidos de cliente",
+       "match": true
+      },
+      {
+       "seq": 7,
+       "app": "msedge",
+       "note": "search box",
+       "got": "Buscar por número o cliente",
+       "match": false
+      },
+      {
+       "seq": 10,
+       "app": "msedge",
+       "note": "PV-2026-0305 in the results",
+       "got": "PV-2026-3305",
+       "match": false
+      },
+      {
+       "seq": 11,
+       "app": "msedge",
+       "note": "Registrar reclamacion",
+       "got": "Registra recepción",
+       "match": false
+      },
+      {
+       "seq": 12,
+       "app": "msedge",
+       "note": "Consultar stock",
+       "got": "Consultar stock...",
+       "match": true
+      },
+      {
+       "seq": 13,
+       "app": "msedge",
+       "note": "Reembolso (no stock, 119 EUR)",
+       "got": "Reg. tools",
+       "match": false
+      },
+      {
+       "seq": 14,
+       "app": "msedge",
+       "note": "Responder al cliente",
+       "got": "Responsar al cliente",
+       "match": false
+      },
+      {
+       "seq": 15,
+       "app": "msedge",
+       "note": "template: Reembolso",
+       "got": "Reembolso",
+       "match": true
+      },
+      {
+       "seq": 16,
+       "app": "msedge",
+       "note": "Enviar",
+       "got": "Enviar",
+       "match": true
+      },
+      {
+       "seq": 17,
+       "app": "explorer",
+       "note": "taskbar: LibreOffice Calc",
+       "got": "Buscar",
+       "match": false
+      },
+      {
+       "seq": 18,
+       "app": "soffice.bin",
+       "note": "first empty row, column A",
+       "got": "2026-11-20",
+       "match": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ "interpreters": {
+  "ocr": {
+   "name": "ocr",
+   "model": "windows-ocr:es-ES"
+  },
+  "vlm": {
+   "name": "vlm",
+   "model": "qwen3-vl:4b-instruct",
+   "image_width": 1280,
+   "temperature": 0,
+   "context": 8192,
+   "max_answer": 2048
+  }
+ }
+}
