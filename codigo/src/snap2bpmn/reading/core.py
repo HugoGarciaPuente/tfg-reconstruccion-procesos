@@ -12,18 +12,29 @@ SnapProcess already marks the click with a red crosshair in the screenshot, so t
 from __future__ import annotations
 
 import io
+import re
 import time
+import unicodedata
 from dataclasses import asdict, dataclass, field
 from typing import Any, Protocol
 
 from PIL import Image
 
 from snap2bpmn.ingest import Session
-from snap2bpmn.interpretation.core import norm
 from snap2bpmn.preparation.secrets import redact
 
 FORMAT = "snap2bpmn-reading/1"
 CROP = (640, 360)  # px of the crop around the click: a third of the 1920 px screenshots (ADR-010)
+TARGET_KINDS = ("button", "link", "field", "menu", "tab", "list_item", "cell", "checkbox", "other")
+
+
+def norm(text: str | None) -> str:
+    """Text compared loosely: case, accents, spaces and a trailing ``:`` or ``*`` do not count."""
+    if not text:
+        return ""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", text).strip().rstrip(":*").strip().casefold()
 
 
 @dataclass

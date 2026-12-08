@@ -1,16 +1,12 @@
-"""Interpreter ``ocr``: Windows' built-in OCR plus layout rules, without a model (ADR-009).
+"""Windows' built-in OCR and the layout rules the OCR readers use (ADR-009, ADR-010).
 
-It extracts the text first and then reads the screen from the position of each line:
+Moved from the phase 3 ``ocr`` interpreter of #29, retired in ADR-011. The comparison readers of
+#31 (``snap2bpmn.reading.ocr`` and the anchored readers) still use it:
 
 - **screen:** the tallest line, outside the title bar and the taskbar;
-- **element clicked:** its kind from the recorded control (events input) when it can be trusted;
-  the text of the line under the click, or the label above it for an input box;
 - **fields:** a label with an input box right below it (found by its edges in the image) and
   the text inside the box; also ``Label: value`` lines;
-- **objects:** identifiers, e-mail addresses and amounts, by their shape.
-
-Rules like these are the baseline the vision model is compared with: they are fast and free,
-but only know forms laid out as label over box.
+- **boxes and labels:** the input box around a point and the label above it.
 """
 
 from __future__ import annotations
@@ -19,11 +15,8 @@ import asyncio
 import io
 import re
 from dataclasses import dataclass, field
-from typing import Any
 
 from PIL import Image
-
-from snap2bpmn.interpretation.core import Reading
 
 TITLE_BAR = 30  # px at the top of a maximised window: its title, already in the event
 TASKBAR = 60  # px at the bottom of the screen
@@ -33,28 +26,6 @@ BOX_HEIGHT = (20, 80)  # an input box is between these heights
 EDGE_CONTRAST = 10  # luminance step that makes a row a box edge
 EDGE_SPREAD = 24  # largest luminance range along an edge (an edge is a uniform line)
 
-ROLE_KINDS = {
-    "edit": "field",
-    "combobox": "field",
-    "spinner": "field",
-    "button": "button",
-    "splitbutton": "button",
-    "hyperlink": "link",
-    "menuitem": "menu",
-    "tabitem": "tab",
-    "listitem": "list_item",
-    "treeitem": "list_item",
-    "dataitem": "cell",
-    "checkbox": "checkbox",
-    "radiobutton": "checkbox",
-}
-TRUSTED_CONTROL = ("named", "unnamed")  # control_quality values whose role can be used (ADR-007)
-
-OBJECT_PATTERNS = [
-    ("email", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")),
-    ("amount", re.compile(r"(?<![\w,.])\d{1,3}(?:\.\d{3})*,\d{2}\s?€")),
-    ("id", re.compile(r"\b[A-Z]{1,5}-\d{2,4}(?:-\d{2,6})?\b")),
-]
 LABEL_VALUE = re.compile(r"^([^:]{2,40}):\s+(\S.*)$")
 
 
@@ -227,23 +198,6 @@ def screen_title(lines: list[Line], height: int) -> str | None:
     return max(body, key=lambda ln: (round(ln.height), -ln.y0)).text if body else None
 
 
-def target_of(lines: list[Line], gray: Image.Image, event: dict[str, Any]) -> dict[str, str] | None:
-    if not event.get("position"):
-        return None
-    x, y = event["position"]
-    control = event.get("control") or {}
-    kind = ROLE_KINDS.get(control.get("role") or "") if event.get("control_quality") in TRUSTED_CONTROL else None
-    box = box_around(gray, x, y)
-    if kind is None and box is not None:
-        kind = "field"
-    if kind == "field":
-        label = _label_above(lines, box[0] if box else y, x)
-        return {"text": label.text if label else "", "kind": "field"}
-    near = min(lines, key=lambda ln: _distance(ln, x, y), default=None)
-    under = near if near is not None and _distance(near, x, y) <= TARGET_REACH else None
-    return {"text": under.text if under else "", "kind": kind or "other"}
-
-
 def fields_of(lines: list[Line], gray: Image.Image, height: int) -> list[dict[str, str]]:
     fields = []
     for ln in lines:
@@ -256,56 +210,3 @@ def fields_of(lines: list[Line], gray: Image.Image, height: int) -> list[dict[st
         if box:
             fields.append({"label": ln.text, "value": _inside(lines, box[0], box[1], ln.x0, box[2])})
     return fields
-
-
-def objects_of(lines: list[Line]) -> list[dict[str, str]]:
-    seen, objects = set(), []
-    for ln in lines:
-        for kind, pattern in OBJECT_PATTERNS:
-            for m in pattern.finditer(ln.text):
-                if (kind, m[0]) not in seen:
-                    seen.add((kind, m[0]))
-                    objects.append({"type": kind, "id": m[0]})
-    return objects
-
-
-def read_lines(
-    lines: list[Line],
-    image: Image.Image,
-    event: dict[str, Any],
-    previous: tuple[list[Line], Image.Image] | None = None,
-) -> Reading:
-    """Reading of a screenshot from its OCR lines; ``previous`` (lines and image of the screenshot
-    before) is where the element clicked is looked for when the screenshot shows the next screen."""
-    gray = _luma(image)
-    target = target_of(lines, gray, event)
-    if previous and target and not target["text"]:
-        before = target_of(previous[0], _luma(previous[1]), event)
-        if before and before["text"]:
-            target = before
-    return Reading(
-        screen=screen_title(lines, image.height),
-        target=target,
-        fields=fields_of(lines, gray, image.height),
-        objects=objects_of(lines),
-    )
-
-
-class OcrInterpreter:
-    name = "ocr"
-
-    def __init__(self, language: str = "es-ES") -> None:
-        self.language = language
-        self.model = f"windows-ocr:{language}"
-        self._ocr: _WindowsOcr | None = None
-
-    def describe(self) -> dict[str, Any]:
-        return {"name": self.name, "model": self.model}
-
-    def read(
-        self, image: Image.Image, event: dict[str, Any], screen: list[int] | None, previous: Image.Image | None = None
-    ) -> Reading:
-        if self._ocr is None:
-            self._ocr = _WindowsOcr(self.language)
-        before = (self._ocr.lines(previous), previous) if previous is not None else None
-        return read_lines(self._ocr.lines(image), image, event, before)

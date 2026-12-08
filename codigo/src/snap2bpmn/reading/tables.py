@@ -19,7 +19,7 @@ from __future__ import annotations
 from statistics import median
 from typing import Any
 
-from snap2bpmn.interpretation.ocr import Line
+from snap2bpmn.reading.windows_ocr import Line
 
 MIN_COLUMNS = 3
 MIN_ROWS = 1  # data rows below the header

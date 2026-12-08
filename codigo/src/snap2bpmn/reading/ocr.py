@@ -14,7 +14,10 @@ from typing import Any
 
 from PIL import Image
 
-from snap2bpmn.interpretation.ocr import (
+from snap2bpmn.reading.core import CROP, ScreenReading, crop_box
+from snap2bpmn.reading.marker import uncross
+from snap2bpmn.reading.tables import tables_of
+from snap2bpmn.reading.windows_ocr import (
     TARGET_REACH,
     Line,
     _distance,
@@ -25,9 +28,6 @@ from snap2bpmn.interpretation.ocr import (
     fields_of,
     screen_title,
 )
-from snap2bpmn.reading.core import CROP, ScreenReading, crop_box
-from snap2bpmn.reading.marker import uncross
-from snap2bpmn.reading.tables import tables_of
 
 ZOOM = 2  # the crop is enlarged this many times before the OCR reads it
 
