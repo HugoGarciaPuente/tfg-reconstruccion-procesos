@@ -123,6 +123,20 @@ Detalle en `banco/resultados/2026-12-08-lectores/informe.md` (75 capturas, 71 cl
 - **El VLM lee las tablas como tablas.** Con el 4B se encuentran las 90 celdas; las 18 parciales son el número de pedido, cortado en la pantalla. El 8B une dos columnas en P2.
 - **Los iconos de la barra de tareas** siguen sin resolverse: 0 de 12 con el 4B y 4 de 12 con el 8B.
 
+## Lector elegido
+
+**Decisión del estudiante (2026-12-08): `vlm-4b` es el único lector.** Se integrará en la fase 3 junto a la línea temporal.
+
+- **Por qué:**
+  - acierta casi todo el texto pulsado (50 de 55);
+  - lee las tablas de Calc enteras (90 de 90 celdas, 72 exactas);
+  - tarda 6,6 s por captura y cabe entero en la GPU.
+- **Descartados:**
+  - El 8B gana 6 clics en el elemento pulsado, pero es 3 veces más lento, no cabe en los 8 GB y lee peor las tablas.
+  - El anclaje (2a) no funciona mientras las capturas lleven la marca del clic, ni siquiera borrándola.
+  - El OCR solo acierta los valores de los formularios web, que el VLM también recupera (26 + 4 de 30 valores, los 10 del mini-ERP incluidos).
+- **El código de los demás lectores se queda** en `snap2bpmn.reading`, para repetir la comparación con sesiones nuevas (#32).
+
 ## Consecuencias
 
 - **Es un experimento, no la fase 3.** El lector ganador se integrará después, junto a la línea temporal (#33 para las tablas).
