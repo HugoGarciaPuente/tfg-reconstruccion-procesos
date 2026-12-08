@@ -23,11 +23,10 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from snap2bpmn.interpretation.core import TARGET_KINDS
-from snap2bpmn.interpretation.ocr import Line, _distance
-from snap2bpmn.reading.core import CROP, ScreenReading, crop_box, similarity
+from snap2bpmn.reading.core import CROP, TARGET_KINDS, ScreenReading, crop_box, similarity
 from snap2bpmn.reading.marker import uncross
 from snap2bpmn.reading.ocr import OcrEngine
+from snap2bpmn.reading.windows_ocr import Line, _distance
 
 DEFAULT_URL = "http://localhost:11434"
 DEFAULT_WIDTH = 1280

@@ -12,12 +12,21 @@ from PIL import Image, ImageDraw, ImageFont
 
 from snap2bpmn.bench import reading as bench
 from snap2bpmn.bench.traces import TRACES
-from snap2bpmn.interpretation.ocr import Line
-from snap2bpmn.reading import READERS, AnchoredReader, OcrReader, VlmReader, crop_box, make_reader, similarity
+from snap2bpmn.reading import (
+    READERS,
+    AnchoredReader,
+    OcrReader,
+    VlmReader,
+    crop_box,
+    make_reader,
+    similarity,
+    windows_ocr,
+)
 from snap2bpmn.reading.core import ScreenReading, masked
 from snap2bpmn.reading.marker import stamp_mask, uncross
 from snap2bpmn.reading.tables import tables_of
 from snap2bpmn.reading.vlm import candidates_near, marked_crop, parse_answer, schema, snap
+from snap2bpmn.reading.windows_ocr import Line
 
 # ---------------------------------------------------------------- crop and similarity
 
@@ -310,7 +319,7 @@ def write_reference(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (session / "replay-meta.json").write_text(json.dumps({"trace": "t.json"}), encoding="utf-8")
     acts = [{"i": i, "op": op["op"]} for i, op in enumerate(trace, 1) if op["op"] != "focus"]
     (session / "acciones.jsonl").write_text("\n".join(json.dumps(a) for a in acts), encoding="utf-8")
-    monkeypatch.setattr("snap2bpmn.bench.interpretation.PROCESSES", processes)
+    monkeypatch.setattr("snap2bpmn.bench.reading.PROCESSES", processes)
     return session
 
 
@@ -385,3 +394,41 @@ def test_ocr_reader_reads_a_form_and_a_table() -> None:
     assert r.tables == [
         {"headers": ["Pedido", "Cliente", "Estado"], "rows": [["PV-2026-0305", "Academia", "Recibido"]]}
     ]
+
+
+# ---------------------------------------------------------------- OCR layout rules (ADR-009)
+
+
+def form_image() -> Image.Image:
+    """A white page with a grey sidebar band, an input box under a label and an empty box under another."""
+    image = Image.new("RGB", (900, 500), (255, 255, 255))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 200, 280, 240), fill=(225, 230, 240))  # selected menu item: a band, not a box
+    draw.rectangle((371, 120, 821, 166), outline=(193, 193, 193), fill=(244, 244, 244))  # box under "Proveedor"
+    draw.rectangle((371, 260, 821, 306), outline=(193, 193, 193))  # empty box under "Importe"
+    return image
+
+
+FORM_LINES = [
+    Line("Nueva factura de proveedor", 342, 40, 736, 68),
+    Line("Proveedor", 372, 95, 465, 110),
+    Line("Talleres Ría", 385, 135, 481, 150),
+    Line("Importe (€)", 372, 235, 473, 252),
+    Line("Pedidos de compra", 32, 180, 199, 198),
+    Line("Facturas de proveedor", 32, 212, 227, 230),
+    Line("Fecha de trabajo: 09/12/2026", 600, 10, 860, 26),
+    Line("Factura TR-0982 de 655,00 € para pagos@talleres.example", 372, 400, 860, 416),
+]
+
+
+def test_fields_are_labels_over_boxes_and_label_value_lines() -> None:
+    image = form_image()
+    fields = windows_ocr.fields_of(FORM_LINES, image.convert("L"), image.height)
+    assert {"label": "Proveedor", "value": "Talleres Ría"} in fields
+    assert {"label": "Importe (€)", "value": ""} in fields
+    assert not any(f["label"] == "Pedidos de compra" for f in fields)  # the band under it is not a box
+    assert not any(f["label"].startswith("Fecha de trabajo") for f in fields)  # inside the title bar
+
+
+def test_screen_is_the_tallest_line() -> None:
+    assert windows_ocr.screen_title(FORM_LINES, 500) == "Nueva factura de proveedor"

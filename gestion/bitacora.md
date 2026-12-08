@@ -21,6 +21,8 @@ Formato:
 - **Hecho (#31, marca del clic):** el estudiante cierra la PR #34 sin fusionarla para añadir una prueba: borrar la marca del clic antes del OCR (`snap2bpmn.reading.marker`, lectores `ocr-clean` y `anchored-4b-clean`). La marca es un anillo y una cruz rojos, y el anillo lleva un contorno blanco que también borra las letras. Resultado: `ocr`, de 10 a 13 de 71; `anchored-4b`, de 20 a 22 (texto entre las candidatas: de 22 a 24). Lo tapado no se recupera, así que el anclaje sigue lejos del VLM solo (53).
 - **Decisión (#31):** el estudiante elige `vlm-4b` como único lector para la fase 3 (ADR-010, «Lector elegido»).
 - **Siguiente:** revisar la nueva PR de #31; integrar `vlm-4b` en la fase 3 junto a la línea temporal; repetir la medida con sesiones nuevas (#32); preguntar a los tutores si SnapProcess puede guardar la captura sin marca.
+- **Hecho (#36):** `vlm-4b` integrado en la fase 3 (formato `snap2bpmn-interpretation/2`, con tablas). Decisiones del estudiante (ADR-011): lo tecleado en tablas después (#33), el lector con solo la captura y el clic, y retirar los intérpretes de #29. Los objetos de negocio se sacan de los textos leídos por su forma. Resultados (`banco/resultados/2026-12-08-fase3-vlm4b/`): las mismas lecturas que en #31 (53 de 71 elementos pulsados; 72 + 18 de 90 celdas); lo tecleado, 10 de 10 en el mini-ERP y ninguno en Calc todavía; 6,5 s por captura.
+- **Siguiente:** revisar la PR de #36; lo tecleado en tablas (#33); sesiones nuevas (#32).
 - **Bloqueos:** ninguno.
 
 ## 2026-12-07

@@ -1,14 +1,15 @@
-"""Phase 3 · Interpretation: what each click's screenshot adds to the timeline (ADR-009).
+"""Phase 3 · Interpretation: what each click's screenshot adds to the timeline (ADR-009, ADR-011).
 
-An interpreter reads one screenshot (with the click already marked by SnapProcess) together
-with its event and returns structured fields: the screen, the element clicked, the visible
-fields with their values and the business objects. Interpreters are interchangeable, because
-comparing them is what the benchmark does: Windows OCR plus rules (``ocr``) or a local vision
-model in Ollama (``vlm``).
+Each click's screenshot is read by the ``vlm-4b`` reader of ``snap2bpmn.reading`` (ADR-010), the
+one chosen in #31: ``qwen3-vl:4b-instruct`` sees the whole screenshot and a crop around the click.
+It gets the screenshot and the point clicked, nothing else from the timeline, as it was measured;
+each annotation carries the event's ``seq``, so it joins the timeline afterwards. It returns the
+screen, the element clicked, the labelled fields and the tables; the business objects are taken
+from those texts by their shape (identifiers, e-mail addresses and amounts).
 
 SnapProcess records neither the typed text nor a screenshot while typing, so what was typed is
-deduced afterwards, the same way for every interpreter: by comparing the fields read in the
-screenshots of the clicks before and after the typing (``deduce_typed``).
+deduced afterwards by comparing the fields read in the screenshots of the clicks before and after
+the typing (``deduce_typed``). What is typed in tables is left for #33.
 
 Texts read from the screenshots go through the same secret masking as the timeline (ADR-007).
 """
@@ -19,88 +20,45 @@ import io
 import json
 import re
 import time
-import unicodedata
-from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any
 
 from PIL import Image
 
 from snap2bpmn.ingest import Session
-from snap2bpmn.preparation.secrets import redact
+from snap2bpmn.reading import make_reader
+from snap2bpmn.reading.core import TARGET_KINDS, Reader, ScreenReading, masked, norm
 
-FORMAT = "snap2bpmn-interpretation/1"
-TARGET_KINDS = ("button", "link", "field", "menu", "tab", "list_item", "cell", "checkbox", "other")
+FORMAT = "snap2bpmn-interpretation/2"
+READER = "vlm-4b"  # the reader chosen in ADR-010
 EDITABLE_KINDS = ("field", "cell")
 PASSWORD_VALUE = "[secret:password]"
+OBJECT_PATTERNS = [
+    ("email", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")),
+    ("amount", re.compile(r"(?<![\w,.])\d{1,3}(?:\.\d{3})*,\d{2}\s?€")),
+    ("id", re.compile(r"\b[A-Z]{1,5}-\d{2,4}(?:-\d{2,6})?\b")),
+]
+
+__all__ = ["TARGET_KINDS", "norm"]  # re-exported for the phases that follow
 
 
-@dataclass
-class Reading:
-    """What an interpreter reads in one screenshot."""
-
-    screen: str | None = None
-    target: dict[str, str] | None = None  # {"text", "kind"}
-    fields: list[dict[str, str]] = field(default_factory=list)  # [{"label", "value"}]
-    objects: list[dict[str, str]] = field(default_factory=list)  # [{"type", "id"}]
-    usage: dict[str, int] = field(default_factory=dict)  # tokens, for interpreters that use a model
-    error: str | None = None  # the interpreter could not read the screenshot
-
-
-class Interpreter(Protocol):
-    name: str
-    model: str
-
-    def describe(self) -> dict[str, Any]:
-        """Name, model and settings, recorded with the results."""
-        ...
-
-    def read(
-        self, image: Image.Image, event: dict[str, Any], screen: list[int] | None, previous: Image.Image | None = None
-    ) -> Reading:
-        """Reading of ``image``; ``previous`` is the screenshot of the click before, if there is one.
-
-        SnapProcess takes the screenshot a few tens of milliseconds after the click, so on a click
-        that changes screen it already shows the next one; an interpreter may look for the element
-        clicked in ``previous``.
-        """
-        ...
+def objects_of(reading: dict[str, Any]) -> list[dict[str, str]]:
+    """Business objects in the texts of a reading, by their shape, in reading order."""
+    target = reading.get("target") or {}
+    texts = [reading.get("screen") or "", target.get("text") or ""]
+    texts += [t for f in reading.get("fields") or [] for t in (f["label"], f["value"])]
+    texts += [c for t in reading.get("tables") or [] for row in [t["headers"], *t["rows"]] for c in row]
+    seen, objects = set(), []
+    for text in texts:
+        for kind, pattern in OBJECT_PATTERNS:
+            for m in pattern.finditer(text):
+                if (kind, m[0]) not in seen:
+                    seen.add((kind, m[0]))
+                    objects.append({"type": kind, "id": m[0]})
+    return objects
 
 
-def norm(text: str | None) -> str:
-    """Text compared loosely: case, accents, spaces and a trailing ``:`` or ``*`` do not count."""
-    if not text:
-        return ""
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", text).strip().rstrip(":*").strip().casefold()
-
-
-def _masked(reading: Reading) -> tuple[Reading, list[str]]:
-    kinds: list[str] = []
-
-    def m(text: str | None) -> str | None:
-        if text is None:
-            return None
-        clean, found = redact(text)
-        kinds.extend(found)
-        return clean
-
-    target = {"text": m(reading.target["text"]) or "", "kind": reading.target["kind"]} if reading.target else None
-    return (
-        Reading(
-            screen=m(reading.screen),
-            target=target,
-            fields=[{"label": m(f["label"]) or "", "value": m(f["value"]) or ""} for f in reading.fields],
-            objects=[{"type": o["type"], "id": m(o["id"]) or ""} for o in reading.objects],
-            usage=reading.usage,
-            error=reading.error,
-        ),
-        sorted(set(kinds)),
-    )
-
-
-def _value_of(reading: Reading | None, label: str) -> str | None:
+def _value_of(reading: ScreenReading | None, label: str) -> str | None:
     if reading is None:
         return None
     for f in reading.fields:
@@ -109,7 +67,7 @@ def _value_of(reading: Reading | None, label: str) -> str | None:
     return None
 
 
-def deduce_typed(events: list[dict[str, Any]], readings: dict[int, Reading]) -> list[dict[str, Any]]:
+def deduce_typed(events: list[dict[str, Any]], readings: dict[int, ScreenReading]) -> list[dict[str, Any]]:
     """What was typed in each typing event, from the screenshots of the clicks around it.
 
     The typing events between two read clicks share them: the fields whose value is new in the
@@ -156,37 +114,35 @@ def deduce_typed(events: list[dict[str, Any]], readings: dict[int, Reading]) -> 
     return annotations
 
 
-def interpret(session: Session, timeline: dict[str, Any], interpreter: Interpreter) -> dict[str, Any]:
-    """Annotations of a session's timeline (``snap2bpmn-interpretation/1``) by one interpreter."""
-    screens = timeline["session"].get("screens") or []
-    screen = screens[0] if screens else None
-    readings: dict[int, Reading] = {}
+def interpret(session: Session, timeline: dict[str, Any], reader: Reader | None = None) -> dict[str, Any]:
+    """Annotations of a session's timeline (``snap2bpmn-interpretation/2``), read by ``vlm-4b``."""
+    reader = reader or make_reader(READER)
+    readings: dict[int, ScreenReading] = {}
     annotations: list[dict[str, Any]] = []
     total = 0.0
     tokens = {"prompt_tokens": 0, "output_tokens": 0}
-    previous: Image.Image | None = None
     for e in timeline["events"]:
         shot = e["evidence"].get("screenshot")
-        if e["kind"] != "click" or not shot:
+        if e["kind"] != "click" or not shot or not e.get("position"):
             continue
         image = Image.open(io.BytesIO(session.read_file(shot)))
         start = time.perf_counter()
-        reading = interpreter.read(image, e, screen, previous)
+        reading = reader.read(image, tuple(e["position"]))
         seconds = time.perf_counter() - start
-        previous = image
         total += seconds
-        reading, redactions = _masked(reading)
-        readings[e["seq"]] = reading
+        data, redactions = masked(reading)
+        readings[e["seq"]] = ScreenReading(target=data["target"], fields=data["fields"])
         for k in tokens:
             tokens[k] += reading.usage.get(k, 0)
         annotations.append(
             {
                 "seq": e["seq"],
                 "kind": "click",
-                "screen": reading.screen,
-                "target": reading.target,
-                "fields": reading.fields,
-                "objects": reading.objects,
+                "screen": data["screen"],
+                "target": data["target"],
+                "fields": data["fields"],
+                "tables": data["tables"],
+                "objects": objects_of(data),
                 "redactions": redactions,
                 "seconds": round(seconds, 3),
                 **({"usage": reading.usage} if reading.usage else {}),
@@ -199,12 +155,12 @@ def interpret(session: Session, timeline: dict[str, Any], interpreter: Interpret
         "format": FORMAT,
         "session": {"id": timeline["session"]["id"], "name": timeline["session"]["name"]},
         "timeline": timeline["format"],
-        "interpreter": interpreter.describe(),
-        "inputs": ["events", "image"],
+        "reader": reader.describe(),
+        "inputs": ["image", "click"],
         "events": annotations,
         "stats": {
             "screenshots": len(readings),
-            "errors": sum(1 for r in readings.values() if r.error),
+            "errors": sum(1 for a in annotations if a.get("error")),
             "seconds": round(total, 3),
             **tokens,
         },

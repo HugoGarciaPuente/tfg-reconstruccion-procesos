@@ -31,13 +31,15 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from snap2bpmn.bench.interpretation import CLICK_OPS, _clean, _trace_of, bench_sessions
 from snap2bpmn.ingest import load_session
-from snap2bpmn.interpretation.core import norm
 from snap2bpmn.preparation import build_timeline
 from snap2bpmn.reading import READERS, make_reader, read_session
-from snap2bpmn.reading.core import similarity
+from snap2bpmn.reading.core import norm, similarity
 
+ROOT = Path(__file__).resolve().parents[4]
+SESSIONS = ROOT / "banco" / "sesiones"
+PROCESSES = ROOT / "banco" / "procesos"
+CLICK_OPS = {"click", "double_click", "right_click"}
 CALC = "LibreOffice Calc"  # expected text of the taskbar click that brings the spreadsheet up
 HEADER_MATCH = 0.6  # a read header at least this similar to an expected one is its column
 CANDIDATE_HIT = 0.9  # an OCR candidate at least this similar to the expected text contains it
@@ -45,6 +47,28 @@ PARTIAL = 0.6  # a cut value must keep at least this share of the expected text
 
 
 # ---------------------------------------------------------------- reference
+
+
+def _clean(text: str) -> str:
+    """OCR text without the one-character tokens that icons become at its start (``e Bandeja``)."""
+    words = norm(text).split()
+    while len(words) > 1 and len(words[0]) == 1:
+        words.pop(0)
+    return " ".join(words)
+
+
+def _trace_of(session_dir: Path) -> Path | None:
+    meta = session_dir / "replay-meta.json"
+    if not meta.is_file():
+        return None
+    name = json.loads(meta.read_text(encoding="utf-8"))["trace"]
+    found = sorted(PROCESSES.glob(f"*/trazas/{name}"))
+    return found[0] if found else None
+
+
+def bench_sessions() -> list[Path]:
+    """Recorded sessions replayed from a trace of a benchmark process."""
+    return sorted(d for d in SESSIONS.iterdir() if d.is_dir() and (d / "grabacion.zip").is_file() and _trace_of(d))
 
 
 def _display(value: Any) -> str:
