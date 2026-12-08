@@ -323,5 +323,134 @@
     }
    }
   }
+ },
+ "ocr-clean": {
+  "reader": {
+   "name": "ocr-clean",
+   "ocr": "windows-ocr:es-ES",
+   "crop": [
+    640,
+    360
+   ],
+   "zoom": 2,
+   "uncross": true
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 13,
+    "similarity": 0.411,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 13,
+      "similarity": 0.53
+     },
+     "icon": {
+      "total": 12,
+      "exact": 0,
+      "similarity": 0.0
+     },
+     "cell": {
+      "total": 4,
+      "exact": 0,
+      "similarity": 0.0
+     }
+    }
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 19,
+    "partial": 0
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 6,
+    "cells": 90,
+    "exact_or_equivalent": 24,
+    "partial": 0,
+    "similarity": 0.446
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 0,
+    "seconds": 15.287,
+    "seconds_per_screenshot": 0.204,
+    "slowest_screenshot": 0.25,
+    "prompt_tokens": 0,
+    "output_tokens": 0
+   }
+  }
+ },
+ "anchored-4b-clean": {
+  "reader": {
+   "name": "anchored-4b-clean",
+   "model": "qwen3-vl:4b-instruct",
+   "image_width": 1280,
+   "crop": [
+    640,
+    360
+   ],
+   "temperature": 0,
+   "context": 8192,
+   "max_answer": 2048,
+   "ocr": "windows-ocr:es-ES",
+   "zoom": 2,
+   "candidates": 15,
+   "snap": 0.8,
+   "uncross": true
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 22,
+    "similarity": 0.62,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 19,
+      "similarity": 0.718
+     },
+     "icon": {
+      "total": 12,
+      "exact": 3,
+      "similarity": 0.377
+     },
+     "cell": {
+      "total": 4,
+      "exact": 0,
+      "similarity": 0.0
+     }
+    },
+    "in_candidates": 24,
+    "free_text": 12
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 26,
+    "partial": 4
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 8,
+    "cells": 90,
+    "exact_or_equivalent": 72,
+    "partial": 18,
+    "similarity": 0.954
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 0,
+    "seconds": 532.416,
+    "seconds_per_screenshot": 7.099,
+    "slowest_screenshot": 15.37,
+    "prompt_tokens": 181784,
+    "output_tokens": 13510,
+    "video_memory": {
+     "size": 4322691645,
+     "size_vram": 4322691645
+    }
+   }
+  }
  }
 }

@@ -8,6 +8,7 @@
 - Diseño: ADR-010 (formato `snap2bpmn-reading/1`).
 - Ejecución, desde `codigo/`:
   - `python -m snap2bpmn.bench.reading --reader ocr vlm-4b vlm-8b anchored-4b anchored-8b -o ../banco/resultados/2026-12-08-lectores`
+  - después, `--reader ocr-clean anchored-4b-clean`, que borran la marca del clic antes del OCR (ver «Borrar la marca del clic»)
   - `--rescore --summary` vuelve a puntuar las lecturas guardadas sin llamar a los modelos (ver «Corrección de la referencia»).
 - Ficheros:
   - `<sesión>.<lector>.json`: lo leído en cada captura;
@@ -112,7 +113,7 @@ El 4B encuentra las 90 celdas: 72 exactas y las 18 del número de pedido, cortad
 
 Es el resultado contrario al esperado por la literatura [lu2024omniparser, p. 5]. La causa está en las candidatas:
 
-- **La cruz roja parte el texto del clic.** SnapProcess dibuja una cruz roja sobre el punto pulsado, y el OCR corta la palabra por ahí. Ejemplos de candidatas en `anchored-4b`:
+- **La marca del clic estropea el texto pulsado.** SnapProcess dibuja sobre el punto pulsado un anillo y una cruz rojos, y el anillo lleva un contorno blanco. El OCR corta la palabra por ahí o la lee mal. Ejemplos de candidatas en `anchored-4b`:
   - «Nue» por «Nuevo pedido»;
   - «Respon» por «Responder al cliente»;
   - «tock» por «Consultar stock»;
@@ -121,7 +122,7 @@ Es el resultado contrario al esperado por la literatura [lu2024omniparser, p. 5]
 - **El modelo prefiere una candidata mala a responder libremente.** Cuando el texto esperado no estaba entre las candidatas, eligió una candidata en 37 de 49 clics. A veces es el trozo («Construcc»), otras una línea vecina: «Cancelar» por «Enviar» en los 4 correos.
 - **Cuando la candidata buena existe, el anclaje funciona:** 17 y 18 exactos de 22.
 
-Quitar o rellenar la cruz antes del OCR es un arreglo general: no depende de la aplicación. Queda como siguiente paso, y habría que medirlo con sesiones nuevas.
+Borrar la marca antes del OCR apenas lo arregla (ver «Borrar la marca del clic»): lo que la marca tapa ya no está en la captura.
 
 ### Barra de tareas: los iconos siguen sin resolverse
 
@@ -170,7 +171,55 @@ Sin el control de la fase 2 ni la captura anterior, el OCR solo acierta 10 de 71
 - toma la línea vecina: «COMPRAS» por «Pedidos de compra», «Nombre» por «Construcciones Atlántico»;
 - lee mal el texto bajo la cruz: «Registra k A», «Respon K».
 
-Para los valores del mini-ERP sigue bastando (10 de 10), como en #29.
+Borrar la marca lo sube a 13 de 71. Para los valores del mini-ERP sigue bastando (10 de 10), como en #29.
+
+## Borrar la marca del clic (`-clean`)
+
+Se probó después de la primera ejecución, para comprobar si la marca era la causa de los fallos del anclaje.
+
+**La marca** se midió en las capturas:
+
+- un anillo de unos 19 px de radio y una cruz de ±25 px alrededor del clic, de rojo puro (255, 0, 0): los mismos 603 píxeles en cada clic;
+- un contorno blanco de 2–3 px a cada lado del anillo. Sobre un fondo claro no se ve, pero borra igualmente las letras que hay debajo. Sobre un botón oscuro («Enviar») se ve como un aro blanco.
+
+**Cómo se borra** (`snap2bpmn.reading.marker`):
+
+- se marcan los píxeles rojos a menos de 25 px del clic y los blancos a menos de 3 px del anillo;
+- cada uno toma la media de los primeros píxeles sin marcar en las cuatro direcciones, pesada por la inversa de la distancia;
+- solo el OCR lee la imagen limpia. El VLM sigue recibiendo la marca, que le indica dónde se pulsó.
+
+**Primera comprobación, solo con el OCR:** ¿en cuántos clics está el texto esperado entre las candidatas?
+
+| Máscara | Clics con el texto entre las candidatas |
+| --- | --- |
+| Sin borrar | 22 de 71 |
+| Solo el rojo | 23 |
+| Rojo y contorno del anillo (la elegida) | 24 |
+| Rojo y blanco junto a todo el trazo | 27 |
+
+La última máscara no se eligió. Borra también las letras blancas junto a la cruz en los botones oscuros. Además, gana porque emborrona una zona mayor, no porque quite más marca. Elegirla habría sido ajustar con las sesiones de evaluación.
+
+**Ejecución completa** de `ocr-clean` y `anchored-4b-clean`, con la máscara elegida:
+
+| Lector | Elemento pulsado (exactos) | Similitud media | Candidatas con el texto | Valores | Celdas | s/captura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ocr` | 10/71 | 0,247 | — | 19 + 0 | 24 + 0 | 0,18 |
+| `ocr-clean` | 13/71 | 0,411 | — | 19 + 0 | 24 + 0 | 0,20 |
+| `anchored-4b` | 20/71 | 0,501 | 22 | 26 + 4 | 72 + 18 | 7,07 |
+| `anchored-4b-clean` | 22/71 | 0,620 | 24 | 26 + 4 | 72 + 18 | 7,10 |
+| `vlm-4b` (referencia) | 53/71 | 0,832 | — | 26 + 4 | 72 + 18 | 6,60 |
+
+- **Mejora poco.** El anclaje gana 3 clics y pierde 1:
+  - gana «Registrar factura de este pedido», «Discrepancia de importe» y «Reembolso»;
+  - pierde «Entrega parcial», que el OCR lee ahora como «MYSntrega parcial».
+- **La similitud sube más que los aciertos** (de 0,501 a 0,620): las candidatas se parecen más al texto, pero siguen sin ser exactas. Por ejemplo, «Nuevo padido», «Respon4cr cliente» o «Pedidos de91'ypra».
+- **Lo que el contorno y los trazos tapan se pierde.** El anillo con su contorno ocupa una franja de unos 8 px. El relleno reconstruye el fondo, pero no las letras.
+- **El resto de fallos no son de la marca:**
+  - la línea vecina («Cancelar» por «Enviar»);
+  - la captura tardía;
+  - los iconos y las celdas vacías, sin texto que leer.
+- Valores y tablas no cambian: el borrado solo afecta a una zona de 51 px alrededor del clic.
+- `anchored-8b-clean` no se ejecutó: con el 4B la mejora no justifica la media hora del 8B.
 
 ## Corrección de la referencia
 
@@ -180,6 +229,7 @@ En la primera puntuación, las tablas se esperaban desde el clic en el icono de 
 
 - **Cifras optimistas:**
   - el recorte y el número de candidatas se fijaron antes de medir, pero la sustitución por el OCR (0,8, solo para palabras) y la etiqueta de encima en el OCR se ajustaron con capturas de P1, que también se evalúa (ADR-010);
+  - la máscara de `-clean` se eligió viendo las candidatas de las cuatro sesiones. Se descartó la variante que más subía;
   - las reglas del OCR vienen de #29, ajustadas también sobre P1.
 
   Hay que repetir la medida con sesiones nuevas (#32).
@@ -190,7 +240,10 @@ En la primera puntuación, las tablas se esperaban desde el clic en el icono de 
 ## Conclusiones provisionales
 
 1. **Elemento pulsado:** el VLM solo, con la captura y el recorte, es lo mejor: 53 de 71 con el 4B y 59 con el 8B. El 8B escribe mejor y reconoce algún icono.
-2. **El anclaje al OCR (2a), tal como está, no sirve:** 20 y 18 de 71. Funciona cuando el texto pulsado está entre las candidatas (17–18 de 22), pero la cruz roja de SnapProcess lo impide casi siempre. Antes de descartarlo, convendría probar a quitar la cruz antes del OCR.
+2. **El anclaje al OCR (2a) no sirve con estas capturas:** 20 y 18 de 71. Funciona cuando el texto pulsado está entre las candidatas (17–18 de 22), pero casi nunca lo está.
+   - La marca del clic estropea justo ese texto.
+   - Borrarla solo sube el 4B a 22, porque lo que tapa ya no se puede recuperar.
+   - Para que el anclaje sirva, el OCR tendría que leer una captura sin marca. Eso depende de SnapProcess.
 3. **Tablas:** el VLM de 4B las lee enteras (90 de 90 celdas, 72 exactas). Recupera los valores de Calc que #29 no veía, salvo lo que la pantalla corta. El 8B une columnas en P2.
 4. **Coste:** el 4B tarda 6,6 s por captura y cabe en la GPU. El 8B tarda 19,8 s, no cabe entero en los 8 GB y mejora el elemento pulsado en 6 clics, pero lee peor las tablas.
-5. **El OCR solo** queda para lo que ya hacía bien: los valores de los formularios web, en 0,18 s.
+5. **El OCR solo** queda para lo que ya hacía bien: los valores de los formularios web, en 0,18 s. Borrar la marca lo mejora poco (de 10 a 13 elementos).

@@ -5,17 +5,27 @@ from snap2bpmn.reading.ocr import OcrEngine, OcrReader
 from snap2bpmn.reading.vlm import AnchoredReader, VlmReader
 
 MODELS = {"4b": "qwen3-vl:4b-instruct", "8b": "qwen3-vl:8b-instruct"}
-READERS = ("ocr", "vlm-4b", "vlm-8b", "anchored-4b", "anchored-8b")
+READERS = (
+    "ocr",
+    "vlm-4b",
+    "vlm-8b",
+    "anchored-4b",
+    "anchored-8b",
+    "ocr-clean",
+    "anchored-4b-clean",
+    "anchored-8b-clean",
+)
 
 
 def make_reader(name: str) -> Reader:
-    """One of the five configurations of ADR-010."""
-    if name == "ocr":
-        return OcrReader()
-    kind, _, size = name.partition("-")
-    if size not in MODELS or kind not in ("vlm", "anchored"):
+    """One of the configurations of ADR-010; ``-clean`` removes the click marker before the OCR."""
+    if name not in READERS:
         raise ValueError(f"unknown reader {name!r}: one of {', '.join(READERS)}")
-    return VlmReader(MODELS[size], name) if kind == "vlm" else AnchoredReader(MODELS[size], name)
+    base, clean = name.removesuffix("-clean"), name.endswith("-clean")
+    if base == "ocr":
+        return OcrReader(clean=clean)
+    kind, _, size = base.partition("-")
+    return VlmReader(MODELS[size], name) if kind == "vlm" else AnchoredReader(MODELS[size], name, clean=clean)
 
 
 __all__ = [

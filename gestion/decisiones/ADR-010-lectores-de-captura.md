@@ -115,7 +115,11 @@ Detalle en `banco/resultados/2026-12-08-lectores/informe.md` (75 capturas, 71 cl
 | `anchored-4b` | 20/71 | 26 + 4 | 72 + 18 | 7,07 |
 | `anchored-8b` | 18/71 | 24 + 2 | 61 + 8 | 22,70 |
 
-- **El anclaje no funciona tal como está.** El texto esperado solo estaba entre las candidatas en 22 de 71 clics, porque la cruz roja de SnapProcess parte en el OCR el texto pulsado. Con la candidata buena disponible, acierta 17 (4B) y 18 (8B) de 22.
+- **El anclaje no funciona con estas capturas.** El texto esperado solo estaba entre las candidatas en 22 de 71 clics, porque la marca que dibuja SnapProcess estropea el texto pulsado. Con la candidata buena disponible, acierta 17 (4B) y 18 (8B) de 22.
+- **Borrar la marca antes del OCR (`-clean`) apenas ayuda:** `ocr`, de 10 a 13; `anchored-4b`, de 20 a 22 (24 clics con el texto entre las candidatas).
+  - La marca es un anillo y una cruz rojos, y el anillo lleva un contorno blanco de 2–3 px. Lo que tapan se pierde.
+  - La máscara se eligió viendo las candidatas de las cuatro sesiones. Se descartó una variante que subía a 27 porque borraba letras blancas junto a la cruz.
+  - `anchored-8b-clean` no se ejecutó.
 - **El VLM lee las tablas como tablas.** Con el 4B se encuentran las 90 celdas; las 18 parciales son el número de pedido, cortado en la pantalla. El 8B une dos columnas en P2.
 - **Los iconos de la barra de tareas** siguen sin resolverse: 0 de 12 con el 4B y 4 de 12 con el 8B.
 

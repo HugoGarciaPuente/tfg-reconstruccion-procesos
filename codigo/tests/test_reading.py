@@ -15,6 +15,7 @@ from snap2bpmn.bench.traces import TRACES
 from snap2bpmn.interpretation.ocr import Line
 from snap2bpmn.reading import READERS, AnchoredReader, OcrReader, VlmReader, crop_box, make_reader, similarity
 from snap2bpmn.reading.core import ScreenReading, masked
+from snap2bpmn.reading.marker import stamp_mask, uncross
 from snap2bpmn.reading.tables import tables_of
 from snap2bpmn.reading.vlm import candidates_near, marked_crop, parse_answer, schema, snap
 
@@ -194,13 +195,69 @@ def test_answer_that_is_not_json_is_an_error() -> None:
     assert data is None and "length" in error
 
 
-def test_make_reader_knows_the_five_configurations() -> None:
-    assert READERS == ("ocr", "vlm-4b", "vlm-8b", "anchored-4b", "anchored-8b")
+def test_make_reader_knows_the_configurations() -> None:
+    assert READERS[:5] == ("ocr", "vlm-4b", "vlm-8b", "anchored-4b", "anchored-8b")
     assert isinstance(make_reader("ocr"), OcrReader)
     assert make_reader("vlm-8b").describe()["model"] == "qwen3-vl:8b-instruct"
     assert isinstance(make_reader("anchored-4b"), AnchoredReader)
+    assert make_reader("ocr-clean").describe()["uncross"] is True
+    assert make_reader("anchored-8b-clean").describe()["model"] == "qwen3-vl:8b-instruct"
+    assert "uncross" not in make_reader("anchored-8b").describe()
     with pytest.raises(ValueError):
         make_reader("vlm-70b")
+    with pytest.raises(ValueError):
+        make_reader("vlm-4b-clean")
+
+
+# ---------------------------------------------------------------- click marker
+
+
+def stamped(background: str = "white") -> tuple[Image.Image, tuple[int, int]]:
+    """A bar of text-like pixels with SnapProcess's marker on it: white-outlined red ring and cross."""
+    image = Image.new("RGB", (200, 120), background)
+    draw, (cx, cy) = ImageDraw.Draw(image), (100, 60)
+    draw.rectangle((40, 56, 160, 64), fill=(40, 40, 40))
+    draw.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), outline="white", width=9)
+    draw.ellipse((cx - 19, cy - 19, cx + 19, cy + 19), outline=(255, 0, 0), width=3)
+    draw.rectangle((cx - 25, cy - 1, cx + 25, cy + 1), fill=(255, 0, 0))
+    draw.rectangle((cx - 1, cy - 25, cx + 1, cy + 25), fill=(255, 0, 0))
+    return image, (cx, cy)
+
+
+def test_uncross_removes_the_marker_and_joins_the_text_again() -> None:
+    image, point = stamped()
+    clean = uncross(image, point)
+    px = clean.load()
+    assert not any(px[x, y] == (255, 0, 0) for x in range(200) for y in range(120))
+    assert px[100, 57][0] < 100  # the bar under the vertical arm is dark again
+    assert px[100, 40] == (255, 255, 255)  # the background under the upper arm is white again
+    assert clean.getpixel((5, 5)) == image.getpixel((5, 5))  # nothing else changes
+
+
+def test_uncross_paints_the_ring_outline_but_not_white_text_by_the_arms() -> None:
+    image, point = stamped("navy")
+    ImageDraw.Draw(image).rectangle((76, 56, 77, 57), fill="white")  # white letters by the arm, out of the ring
+    clean = uncross(image, point)
+    assert all(min(clean.getpixel((100 + 21, y))) < 200 for y in (55, 66))  # the outline is gone: dark again
+    assert clean.getpixel((76, 56)) == (255, 255, 255)
+    assert stamp_mask(image, (10, 10)) == set()  # no marker around another point
+
+
+def test_anchored_reader_clean_gives_the_ocr_the_image_without_marker(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = []
+
+    class SpyOcr(FakeOcr):
+        def lines(self, image: Image.Image) -> list[Line]:
+            seen.append(image.getpixel((100, 40)))
+            return super().lines(image)
+
+    reader = AnchoredReader("m", "anchored-test-clean", engine=SpyOcr(), clean=True)
+    content = {"screen": "", "target": {"choice": 0, "text": "x", "kind": "other"}, "fields": [], "tables": []}
+    monkeypatch.setattr(reader, "_post", lambda body: answer(content))
+    image, point = stamped()
+    reader.read(image, point)
+    assert seen and (255, 0, 0) not in seen
+    assert image.getpixel((100, 40)) == (255, 0, 0)  # the screenshot itself keeps the marker
 
 
 # ---------------------------------------------------------------- benchmark reference and scoring

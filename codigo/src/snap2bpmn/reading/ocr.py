@@ -26,6 +26,7 @@ from snap2bpmn.interpretation.ocr import (
     screen_title,
 )
 from snap2bpmn.reading.core import CROP, ScreenReading, crop_box
+from snap2bpmn.reading.marker import uncross
 from snap2bpmn.reading.tables import tables_of
 
 ZOOM = 2  # the crop is enlarged this many times before the OCR reads it
@@ -84,15 +85,19 @@ def target_from(lines: list[Line], crop_lines: list[Line], image: Image.Image, p
 
 
 class OcrReader:
-    name = "ocr"
+    """``ocr``, or ``ocr-clean`` when the click marker is removed before the OCR (``marker``)."""
 
-    def __init__(self, engine: OcrEngine | None = None) -> None:
-        self.engine = engine or OcrEngine()
+    def __init__(self, engine: OcrEngine | None = None, clean: bool = False) -> None:
+        self.engine, self.clean = engine or OcrEngine(), clean
+        self.name = "ocr-clean" if clean else "ocr"
 
     def describe(self) -> dict[str, Any]:
-        return {"name": self.name, "ocr": self.engine.model, "crop": list(self.engine.crop), "zoom": self.engine.zoom}
+        described = {"name": self.name, "ocr": self.engine.model, "crop": list(self.engine.crop)}
+        return {**described, "zoom": self.engine.zoom, **({"uncross": True} if self.clean else {})}
 
     def read(self, image: Image.Image, point: tuple[float, float]) -> ScreenReading:
+        if self.clean:
+            image = uncross(image, point)
         lines = self.engine.lines(image)
         crop_lines = self.engine.crop_lines(image, point)
         return ScreenReading(

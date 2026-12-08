@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFont
 from snap2bpmn.interpretation.core import TARGET_KINDS
 from snap2bpmn.interpretation.ocr import Line, _distance
 from snap2bpmn.reading.core import CROP, ScreenReading, crop_box, similarity
+from snap2bpmn.reading.marker import uncross
 from snap2bpmn.reading.ocr import OcrEngine
 
 DEFAULT_URL = "http://localhost:11434"
@@ -222,9 +223,11 @@ class VlmReader:
 class AnchoredReader(VlmReader):
     """``anchored-<size>`` (2a): the model chooses among the OCR lines near the click."""
 
-    def __init__(self, model: str, name: str, engine: OcrEngine | None = None, **kwargs: Any) -> None:
+    def __init__(
+        self, model: str, name: str, engine: OcrEngine | None = None, clean: bool = False, **kwargs: Any
+    ) -> None:
         super().__init__(model, name, **kwargs)
-        self.engine = engine or OcrEngine(crop=self.crop)
+        self.engine, self.clean = engine or OcrEngine(crop=self.crop), clean
 
     def describe(self) -> dict[str, Any]:
         return {
@@ -233,12 +236,14 @@ class AnchoredReader(VlmReader):
             "zoom": self.engine.zoom,
             "candidates": CANDIDATES,
             "snap": SNAP,
+            **({"uncross": True} if self.clean else {}),
         }
 
     def read(self, image: Image.Image, point: tuple[float, float]) -> ScreenReading:
         box = crop_box(image.size, point, self.crop)
-        lines = self.engine.lines(image)
-        near = candidates_near(self.engine.crop_lines(image, point), point, box)
+        seen = uncross(image, point) if self.clean else image  # what the OCR reads; the model keeps the marker
+        lines = self.engine.lines(seen)
+        near = candidates_near(self.engine.crop_lines(seen, point), point, box)
         listed = (
             "\n".join(f"{i}: {json.dumps(ln.text, ensure_ascii=False)}" for i, ln in enumerate(near, 1)) or "(none)"
         )
