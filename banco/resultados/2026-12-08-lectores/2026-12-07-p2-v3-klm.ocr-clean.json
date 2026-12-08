@@ -1,0 +1,1102 @@
+{
+ "format": "snap2bpmn-reading/1",
+ "session": "d6e9a077b9fe45e59e5b053af0ab7e75",
+ "reader": {
+  "name": "ocr-clean",
+  "ocr": "windows-ocr:es-ES",
+  "crop": [
+   640,
+   360
+  ],
+  "zoom": 2,
+  "uncross": true
+ },
+ "readings": [
+  {
+   "seq": 1,
+   "position": [
+    1154,
+    949
+   ],
+   "seconds": 0.175,
+   "redactions": [],
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [],
+   "tables": [
+    {
+     "headers": [
+      "Q",
+      "+",
+      "Nuevo mens...",
+      "Carpetas locales",
+      "O Configuración de la cuenta"
+     ],
+     "rows": [
+      [
+       ">",
+       "",
+       "Carpetas locales",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "headers": [
+      "(8)",
+      "Correo",
+      "Libreta de direcciones",
+      "Calendario",
+      "Q Chat",
+      "00 Filelink"
+     ],
+     "rows": [
+      [
+       "",
+       "Canales",
+       "Grupos de noticias",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 2,
+   "position": [
+    73,
+    137
+   ],
+   "seconds": 0.234,
+   "redactions": [],
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 3,
+   "position": [
+    203,
+    173
+   ],
+   "seconds": 0.245,
+   "redactions": [],
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "Bandej- & cntrada",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bander & cantrada"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Q",
+      "+",
+      "Nuevo mens...",
+      "Carpetas locales",
+      "O Configuración de la cuenta"
+     ],
+     "rows": [
+      [
+       "v",
+       "",
+       "Carpetas locales",
+       "",
+       ""
+      ],
+      [
+       "",
+       "e",
+       "Bander & cantrada",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 4,
+   "position": [
+    720,
+    147
+   ],
+   "seconds": 0.196,
+   "redactions": [],
+   "screen": "O",
+   "target": {
+    "text": "Construcciones Atlántico <compras@construcciones",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bandeja de entrada O"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 5,
+   "position": [
+    1210,
+    949
+   ],
+   "seconds": 0.201,
+   "redactions": [],
+   "screen": "e",
+   "target": {
+    "text": "",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bandeja de entrada"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 6,
+   "position": [
+    149,
+    369
+   ],
+   "seconds": 0.172,
+   "redactions": [],
+   "screen": "Inicio",
+   "target": {
+    "text": "VENTAS",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 7,
+   "position": [
+    565,
+    302
+   ],
+   "seconds": 0.218,
+   "redactions": [],
+   "screen": "Clientes",
+   "target": {
+    "text": "Buscar por nombre o NIF",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Buscar por nombre o NIF",
+     "value": ""
+    },
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Clientes",
+      "Código",
+      "Nombre",
+      "NIF",
+      "Correo electrónico"
+     ],
+     "rows": [
+      [
+       "Pedidos de cliente",
+       "col",
+       "Construcciones Atlántico",
+       "815100001",
+       "compras@construcciones-atlantico.example"
+      ],
+      [
+       "ALMACÉN",
+       "C02",
+       "Hostelería Cíes",
+       "836100002",
+       "pedidos@hosteleria-cies.example"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 10,
+   "position": [
+    628,
+    420
+   ],
+   "seconds": 0.185,
+   "redactions": [],
+   "screen": "Clientes",
+   "target": {
+    "text": "n",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Buscar por nombre o NIF",
+     "value": "Atlantico"
+    },
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Clientes",
+      "Código",
+      "Nombre",
+      "NIF",
+      "Correo electrónico"
+     ],
+     "rows": [
+      [
+       "Pedidos de cliente",
+       "col",
+       "Construc n Atlántico",
+       "815100001",
+       "compras@construcciones-atlantico.example"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 11,
+   "position": [
+    426,
+    526
+   ],
+   "seconds": 0.204,
+   "redactions": [],
+   "screen": "Construcciones Atlántico",
+   "target": {
+    "text": "Nueca padido",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Código",
+      "col"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "NIF",
+       "315100001"
+      ],
+      [
+       "",
+       "Correo electrónico",
+       "compras@construcciones-atlantico.example"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 12,
+   "position": [
+    459,
+    327
+   ],
+   "seconds": 0.189,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Artículo (código)",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo (código)",
+     "value": ""
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    },
+    {
+     "label": "Total del pedido",
+     "value": "0,00 €"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Artículo (código)",
+      "Cantidad"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "",
+       "Añadir línea"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 14,
+   "position": [
+    653,
+    327
+   ],
+   "seconds": 0.193,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Cantidad",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo (código)",
+     "value": "A-103"
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    },
+    {
+     "label": "Total del pedido",
+     "value": "0,00 €"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Artículo (código)",
+      "Cantidad"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "A-103",
+       "Añadir línea"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 16,
+   "position": [
+    836,
+    326
+   ],
+   "seconds": 0.194,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Cantidad",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo (código)",
+     "value": "A-103"
+    },
+    {
+     "label": "Cantidad",
+     "value": "6"
+    },
+    {
+     "label": "Total del pedido",
+     "value": "0,00 €"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Artículo (código)",
+      "Cantidad"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "A-103",
+       "6 Añ ir enea"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 17,
+   "position": [
+    1470,
+    515
+   ],
+   "seconds": 0.201,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Stock",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo (código)",
+     "value": ""
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    },
+    {
+     "label": "Stock",
+     "value": "Cons tock"
+    },
+    {
+     "label": "Total del pedido",
+     "value": "894,00 €"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Artículo (código)",
+      "Cantidad"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "",
+       "Añadir línea"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 18,
+   "position": [
+    691,
+    649
+   ],
+   "seconds": 0.23,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Confirmar n",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Artículo (código)",
+     "value": ""
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    },
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Total del pedido",
+     "value": "894,00 €"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Artículo (código)",
+      "Cantidad"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "",
+       "Añadir línea"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 19,
+   "position": [
+    451,
+    613
+   ],
+   "seconds": 0.188,
+   "redactions": [],
+   "screen": "Pedido PV-2026-0316",
+   "target": {
+    "text": "Respon cliente",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Cliente",
+      "Construcciones Atlántico"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "Fecha",
+       "09/12/2026"
+      ],
+      [
+       "",
+       "Estado",
+       "Entrega parcial"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 20,
+   "position": [
+    688,
+    432
+   ],
+   "seconds": 0.216,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Plantilla",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Para",
+     "value": "compras@construcciones-atlantico.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "O Confirmación de pedido"
+    },
+    {
+     "label": "Asunto",
+     "value": "Pedido PV-2026-0316: entrega parcial"
+    },
+    {
+     "label": "Pedido PV-2026-0316",
+     "value": "entrega parcial"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Pedidos de cliente",
+      "O Confirmación de pedido",
+      "MYSntrega parcial",
+      "O Pedido bloqueado por riesgo"
+     ],
+     "rows": [
+      [
+       "ALMACÉN",
+       "Asunto",
+       "",
+       ""
+      ],
+      [
+       "Artículos y stock",
+       "Pedido PV-2026-0316: entrega",
+       "parcial",
+       ""
+      ],
+      [
+       "POSVENTA",
+       "Mensaje",
+       "",
+       ""
+      ],
+      [
+       "Reclamaciones",
+       "Buenos días:",
+       "",
+       ""
+      ],
+      [
+       "CORREO",
+       "Hemos confirmado el pedido",
+       "PV-2026-0316. Por falta de",
+       "existencias enviamos ahora una parte y"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 21,
+   "position": [
+    421,
+    837
+   ],
+   "seconds": 0.21,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Evipr",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Para",
+     "value": "compras@construcciones-atlantico.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "O Confirmación de pedido"
+    },
+    {
+     "label": "Asunto",
+     "value": "Pedido PV-2026-0316: entrega parcial"
+    },
+    {
+     "label": "Pedido PV-2026-0316",
+     "value": "entrega parcial"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Pedidos de cliente",
+      "O Confirmación de pedido",
+      "@ Entrega parcial",
+      "O Pedido bloqueado por riesgo"
+     ],
+     "rows": [
+      [
+       "ALMACÉN",
+       "Asunto",
+       "",
+       ""
+      ],
+      [
+       "Artículos y stock",
+       "Pedido PV-2026-0316: entrega",
+       "parcial",
+       ""
+      ],
+      [
+       "POSVENTA",
+       "Mensaje",
+       "",
+       ""
+      ],
+      [
+       "Reclamaciones",
+       "Buenos días:",
+       "",
+       ""
+      ],
+      [
+       "CORREO",
+       "Hemos confirmado el pedido",
+       "PV-2026-0316. Por falta de",
+       "existencias enviamos ahora una parte y"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 22,
+   "position": [
+    1099,
+    949
+   ],
+   "seconds": 0.172,
+   "redactions": [],
+   "screen": "Correos enviados",
+   "target": {
+    "text": "",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Pedido PV-2026-0316",
+     "value": "entrega parcial"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 23,
+   "position": [
+    92,
+    264
+   ],
+   "seconds": 0.237,
+   "redactions": [],
+   "screen": "LYI",
+   "target": {
+    "text": "2026-11-28",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Promedio",
+     "value": "; Suma: 0"
+    },
+    {
+     "label": "D",
+     "value": ""
+    },
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "2026-11-28",
+     "value": "202"
+    },
+    {
+     "label": "c",
+     "value": ""
+    },
+    {
+     "label": "Pedido",
+     "value": ""
+    },
+    {
+     "label": "Cliente",
+     "value": ""
+    },
+    {
+     "label": "RY-2026031 c02",
+     "value": ""
+    },
+    {
+     "label": "RY-2026031 c05",
+     "value": ""
+    },
+    {
+     "label": "lm",
+     "value": ""
+    },
+    {
+     "label": "Estado",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Pedido",
+      "Cliente",
+      "lm",
+      "orte",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "2026-11-28",
+       "RY-2026031",
+       "c02",
+       "",
+       "238",
+       "Entregado"
+      ],
+      [
+       "202 01",
+       "RY-2026031",
+       "c05",
+       "",
+       "259,6",
+       "Entre ado"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 34,
+   "position": [
+    1264,
+    950
+   ],
+   "seconds": 0.25,
+   "redactions": [],
+   "screen": "LYI",
+   "target": {
+    "text": "Español (España)",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "Promedio",
+     "value": "; Suma: 0"
+    },
+    {
+     "label": "c",
+     "value": ""
+    },
+    {
+     "label": "Cliente",
+     "value": ""
+    },
+    {
+     "label": "D",
+     "value": ""
+    },
+    {
+     "label": "Estado",
+     "value": ""
+    },
+    {
+     "label": "Pedido",
+     "value": ""
+    },
+    {
+     "label": "lm",
+     "value": ""
+    },
+    {
+     "label": "2026-11-28 RV-2026-031 c02",
+     "value": ""
+    },
+    {
+     "label": "2026-12-01 RV-2026-031C05",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Pedido",
+      "Cliente",
+      "lm",
+      "orte",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "2026-11-28",
+       "RV-2026-031",
+       "c02",
+       "",
+       "238",
+       "Entregado"
+      ],
+      [
+       "2026-12-01",
+       "RV-2026-031C05",
+       "",
+       "",
+       "",
+       "259,61Entregado"
+      ],
+      [
+       "2026-12-09",
+       "RV-2026-031",
+       "col",
+       "",
+       "894",
+       "Entre arci"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  }
+ ],
+ "stats": {
+  "screenshots": 20,
+  "errors": 0,
+  "seconds": 4.11,
+  "prompt_tokens": 0,
+  "output_tokens": 0
+ }
+}

@@ -1,0 +1,886 @@
+{
+ "format": "snap2bpmn-reading/1",
+ "session": "10dcd8b00e9a475aba85d13cfaeedcb9",
+ "reader": {
+  "name": "ocr",
+  "ocr": "windows-ocr:es-ES",
+  "crop": [
+   640,
+   360
+  ],
+  "zoom": 2
+ },
+ "readings": [
+  {
+   "seq": 1,
+   "position": [
+    1154,
+    949
+   ],
+   "seconds": 0.152,
+   "redactions": [],
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [],
+   "tables": [
+    {
+     "headers": [
+      "Q",
+      "+",
+      "Nuevo mens...",
+      "Carpetas locales",
+      "O Configuración de la cuenta"
+     ],
+     "rows": [
+      [
+       ">",
+       "",
+       "Carpetas locales",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "headers": [
+      "(8)",
+      "Correo",
+      "Libreta de direcciones",
+      "Calendario",
+      "Q Chat",
+      "00 Filelink"
+     ],
+     "rows": [
+      [
+       "",
+       "Canales",
+       "Grupos de noticias",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 2,
+   "position": [
+    73,
+    137
+   ],
+   "seconds": 0.195,
+   "redactions": [],
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Q",
+     "value": "Carpetas locales"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 3,
+   "position": [
+    203,
+    173
+   ],
+   "seconds": 0.198,
+   "redactions": [],
+   "screen": "O Configuración de la cuenta",
+   "target": {
+    "text": "v Carpetas locales",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Band"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Q",
+      "+",
+      "Nuevo mens...",
+      "Carpetas locales",
+      "O Configuración de la cuenta"
+     ],
+     "rows": [
+      [
+       "v",
+       "",
+       "Carpetas locales",
+       "",
+       ""
+      ],
+      [
+       "",
+       "e",
+       "Band trada",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 4,
+   "position": [
+    720,
+    147
+   ],
+   "seconds": 0.148,
+   "redactions": [],
+   "screen": "O",
+   "target": {
+    "text": "Academia Tambre <secretaria@academia-tambre.exa",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bandeja de entrada O"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 5,
+   "position": [
+    1210,
+    949
+   ],
+   "seconds": 0.169,
+   "redactions": [],
+   "screen": "e",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "v Carpetas locales",
+     "value": "e Bandeja de entrada"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 6,
+   "position": [
+    149,
+    417
+   ],
+   "seconds": 0.151,
+   "redactions": [],
+   "screen": "Inicio",
+   "target": {
+    "text": "Clientes",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 7,
+   "position": [
+    565,
+    302
+   ],
+   "seconds": 0.199,
+   "redactions": [],
+   "screen": "Pedidos de cliente",
+   "target": {
+    "text": "Buscar por número o cliente",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Buscar por número o cliente",
+     "value": ""
+    },
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Clientes",
+      "Pedido",
+      "Cliente",
+      "Fecha",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "Pedidos de cliente",
+       "PV-2026-0288",
+       "Librería Faro",
+       "20/10/2026",
+       "179,00 €",
+       "Entregado"
+      ],
+      [
+       "ALMACÉN",
+       "PV-2026-0301",
+       "Construcciones Atlántico",
+       "12/11/2026",
+       "590,00 €",
+       "Entregado"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 10,
+   "position": [
+    418,
+    420
+   ],
+   "seconds": 0.193,
+   "redactions": [],
+   "screen": "Pedidos de cliente",
+   "target": {
+    "text": "Pedido",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    },
+    {
+     "label": "Buscar por número o cliente",
+     "value": "Tambre"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Clientes",
+      "Pedido",
+      "Cliente",
+      "Fecha",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "Pedidos de cliente",
+       "305",
+       "Academia Tambre",
+       "18/11/2026",
+       "119,00 €",
+       "Entregado"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 11,
+   "position": [
+    457,
+    613
+   ],
+   "seconds": 0.171,
+   "redactions": [],
+   "screen": "Pedido PV-2026-0305",
+   "target": {
+    "text": "Registra k A",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Cliente",
+      "Academia Tambre"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "Fecha",
+       "18/11/2026"
+      ],
+      [
+       "",
+       "Estado",
+       "Entregado"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 12,
+   "position": [
+    461,
+    823
+   ],
+   "seconds": 0.213,
+   "redactions": [],
+   "screen": "pedido PV-2026-0305",
+   "target": {
+    "text": "Consult;n e stock...",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo reclamado",
+     "value": "@ A-106 • Destructora de papel (1 uds.)"
+    },
+    {
+     "label": "Cantidad reclamada",
+     "value": ""
+    },
+    {
+     "label": "Motivo",
+     "value": "@ Producto defectuoso"
+    },
+    {
+     "label": "Consult;n e stock..",
+     "value": "Sustitución"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Cliente",
+      "Academia Tambre"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "Fecha del pedido",
+       "18/11/2026"
+      ],
+      [
+       "",
+       "Total del pedido",
+       "119,00 €"
+      ]
+     ]
+    },
+    {
+     "headers": [
+      "Consult;n",
+      "e stock..",
+      "Consultar stock"
+     ],
+     "rows": [
+      [
+       "Sustitución",
+       "",
+       "Reembolso Rechazar (fuera de plazo) Escalar a un responsable"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 13,
+   "position": [
+    601,
+    899
+   ],
+   "seconds": 0.199,
+   "redactions": [],
+   "screen": "pedido PV-2026-0305",
+   "target": {
+    "text": "Ree.r [DISO",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Artículo reclamado",
+     "value": "@ A-106 • Destructora de papel (1 uds.)"
+    },
+    {
+     "label": "Cantidad reclamada",
+     "value": ""
+    },
+    {
+     "label": "Motivo",
+     "value": "@ Producto defectuoso"
+    },
+    {
+     "label": "0 unidades Consultar stock",
+     "value": "Sustitución"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Cliente",
+      "Academia Tambre"
+     ],
+     "rows": [
+      [
+       "VENTAS",
+       "Fecha del pedido",
+       "18/11/2026"
+      ],
+      [
+       "",
+       "Total del pedido",
+       "119,00 €"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 14,
+   "position": [
+    451,
+    603
+   ],
+   "seconds": 0.171,
+   "redactions": [],
+   "screen": "Responõl cliente",
+   "target": {
+    "text": "Respon K",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Reclamación RC-0022 guardada",
+     "value": "Reembolso."
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Facturas de proveedor",
+      "Cliente",
+      "Academia Tambre"
+     ],
+     "rows": [
+      [
+       "",
+       "Pedido",
+       "PV-2026-0305"
+      ]
+     ]
+    },
+    {
+     "headers": [
+      "ALMACÉN",
+      "Resolución",
+      "Reembolso"
+     ],
+     "rows": [
+      [
+       "Artículos y stock",
+       "Importe",
+       "119,00 €"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 15,
+   "position": [
+    691,
+    432
+   ],
+   "seconds": 0.202,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Plantilla",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "secretaria@academia-tambre.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "O Sustitución del producto"
+    },
+    {
+     "label": "Asunto",
+     "value": "Reclamación del pedido PV-2026-0305: reembolso"
+    },
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Reclamación del pedido PV-2026-0305",
+     "value": "reembolso"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 16,
+   "position": [
+    421,
+    837
+   ],
+   "seconds": 0.195,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "secretaria@academia-tambre.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "O Sustitución del producto"
+    },
+    {
+     "label": "Asunto",
+     "value": "Reclamación del pedido PV-2026-0305: reembolso"
+    },
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Reclamación del pedido PV-2026-0305",
+     "value": "reembolso"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 17,
+   "position": [
+    1099,
+    949
+   ],
+   "seconds": 0.154,
+   "redactions": [],
+   "screen": "Correos enviados",
+   "target": {
+    "text": "",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Reclamación del pedido PV-2026-0305",
+     "value": "reembolso"
+    },
+    {
+     "label": "Usuario",
+     "value": "Administración"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 18,
+   "position": [
+    92,
+    243
+   ],
+   "seconds": 0.201,
+   "redactions": [],
+   "screen": "fx x v' 2026-11-20",
+   "target": {
+    "text": "- -20",
+    "kind": "other"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "Promedio",
+     "value": "; Suma: 0"
+    },
+    {
+     "label": "Reclamación Pedido",
+     "value": ""
+    },
+    {
+     "label": "Resolución",
+     "value": ""
+    },
+    {
+     "label": "lm orte",
+     "value": ""
+    },
+    {
+     "label": "2026 1-20 RC-0021 RV-2026-03 Sustitución",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Liberation Sans",
+      "10 pt",
+      "N",
+      "14",
+      "S",
+      "•"
+     ],
+     "rows": [
+      [
+       "fx x",
+       "v'",
+       "2026-11-20",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Fecha Reclamación",
+       "Pedido",
+       "",
+       "Resolución",
+       "",
+       "lm orte"
+      ],
+      [
+       "2026 1-20 RC-0021",
+       "RV-2026-03",
+       "",
+       "Sustitución",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  },
+  {
+   "seq": 29,
+   "position": [
+    1264,
+    950
+   ],
+   "seconds": 0.192,
+   "redactions": [],
+   "screen": "RY-202603",
+   "target": {
+    "text": "Español (España)",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "Promedio",
+     "value": "; Suma: 0"
+    },
+    {
+     "label": "Reclamación",
+     "value": ""
+    },
+    {
+     "label": "Pedido",
+     "value": ""
+    },
+    {
+     "label": "RY-202603",
+     "value": ""
+    },
+    {
+     "label": "RY-202603",
+     "value": ""
+    },
+    {
+     "label": "Resolución",
+     "value": ""
+    },
+    {
+     "label": "Sustitución",
+     "value": ""
+    },
+    {
+     "label": "Reembolso",
+     "value": ""
+    },
+    {
+     "label": "lm orte",
+     "value": ""
+    },
+    {
+     "label": "2026-11-20 RC-0021",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Reclamación Pedido",
+      "Resolución",
+      "lm",
+      "orte"
+     ],
+     "rows": [
+      [
+       "2026-11-20",
+       "RC-0021 RY-202603",
+       "Sustitución",
+       "",
+       ""
+      ],
+      [
+       "2026-12-09",
+       "RC-0022 RY-202603",
+       "Reembolso",
+       "",
+       "119"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {},
+   "error": null
+  }
+ ],
+ "stats": {
+  "screenshots": 17,
+  "errors": 0,
+  "seconds": 3.103,
+  "prompt_tokens": 0,
+  "output_tokens": 0
+ }
+}

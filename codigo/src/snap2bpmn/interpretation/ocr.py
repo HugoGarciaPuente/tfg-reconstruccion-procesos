@@ -18,7 +18,7 @@ from __future__ import annotations
 import asyncio
 import io
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from PIL import Image
@@ -65,6 +65,7 @@ class Line:
     y0: float
     x1: float
     y1: float
+    words: list[Line] = field(default_factory=list)  # the line's words, each with its own box
 
     @property
     def height(self) -> float:
@@ -99,14 +100,24 @@ class _WindowsOcr:
         result = await self.engine.recognize_async(bitmap)
         lines = []
         for line in result.lines:
-            rects = [w.bounding_rect for w in line.words]
+            words = [
+                Line(
+                    w.text,
+                    w.bounding_rect.x,
+                    w.bounding_rect.y,
+                    w.bounding_rect.x + w.bounding_rect.width,
+                    w.bounding_rect.y + w.bounding_rect.height,
+                )
+                for w in line.words
+            ]
             lines.append(
                 Line(
                     text=line.text,
-                    x0=min(r.x for r in rects),
-                    y0=min(r.y for r in rects),
-                    x1=max(r.x + r.width for r in rects),
-                    y1=max(r.y + r.height for r in rects),
+                    x0=min(w.x0 for w in words),
+                    y0=min(w.y0 for w in words),
+                    x1=max(w.x1 for w in words),
+                    y1=max(w.y1 for w in words),
+                    words=words,
                 )
             )
         return lines

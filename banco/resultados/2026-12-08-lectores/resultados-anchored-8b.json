@@ -1,0 +1,1723 @@
+{
+ "reader": {
+  "name": "anchored-8b",
+  "model": "qwen3-vl:8b-instruct",
+  "image_width": 1280,
+  "crop": [
+   640,
+   360
+  ],
+  "temperature": 0,
+  "context": 8192,
+  "max_answer": 2048,
+  "ocr": "windows-ocr:es-ES",
+  "zoom": 2,
+  "candidates": 15,
+  "snap": 0.8
+ },
+ "summary": {
+  "targets": {
+   "total": 71,
+   "exact": 18,
+   "similarity": 0.464,
+   "by_kind": {
+    "text": {
+     "total": 55,
+     "exact": 18,
+     "similarity": 0.579
+    },
+    "icon": {
+     "total": 12,
+     "exact": 0,
+     "similarity": 0.089
+    },
+    "cell": {
+     "total": 4,
+     "exact": 0,
+     "similarity": 0.006
+    }
+   },
+   "in_candidates": 22,
+   "free_text": 11
+  },
+  "values": {
+   "total": 30,
+   "exact_or_equivalent": 24,
+   "partial": 2
+  },
+  "tables": {
+   "screenshots": 8,
+   "found": 8,
+   "cells": 90,
+   "exact_or_equivalent": 61,
+   "partial": 8,
+   "similarity": 0.843
+  },
+  "cost": {
+   "screenshots": 75,
+   "errors": 1,
+   "seconds": 1702.268,
+   "seconds_per_screenshot": 22.697,
+   "slowest_screenshot": 171.551,
+   "prompt_tokens": 181802,
+   "output_tokens": 16023,
+   "video_memory": {
+    "size": 6940314826,
+    "size_vram": 5406111825
+   }
+  }
+ },
+ "sessions": {
+  "2026-12-07-p1-v3-klm-2": {
+   "targets": [
+    {
+     "seq": 1,
+     "kind": "icon",
+     "expected": "Thunderbird",
+     "got": "Thunderbird le permite importar mensajes de correo, entradas de libretas de direcciones, suscripciones a canales, ajustes y filtros de otros programas de correo y formatos comunes de libretas de direcciones. Importar",
+     "exact": false,
+     "similarity": 0.051,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 2,
+     "kind": "text",
+     "expected": "Carpetas locales",
+     "got": "Carpetas locales",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 3,
+     "kind": "text",
+     "expected": "Bandeja de entrada",
+     "got": "trada",
+     "exact": false,
+     "similarity": 0.278,
+     "choice": 2,
+     "in_candidates": true
+    },
+    {
+     "seq": 4,
+     "kind": "text",
+     "expected": "Factura TR-0982",
+     "got": "a TR-0982",
+     "exact": false,
+     "similarity": 0.467,
+     "choice": 5,
+     "in_candidates": false
+    },
+    {
+     "seq": 5,
+     "kind": "icon",
+     "expected": "Microsoft Edge",
+     "got": "Talleres Ría administracion@talleres-ria.example",
+     "exact": false,
+     "similarity": 0.146,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 6,
+     "kind": "text",
+     "expected": "Pedidos de compra",
+     "got": "Pedidos d",
+     "exact": false,
+     "similarity": 0.529,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 7,
+     "kind": "text",
+     "expected": "Buscar por número o proveedor",
+     "got": "Buscar por número o proveedor",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 10,
+     "kind": "text",
+     "expected": "PC-2026-0143",
+     "got": "PC-2026-0143",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 3,
+     "in_candidates": true
+    },
+    {
+     "seq": 11,
+     "kind": "text",
+     "expected": "Registrar factura de este pedido",
+     "got": "e este pedido",
+     "exact": false,
+     "similarity": 0.344,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 12,
+     "kind": "text",
+     "expected": "Número de factura",
+     "got": "Número de factura",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 14,
+     "kind": "text",
+     "expected": "Importe (€)",
+     "got": "Importe (€)",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 16,
+     "kind": "text",
+     "expected": "Registrar incidencia",
+     "got": "cidencia",
+     "exact": false,
+     "similarity": 0.4,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 17,
+     "kind": "text",
+     "expected": "Responder al proveedor",
+     "got": "Respond",
+     "exact": false,
+     "similarity": 0.318,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 18,
+     "kind": "text",
+     "expected": "Discrepancia de importe",
+     "got": "iscrepancia de importe",
+     "exact": false,
+     "similarity": 0.957,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 19,
+     "kind": "text",
+     "expected": "Enviar",
+     "got": "Cancelar",
+     "exact": false,
+     "similarity": 0.375,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 20,
+     "kind": "icon",
+     "expected": "LibreOffice Calc",
+     "got": "Correo enviado a administracion@talleres-ria.example. 09/12/2026 administracion@talleres-ria.example Factura TR-0982: importe distinto del pedido",
+     "exact": false,
+     "similarity": 0.076,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 21,
+     "kind": "cell",
+     "expected": "A4",
+     "got": "20-1187",
+     "exact": false,
+     "similarity": 0.0,
+     "choice": 4,
+     "in_candidates": false
+    }
+   ],
+   "values": [
+    {
+     "seq": 8,
+     "screenshot": 10,
+     "expected": "PC-2026-0143",
+     "found": "exact"
+    },
+    {
+     "seq": 13,
+     "screenshot": 14,
+     "expected": "TR-0982",
+     "found": "exact"
+    },
+    {
+     "seq": 15,
+     "screenshot": 16,
+     "expected": "655,00",
+     "found": "exact"
+    },
+    {
+     "seq": 22,
+     "screenshot": 32,
+     "expected": "2026-12-09",
+     "found": "exact"
+    },
+    {
+     "seq": 24,
+     "screenshot": 32,
+     "expected": "TR-0982",
+     "found": "exact"
+    },
+    {
+     "seq": 26,
+     "screenshot": 32,
+     "expected": "PC-2026-0143",
+     "found": "partial"
+    },
+    {
+     "seq": 28,
+     "screenshot": 32,
+     "expected": "655,00",
+     "found": "equivalent"
+    },
+    {
+     "seq": 30,
+     "screenshot": 32,
+     "expected": "Incidencia",
+     "found": "exact"
+    }
+   ],
+   "tables": [
+    {
+     "seq": 21,
+     "rows": 2,
+     "headers": 5,
+     "cells": 10,
+     "exact": 8,
+     "partial": 2,
+     "similarity": 0.983,
+     "detail": [
+      {
+       "expected": "2026-11-05",
+       "got": "2026-11-05",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "F-2026-0098",
+       "got": "F-2026-0098",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PC-2026-0131",
+       "got": "PC-2026-013",
+       "level": "partial",
+       "similarity": 0.917
+      },
+      {
+       "expected": "310",
+       "got": "310",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Pagada",
+       "got": "Pagada",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-11-16",
+       "got": "2026-11-16",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PO-1187",
+       "got": "PO-1187",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PC-2026-0136",
+       "got": "PC-2026-013",
+       "level": "partial",
+       "similarity": 0.917
+      },
+      {
+       "expected": "890",
+       "got": "890",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Pendiente de pago",
+       "got": "Pendiente de pago",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "seq": 32,
+     "rows": 3,
+     "headers": 5,
+     "cells": 15,
+     "exact": 12,
+     "partial": 3,
+     "similarity": 0.933,
+     "detail": [
+      {
+       "expected": "2026-11-05",
+       "got": "2026-11-05",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "F-2026-0098",
+       "got": "F-2026-0098",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PC-2026-0131",
+       "got": "PC-2026-01",
+       "level": "partial",
+       "similarity": 0.833
+      },
+      {
+       "expected": "310",
+       "got": "310",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Pagada",
+       "got": "Pagada",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-11-16",
+       "got": "2026-11-16",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PO-1187",
+       "got": "PO-1187",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PC-2026-0136",
+       "got": "PC-2026-01",
+       "level": "partial",
+       "similarity": 0.833
+      },
+      {
+       "expected": "890",
+       "got": "890",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Pendiente de pago",
+       "got": "Pendiente de pago",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-09",
+       "got": "2026-12-09",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "TR-0982",
+       "got": "TR-0982",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PC-2026-0143",
+       "got": "PC-2026-01",
+       "level": "partial",
+       "similarity": 0.833
+      },
+      {
+       "expected": "655,00",
+       "got": "655",
+       "level": "equivalent",
+       "similarity": 0.5
+      },
+      {
+       "expected": "Incidencia",
+       "got": "Incidencia",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    }
+   ],
+   "screenshots": 18,
+   "errors": 0,
+   "seconds": 411.384,
+   "prompt_tokens": 43622,
+   "output_tokens": 3594,
+   "seconds_each": [
+    15.482,
+    11.073,
+    13.478,
+    14.295,
+    38.784,
+    16.32,
+    57.371,
+    23.73,
+    21.297,
+    20.048,
+    21.539,
+    21.882,
+    21.757,
+    18.999,
+    25.351,
+    20.107,
+    23.584,
+    26.287
+   ]
+  },
+  "2026-12-07-p2-v3-klm": {
+   "targets": [
+    {
+     "seq": 1,
+     "kind": "icon",
+     "expected": "Thunderbird",
+     "got": "Thunderbird le permite importar mensajes de correo, entradas de libretas de direcciones, suscripciones a canales, ajustes y filtros de otros programas de correo y formatos comunes de libretas de direcciones. Importar",
+     "exact": false,
+     "similarity": 0.051,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 2,
+     "kind": "text",
+     "expected": "Carpetas locales",
+     "got": "Carpetas locales",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 3,
+     "kind": "text",
+     "expected": "Bandeja de entrada",
+     "got": "trada",
+     "exact": false,
+     "similarity": 0.278,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 4,
+     "kind": "text",
+     "expected": "Pedido de sillas",
+     "got": "lantico.example>",
+     "exact": false,
+     "similarity": 0.188,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 5,
+     "kind": "icon",
+     "expected": "Microsoft Edge",
+     "got": "Construcciones Atlántico compras@construcciones-atlantico.example",
+     "exact": false,
+     "similarity": 0.138,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 6,
+     "kind": "text",
+     "expected": "Clientes",
+     "got": "Clientes",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 2,
+     "in_candidates": true
+    },
+    {
+     "seq": 7,
+     "kind": "text",
+     "expected": "Buscar por nombre o NIF",
+     "got": "Buscar por nombre o NIF",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 10,
+     "kind": "text",
+     "expected": "Construcciones Atlántico",
+     "got": "- Atlántico",
+     "exact": false,
+     "similarity": 0.375,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 11,
+     "kind": "text",
+     "expected": "Nuevo pedido",
+     "got": "dido",
+     "exact": false,
+     "similarity": 0.333,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 12,
+     "kind": "text",
+     "expected": "Artículo (código)",
+     "got": "Artículo (código)",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 14,
+     "kind": "text",
+     "expected": "Cantidad",
+     "got": "Cantidad",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 16,
+     "kind": "text",
+     "expected": "Añadir línea",
+     "got": "6",
+     "exact": false,
+     "similarity": 0.0,
+     "choice": 4,
+     "in_candidates": false
+    },
+    {
+     "seq": 17,
+     "kind": "text",
+     "expected": "Consultar stock",
+     "got": "Con",
+     "exact": false,
+     "similarity": 0.2,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 18,
+     "kind": "text",
+     "expected": "Confirmar entrega parcial",
+     "got": "ga parcial",
+     "exact": false,
+     "similarity": 0.4,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 19,
+     "kind": "text",
+     "expected": "Responder al cliente",
+     "got": "I cliente",
+     "exact": false,
+     "similarity": 0.35,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 20,
+     "kind": "text",
+     "expected": "Entrega parcial",
+     "got": "Entrega parcial",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 21,
+     "kind": "text",
+     "expected": "Enviar",
+     "got": "Cancelar",
+     "exact": false,
+     "similarity": 0.375,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 22,
+     "kind": "icon",
+     "expected": "LibreOffice Calc",
+     "got": "Correo enviado a compras@construcciones-atlantico.example. 09/12/2026 compras@construcciones-atlantico.example Pedido PV-2026-0316: entrega parcial",
+     "exact": false,
+     "similarity": 0.075,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 23,
+     "kind": "cell",
+     "expected": "A4",
+     "got": "ey-2026-031bc05",
+     "exact": false,
+     "similarity": 0.0,
+     "choice": 4,
+     "in_candidates": false
+    }
+   ],
+   "values": [
+    {
+     "seq": 8,
+     "screenshot": 10,
+     "expected": "Atlantico",
+     "found": "exact"
+    },
+    {
+     "seq": 13,
+     "screenshot": 14,
+     "expected": "A-103",
+     "found": "exact"
+    },
+    {
+     "seq": 15,
+     "screenshot": 16,
+     "expected": "6",
+     "found": "exact"
+    },
+    {
+     "seq": 24,
+     "screenshot": 34,
+     "expected": "2026-12-09",
+     "found": "exact"
+    },
+    {
+     "seq": 26,
+     "screenshot": 34,
+     "expected": "PV-2026-0316",
+     "found": null
+    },
+    {
+     "seq": 28,
+     "screenshot": 34,
+     "expected": "C01",
+     "found": null
+    },
+    {
+     "seq": 30,
+     "screenshot": 34,
+     "expected": "894,00",
+     "found": "equivalent"
+    },
+    {
+     "seq": 32,
+     "screenshot": 34,
+     "expected": "Entrega parcial",
+     "found": "exact"
+    }
+   ],
+   "tables": [
+    {
+     "seq": 23,
+     "rows": 2,
+     "headers": 5,
+     "cells": 10,
+     "exact": 5,
+     "partial": 0,
+     "similarity": 0.721,
+     "detail": [
+      {
+       "expected": "2026-11-28",
+       "got": "2026-11-28",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0312",
+       "got": "PV-2026-031C02",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C02",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "238",
+       "got": "238",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-01",
+       "got": "2026. 0-01",
+       "level": null,
+       "similarity": 0.7
+      },
+      {
+       "expected": "PV-2026-0315",
+       "got": "PV-2026-031C05",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C05",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "259.6",
+       "got": "259,6",
+       "level": "equivalent",
+       "similarity": 0.8
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "seq": 34,
+     "rows": 3,
+     "headers": 5,
+     "cells": 15,
+     "exact": 9,
+     "partial": 0,
+     "similarity": 0.72,
+     "detail": [
+      {
+       "expected": "2026-11-28",
+       "got": "2026-11-28",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0312",
+       "got": "PV-2026-031C02",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C02",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "238",
+       "got": "238",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-01",
+       "got": "2026-12-01",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0315",
+       "got": "PV-2026-031C05",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C05",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "259.6",
+       "got": "259,6",
+       "level": "equivalent",
+       "similarity": 0.8
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-09",
+       "got": "2026-12-09",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0316",
+       "got": "PV-2026-031C01",
+       "level": null,
+       "similarity": 0.786
+      },
+      {
+       "expected": "C01",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "894,00",
+       "got": "894",
+       "level": "equivalent",
+       "similarity": 0.5
+      },
+      {
+       "expected": "Entrega parcial",
+       "got": "Entrega parcial",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    }
+   ],
+   "screenshots": 20,
+   "errors": 0,
+   "seconds": 391.516,
+   "prompt_tokens": 48459,
+   "output_tokens": 3635,
+   "seconds_each": [
+    14.713,
+    11.214,
+    11.446,
+    13.877,
+    12.281,
+    14.962,
+    34.623,
+    20.997,
+    27.705,
+    17.544,
+    19.122,
+    17.459,
+    22.194,
+    21.654,
+    25.044,
+    20.758,
+    21.136,
+    20.062,
+    21.729,
+    22.996
+   ]
+  },
+  "2026-12-07-p2-v3-klm-2": {
+   "targets": [
+    {
+     "seq": 1,
+     "kind": "icon",
+     "expected": "Thunderbird",
+     "got": "Thunderbird le permite conectar con todos los grupos de noticias que quiera. Importar de otro programa Thunderbird le permite importar mensajes de correo, entradas de libretas de direcciones, suscripciones a canales, ajustes y filtros de otros programas de correo y formatos comunes de libretas de direcciones. Acerca de Mozilla Thunderbird Terminado",
+     "exact": false,
+     "similarity": 0.031,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 2,
+     "kind": "text",
+     "expected": "Carpetas locales",
+     "got": "Carpetas locales",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 3,
+     "kind": "text",
+     "expected": "Bandeja de entrada",
+     "got": "trada",
+     "exact": false,
+     "similarity": 0.278,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 4,
+     "kind": "text",
+     "expected": "Pedido de sillas",
+     "got": "lantico.example>",
+     "exact": false,
+     "similarity": 0.188,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 5,
+     "kind": "icon",
+     "expected": "Microsoft Edge",
+     "got": "Buscar... CTRL + K",
+     "exact": false,
+     "similarity": 0.167,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 6,
+     "kind": "text",
+     "expected": "Clientes",
+     "got": "Clientes",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 2,
+     "in_candidates": true
+    },
+    {
+     "seq": 7,
+     "kind": "text",
+     "expected": "Buscar por nombre o NIF",
+     "got": "Buscar por nombre o NIF",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 10,
+     "kind": "text",
+     "expected": "Construcciones Atlántico",
+     "got": "- Atlántico",
+     "exact": false,
+     "similarity": 0.375,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 11,
+     "kind": "text",
+     "expected": "Nuevo pedido",
+     "got": "dido",
+     "exact": false,
+     "similarity": 0.333,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 12,
+     "kind": "text",
+     "expected": "Artículo (código)",
+     "got": "Artículo (código)",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 14,
+     "kind": "text",
+     "expected": "Cantidad",
+     "got": "Cantidad",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 16,
+     "kind": "text",
+     "expected": "Añadir línea",
+     "got": "Cantidad",
+     "exact": false,
+     "similarity": 0.167,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 17,
+     "kind": "text",
+     "expected": "Consultar stock",
+     "got": "Con",
+     "exact": false,
+     "similarity": 0.2,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 18,
+     "kind": "text",
+     "expected": "Confirmar entrega parcial",
+     "got": "ga parcial",
+     "exact": false,
+     "similarity": 0.4,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 19,
+     "kind": "text",
+     "expected": "Responder al cliente",
+     "got": "I cliente",
+     "exact": false,
+     "similarity": 0.35,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 20,
+     "kind": "text",
+     "expected": "Entrega parcial",
+     "got": "ntrega parcial",
+     "exact": false,
+     "similarity": 0.933,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 21,
+     "kind": "text",
+     "expected": "Enviar",
+     "got": "Cancelar",
+     "exact": false,
+     "similarity": 0.375,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 22,
+     "kind": "icon",
+     "expected": "LibreOffice Calc",
+     "got": "",
+     "exact": false,
+     "similarity": 0.0
+    },
+    {
+     "seq": 23,
+     "kind": "cell",
+     "expected": "A4",
+     "got": "ey-2026-031bc05",
+     "exact": false,
+     "similarity": 0.0,
+     "choice": 4,
+     "in_candidates": false
+    }
+   ],
+   "values": [
+    {
+     "seq": 8,
+     "screenshot": 10,
+     "expected": "Atlantico",
+     "found": "exact"
+    },
+    {
+     "seq": 13,
+     "screenshot": 14,
+     "expected": "A-103",
+     "found": "exact"
+    },
+    {
+     "seq": 15,
+     "screenshot": 16,
+     "expected": "6",
+     "found": "exact"
+    },
+    {
+     "seq": 24,
+     "screenshot": 34,
+     "expected": "2026-12-09",
+     "found": "exact"
+    },
+    {
+     "seq": 26,
+     "screenshot": 34,
+     "expected": "PV-2026-0316",
+     "found": null
+    },
+    {
+     "seq": 28,
+     "screenshot": 34,
+     "expected": "C01",
+     "found": null
+    },
+    {
+     "seq": 30,
+     "screenshot": 34,
+     "expected": "894,00",
+     "found": "equivalent"
+    },
+    {
+     "seq": 32,
+     "screenshot": 34,
+     "expected": "Entrega parcial",
+     "found": "exact"
+    }
+   ],
+   "tables": [
+    {
+     "seq": 23,
+     "rows": 2,
+     "headers": 5,
+     "cells": 10,
+     "exact": 6,
+     "partial": 0,
+     "similarity": 0.751,
+     "detail": [
+      {
+       "expected": "2026-11-28",
+       "got": "2026-11-28",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0312",
+       "got": "PV-2026-031C02",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C02",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "238",
+       "got": "238",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-01",
+       "got": "2026-12-01",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0315",
+       "got": "PV-2026-031C05",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C05",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "259.6",
+       "got": "259,6",
+       "level": "equivalent",
+       "similarity": 0.8
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "seq": 34,
+     "rows": 3,
+     "headers": 5,
+     "cells": 15,
+     "exact": 9,
+     "partial": 0,
+     "similarity": 0.72,
+     "detail": [
+      {
+       "expected": "2026-11-28",
+       "got": "2026-11-28",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0312",
+       "got": "PV-2026-031C02",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C02",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "238",
+       "got": "238",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-01",
+       "got": "2026-12-01",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0315",
+       "got": "PV-2026-031C05",
+       "level": null,
+       "similarity": 0.857
+      },
+      {
+       "expected": "C05",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "259.6",
+       "got": "259,6",
+       "level": "equivalent",
+       "similarity": 0.8
+      },
+      {
+       "expected": "Entregado",
+       "got": "Entregado",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-09",
+       "got": "2026-12-09",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0316",
+       "got": "PV-2026-031C01",
+       "level": null,
+       "similarity": 0.786
+      },
+      {
+       "expected": "C01",
+       "got": "",
+       "level": null,
+       "similarity": 0.0
+      },
+      {
+       "expected": "894,00",
+       "got": "894",
+       "level": "equivalent",
+       "similarity": 0.5
+      },
+      {
+       "expected": "Entrega parcial",
+       "got": "Entrega parcial",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    }
+   ],
+   "screenshots": 20,
+   "errors": 1,
+   "seconds": 551.456,
+   "prompt_tokens": 48441,
+   "output_tokens": 5677,
+   "seconds_each": [
+    15.132,
+    10.288,
+    10.25,
+    13.062,
+    18.299,
+    14.839,
+    36.323,
+    19.818,
+    25.353,
+    20.575,
+    19.579,
+    17.686,
+    21.743,
+    21.608,
+    23.967,
+    20.986,
+    20.453,
+    171.551,
+    24.8,
+    25.144
+   ]
+  },
+  "2026-12-07-p4-v2-klm-2": {
+   "targets": [
+    {
+     "seq": 1,
+     "kind": "icon",
+     "expected": "Thunderbird",
+     "got": "Thunderbird le permite importar mensajes de correo, entradas de libretas de direcciones, suscripciones a canales, ajustes y filtros de otros programas de correo y formatos comunes de libretas de direcciones. Importar",
+     "exact": false,
+     "similarity": 0.051,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 2,
+     "kind": "text",
+     "expected": "Carpetas locales",
+     "got": "Carpetas locales",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 3,
+     "kind": "text",
+     "expected": "Bandeja de entrada",
+     "got": "trada",
+     "exact": false,
+     "similarity": 0.278,
+     "choice": 2,
+     "in_candidates": false
+    },
+    {
+     "seq": 4,
+     "kind": "text",
+     "expected": "Destructora averiada",
+     "got": "nia Tambre <secretaria@academia-tambre.exa ole>",
+     "exact": false,
+     "similarity": 0.234,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 5,
+     "kind": "icon",
+     "expected": "Microsoft Edge",
+     "got": "Destructora averiada",
+     "exact": false,
+     "similarity": 0.2,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 6,
+     "kind": "text",
+     "expected": "Pedidos de cliente",
+     "got": "te",
+     "exact": false,
+     "similarity": 0.111,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 7,
+     "kind": "text",
+     "expected": "Buscar por número o cliente",
+     "got": "Buscar por número o cliente",
+     "exact": true,
+     "similarity": 1.0,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 10,
+     "kind": "text",
+     "expected": "PV-2026-0305",
+     "got": "305",
+     "exact": false,
+     "similarity": 0.25,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 11,
+     "kind": "text",
+     "expected": "Registrar reclamación",
+     "got": "Registra k A",
+     "exact": false,
+     "similarity": 0.476,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 12,
+     "kind": "text",
+     "expected": "Consultar stock",
+     "got": "Consult;n e stock...",
+     "exact": false,
+     "similarity": 0.65,
+     "choice": 1,
+     "in_candidates": true
+    },
+    {
+     "seq": 13,
+     "kind": "text",
+     "expected": "Reembolso",
+     "got": "Ree.r [DISO",
+     "exact": false,
+     "similarity": 0.455,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 14,
+     "kind": "text",
+     "expected": "Responder al cliente",
+     "got": "Respon K",
+     "exact": false,
+     "similarity": 0.35,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 15,
+     "kind": "text",
+     "expected": "Reembolso",
+     "got": "eembolso",
+     "exact": false,
+     "similarity": 0.889,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 16,
+     "kind": "text",
+     "expected": "Enviar",
+     "got": "Cancelar",
+     "exact": false,
+     "similarity": 0.375,
+     "choice": 1,
+     "in_candidates": false
+    },
+    {
+     "seq": 17,
+     "kind": "icon",
+     "expected": "LibreOffice Calc",
+     "got": "Correo enviado a secretaria@academia-tambre.example. 09/12/2026 secretaria@academia-tambre.example Reclamación del pedido PV-2026-0305: reembolso",
+     "exact": false,
+     "similarity": 0.076,
+     "choice": 0,
+     "in_candidates": false
+    },
+    {
+     "seq": 18,
+     "kind": "cell",
+     "expected": "A3",
+     "got": "2026- 1-20 RC-0021 RV-2026-030Sustitución",
+     "exact": false,
+     "similarity": 0.024,
+     "choice": 2,
+     "in_candidates": false
+    }
+   ],
+   "values": [
+    {
+     "seq": 8,
+     "screenshot": 10,
+     "expected": "Tambre",
+     "found": "exact"
+    },
+    {
+     "seq": 19,
+     "screenshot": 29,
+     "expected": "2026-12-09",
+     "found": "exact"
+    },
+    {
+     "seq": 21,
+     "screenshot": 29,
+     "expected": "RC-0022",
+     "found": "exact"
+    },
+    {
+     "seq": 23,
+     "screenshot": 29,
+     "expected": "PV-2026-0305",
+     "found": "partial"
+    },
+    {
+     "seq": 25,
+     "screenshot": 29,
+     "expected": "Reembolso",
+     "found": "exact"
+    },
+    {
+     "seq": 27,
+     "screenshot": 29,
+     "expected": "119,00",
+     "found": "equivalent"
+    }
+   ],
+   "tables": [
+    {
+     "seq": 18,
+     "rows": 1,
+     "headers": 5,
+     "cells": 5,
+     "exact": 4,
+     "partial": 1,
+     "similarity": 0.983,
+     "detail": [
+      {
+       "expected": "2026-11-20",
+       "got": "2026-11-20",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "RC-0021",
+       "got": "RC-0021",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0301",
+       "got": "PV-2026-030",
+       "level": "partial",
+       "similarity": 0.917
+      },
+      {
+       "expected": "Sustitución",
+       "got": "Sustitución",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "0",
+       "got": "0",
+       "level": "exact",
+       "similarity": 1.0
+      }
+     ]
+    },
+    {
+     "seq": 29,
+     "rows": 2,
+     "headers": 5,
+     "cells": 10,
+     "exact": 8,
+     "partial": 2,
+     "similarity": 0.933,
+     "detail": [
+      {
+       "expected": "2026-11-20",
+       "got": "2026-11-20",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "RC-0021",
+       "got": "RC-0021",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0301",
+       "got": "PV-2026-030",
+       "level": "partial",
+       "similarity": 0.917
+      },
+      {
+       "expected": "Sustitución",
+       "got": "Sustitución",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "0",
+       "got": "0",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "2026-12-09",
+       "got": "2026-12-09",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "RC-0022",
+       "got": "RC-0022",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "PV-2026-0305",
+       "got": "PV-2026-030",
+       "level": "partial",
+       "similarity": 0.917
+      },
+      {
+       "expected": "Reembolso",
+       "got": "Reembolso",
+       "level": "exact",
+       "similarity": 1.0
+      },
+      {
+       "expected": "119,00",
+       "got": "119",
+       "level": "equivalent",
+       "similarity": 0.5
+      }
+     ]
+    }
+   ],
+   "screenshots": 17,
+   "errors": 0,
+   "seconds": 347.912,
+   "prompt_tokens": 41280,
+   "output_tokens": 3117,
+   "seconds_each": [
+    14.529,
+    10.774,
+    11.574,
+    13.954,
+    10.732,
+    15.621,
+    41.812,
+    20.01,
+    25.784,
+    26.32,
+    25.334,
+    24.376,
+    22.014,
+    21.273,
+    20.757,
+    19.997,
+    23.051
+   ]
+  }
+ }
+}
