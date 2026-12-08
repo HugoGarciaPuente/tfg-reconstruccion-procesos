@@ -1,0 +1,1083 @@
+{
+ "format": "snap2bpmn-reading/1",
+ "session": "d6e9a077b9fe45e59e5b053af0ab7e75",
+ "reader": {
+  "name": "anchored-4b",
+  "model": "qwen3-vl:4b-instruct",
+  "image_width": 1280,
+  "crop": [
+   640,
+   360
+  ],
+  "temperature": 0,
+  "context": 8192,
+  "max_answer": 2048,
+  "ocr": "windows-ocr:es-ES",
+  "zoom": 2,
+  "candidates": 15,
+  "snap": 0.8
+ },
+ "readings": [
+  {
+   "seq": 1,
+   "position": [
+    1154,
+    949
+   ],
+   "seconds": 4.965,
+   "redactions": [],
+   "screen": "Thunderbird - Carpeta local",
+   "target": {
+    "text": "Thunderbird",
+    "kind": "button",
+    "choice": 0
+   },
+   "fields": [],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 2367,
+    "output_tokens": 54
+   },
+   "error": null
+  },
+  {
+   "seq": 2,
+   "position": [
+    73,
+    137
+   ],
+   "seconds": 4.962,
+   "redactions": [],
+   "screen": "Thunderbird - Carpeta local",
+   "target": {
+    "text": "Carpetas locales",
+    "kind": "menu",
+    "choice": 1
+   },
+   "fields": [],
+   "tables": [],
+   "candidates": [
+    "Carpetas locales",
+    "+ Nuevo mens...",
+    "Bandeja de entrada",
+    "Papelera",
+    "Bandeja de salida",
+    "e Leer mensajes",
+    "Elija qué configurar",
+    "Carpetas locales",
+    "18 Correo",
+    "Buscar...",
+    "Q Buscar mensa.",
+    "@ Libr"
+   ],
+   "usage": {
+    "prompt_tokens": 2459,
+    "output_tokens": 56
+   },
+   "error": null
+  },
+  {
+   "seq": 3,
+   "position": [
+    203,
+    173
+   ],
+   "seconds": 5.076,
+   "redactions": [],
+   "screen": "Thunderbird - Carpeta de entrada",
+   "target": {
+    "text": "e Band",
+    "kind": "menu",
+    "choice": 4
+   },
+   "fields": [],
+   "tables": [],
+   "candidates": [
+    "Carpetas locales",
+    "trada",
+    "Papelera",
+    "e Band",
+    "Bandeja de salida",
+    "+ Nuevo mens...",
+    "e Leer mensajes",
+    "Elija qué configurar",
+    "Carpetas locales",
+    "18 Correo",
+    "Buscar...",
+    "Q Buscar mensa.",
+    "@ Libr"
+   ],
+   "usage": {
+    "prompt_tokens": 2463,
+    "output_tokens": 58
+   },
+   "error": null
+  },
+  {
+   "seq": 4,
+   "position": [
+    720,
+    147
+   ],
+   "seconds": 6.189,
+   "redactions": [],
+   "screen": "Bandeja de entrada",
+   "target": {
+    "text": "lantico.example>",
+    "kind": "cell",
+    "choice": 1
+   },
+   "fields": [],
+   "tables": [
+    {
+     "headers": [
+      "Remitente",
+      "Fecha"
+     ],
+     "rows": [
+      [
+       "Construcciones Atlántico <compras@construcciones-Atlantico.example>",
+       "09/12/2026, 9:40"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "lantico.example>",
+    "ucciones Atlántico <compras@construcciones-",
+    "de entrada 1 Mensaje",
+    "09/12/2026,",
+    "Buscar...",
+    "Filtro rápidc",
+    "de sillas"
+   ],
+   "usage": {
+    "prompt_tokens": 2435,
+    "output_tokens": 132
+   },
+   "error": null
+  },
+  {
+   "seq": 5,
+   "position": [
+    1210,
+    949
+   ],
+   "seconds": 4.843,
+   "redactions": [],
+   "screen": "Correo electrónico",
+   "target": {
+    "text": "Internet Explorer",
+    "kind": "button",
+    "choice": 0
+   },
+   "fields": [],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 2367,
+    "output_tokens": 50
+   },
+   "error": null
+  },
+  {
+   "seq": 6,
+   "position": [
+    149,
+    369
+   ],
+   "seconds": 5.985,
+   "redactions": [],
+   "screen": "Inicio",
+   "target": {
+    "text": "Clientes",
+    "kind": "menu",
+    "choice": 2
+   },
+   "fields": [
+    {
+     "label": "Facturas pendientes de aprobación",
+     "value": "0"
+    },
+    {
+     "label": "Pedidos bloqueados",
+     "value": "0"
+    },
+    {
+     "label": "Reclamaciones registradas",
+     "value": "1"
+    }
+   ],
+   "tables": [],
+   "candidates": [
+    "Pedidos de cliente",
+    "Clientes",
+    "VENTAS",
+    "Facturas de proveedor",
+    "ALMACÉN",
+    "Pedidos de compra",
+    "Artículos y stock",
+    "Facturas pendientes de aproba"
+   ],
+   "usage": {
+    "prompt_tokens": 2427,
+    "output_tokens": 119
+   },
+   "error": null
+  },
+  {
+   "seq": 7,
+   "position": [
+    565,
+    302
+   ],
+   "seconds": 10.177,
+   "redactions": [],
+   "screen": "Clientes • Mini-ERP",
+   "target": {
+    "text": "Buscar por nombre o NIF",
+    "kind": "field",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Buscar por nombre o NIF",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Nombre",
+      "NIF",
+      "Correo electrónico"
+     ],
+     "rows": [
+      [
+       "C01",
+       "Construcciones Atlántico",
+       "B15100001",
+       "compras@construcciones-atlantico.example"
+      ],
+      [
+       "C02",
+       "Hostelería Cíes",
+       "B36100002",
+       "pedidos@hosteleria-cies.example"
+      ],
+      [
+       "C03",
+       "Librería Faro",
+       "B15100003",
+       "libreria@libreria-faro.example"
+      ],
+      [
+       "C04",
+       "Clínica Mandeo",
+       "B15100004",
+       "administracion@clinica-mandeo.example"
+      ],
+      [
+       "C05",
+       "Oficinas Lérez",
+       "B36100005",
+       "compras@oficinas-lerez.example"
+      ],
+      [
+       "C06",
+       "Academia Tambre",
+       "B15100006",
+       "secretaria@academia-tambre.example"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "Buscar por nombre o NIF",
+    "Nombre",
+    "Construcciones Atlántico",
+    "Código",
+    "Hostelería Cíes",
+    "Clientes",
+    "col",
+    "C02",
+    "Buscar"
+   ],
+   "usage": {
+    "prompt_tokens": 2428,
+    "output_tokens": 380
+   },
+   "error": null
+  },
+  {
+   "seq": 10,
+   "position": [
+    628,
+    420
+   ],
+   "seconds": 7.326,
+   "redactions": [],
+   "screen": "Clientes • Mini-ERP",
+   "target": {
+    "text": "Construcc",
+    "kind": "cell",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Buscar por nombre o NIF",
+     "value": "Atlantico"
+    },
+    {
+     "label": "Buscar",
+     "value": ""
+    },
+    {
+     "label": "Nuevo cliente",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Nombre",
+      "NIF",
+      "Correo electrónico"
+     ],
+     "rows": [
+      [
+       "C01",
+       "Construcciones Atlántico",
+       "B15100001",
+       "compras@construcciones-atlantico.example"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "Construcc",
+    "- Atlántico",
+    "Nombre",
+    "Buscar por nombre o NIF",
+    "Código",
+    "Atlantico",
+    "Buscar",
+    "col"
+   ],
+   "usage": {
+    "prompt_tokens": 2416,
+    "output_tokens": 200
+   },
+   "error": null
+  },
+  {
+   "seq": 11,
+   "position": [
+    426,
+    526
+   ],
+   "seconds": 8.917,
+   "redactions": [],
+   "screen": "Construcciones Atlántico • Mini-ERP",
+   "target": {
+    "text": "Nue",
+    "kind": "button",
+    "choice": 2
+   },
+   "fields": [
+    {
+     "label": "Código",
+     "value": "C01"
+    },
+    {
+     "label": "NIF",
+     "value": "B15100001"
+    },
+    {
+     "label": "Correo electrónico",
+     "value": "compras@construcciones-atlantico.example"
+    },
+    {
+     "label": "Límite de crédito",
+     "value": "6.000,00 €"
+    },
+    {
+     "label": "Riesgo pendiente",
+     "value": "1.200,00 €"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Pedido",
+      "Fecha",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "PV-2026-0301",
+       "12/11/2026",
+       "590,00 €",
+       "Entregado"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "dido",
+    "Nue",
+    "Pedidos del cliente",
+    "Riesgo pendiente",
+    "Pedido",
+    "Límite de crédito",
+    "Volver a clientes",
+    "Correo electrónico",
+    "y stock",
+    "1.200,oo",
+    "de cliente",
+    "6.000,00",
+    "ciones",
+    "compras(",
+    "enviados"
+   ],
+   "usage": {
+    "prompt_tokens": 2481,
+    "output_tokens": 284
+   },
+   "error": null
+  },
+  {
+   "seq": 12,
+   "position": [
+    459,
+    327
+   ],
+   "seconds": 6.802,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Artículo (código)",
+    "kind": "field",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Artículo (código)",
+     "value": ""
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Artículo",
+      "Precio",
+      "Cantidad",
+      "Importe",
+      "Stock"
+     ],
+     "rows": [
+      [
+       "EI pedido todavía no tiene líneas."
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "Artículo (código)",
+    "Cantidad",
+    "Código",
+    "Artículo",
+    "oroveedor",
+    ":ompra",
+    ":liente"
+   ],
+   "usage": {
+    "prompt_tokens": 2409,
+    "output_tokens": 160
+   },
+   "error": null
+  },
+  {
+   "seq": 14,
+   "position": [
+    653,
+    327
+   ],
+   "seconds": 6.867,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Cantidad",
+    "kind": "field",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Artículo (código)",
+     "value": "A-103"
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Artículo",
+      "Precio",
+      "Cantidad",
+      "Importe",
+      "Stock"
+     ],
+     "rows": [
+      [
+       "EI pedido todavía no tiene líneas."
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "Cantidad",
+    "Artículo",
+    "Añadir línea",
+    "Artículo (código)",
+    "A-103",
+    "Código"
+   ],
+   "usage": {
+    "prompt_tokens": 2407,
+    "output_tokens": 161
+   },
+   "error": null
+  },
+  {
+   "seq": 16,
+   "position": [
+    836,
+    326
+   ],
+   "seconds": 6.784,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Precio",
+    "kind": "field",
+    "choice": 2
+   },
+   "fields": [
+    {
+     "label": "Artículo (código)",
+     "value": "A-103"
+    },
+    {
+     "label": "Cantidad",
+     "value": "6"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Artículo",
+      "Precio",
+      "Cantidad",
+      "Importe",
+      "Stock"
+     ],
+     "rows": [
+      [
+       "EI pedido todavía no tiene líneas."
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "Cantidad",
+    "Precio",
+    "Artículo",
+    "6",
+    "i)"
+   ],
+   "usage": {
+    "prompt_tokens": 2390,
+    "output_tokens": 163
+   },
+   "error": null
+  },
+  {
+   "seq": 17,
+   "position": [
+    1470,
+    515
+   ],
+   "seconds": 7.208,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "tock",
+    "kind": "button",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Artículo (código)",
+     "value": ""
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Artículo",
+      "Precio",
+      "Cantidad",
+      "Importe",
+      "Stock"
+     ],
+     "rows": [
+      [
+       "A-103",
+       "Silla de oficina ergonómica",
+       "149,00 €",
+       "6",
+       "894,00 €",
+       "Consultar stock"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "tock",
+    "Con",
+    "Stock",
+    "894,00 €",
+    "Importe",
+    "Ver ficha del cliente",
+    "Quitar",
+    "6",
+    ":idad"
+   ],
+   "usage": {
+    "prompt_tokens": 2422,
+    "output_tokens": 196
+   },
+   "error": null
+  },
+  {
+   "seq": 18,
+   "position": [
+    691,
+    649
+   ],
+   "seconds": 7.276,
+   "redactions": [],
+   "screen": "Nuevo pedido • Construcciones Atlántico",
+   "target": {
+    "text": "Confirmar",
+    "kind": "button",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Artículo (código)",
+     "value": ""
+    },
+    {
+     "label": "Cantidad",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Artículo",
+      "Precio",
+      "Cantidad",
+      "Importe",
+      "Stock"
+     ],
+     "rows": [
+      [
+       "A-103",
+       "Silla de oficina ergonómica",
+       "149,00 €",
+       "6",
+       "894,00 €",
+       "4 unidades"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "Confirmar",
+    "ga parcial",
+    "al del pedido: 894,00 €",
+    "Silla de oficina ergonómica",
+    ":onfirmar pedido",
+    "Bloquear hasta",
+    "149,00 €",
+    "-103"
+   ],
+   "usage": {
+    "prompt_tokens": 2440,
+    "output_tokens": 198
+   },
+   "error": null
+  },
+  {
+   "seq": 19,
+   "position": [
+    451,
+    613
+   ],
+   "seconds": 8.289,
+   "redactions": [],
+   "screen": "Pedidos de cliente",
+   "target": {
+    "text": "Respon",
+    "kind": "button",
+    "choice": 2
+   },
+   "fields": [
+    {
+     "label": "Cliente",
+     "value": "Construcciones Atlántico"
+    },
+    {
+     "label": "Fecha",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Estado",
+     "value": "Entrega parcial"
+    },
+    {
+     "label": "Total",
+     "value": "894,00 €"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Código",
+      "Artículo",
+      "Precio",
+      "Cantidad",
+      "Servido",
+      "Importe"
+     ],
+     "rows": [
+      [
+       "A-103",
+       "Silla de oficina ergonómica",
+       "149,00 €",
+       "6",
+       "4",
+       "894,00 €"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "I cliente",
+    "Respon",
+    "A- 103",
+    "Silla de oficina ergonómic",
+    "Código",
+    "Artículo",
+    "Volver a pedidos",
+    "liados",
+    "nes",
+    "stock"
+   ],
+   "usage": {
+    "prompt_tokens": 2437,
+    "output_tokens": 253
+   },
+   "error": null
+  },
+  {
+   "seq": 20,
+   "position": [
+    688,
+    432
+   ],
+   "seconds": 7.485,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Entrega parcial",
+    "kind": "button",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "compras@construcciones-atlantico.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "Entrega parcial"
+    },
+    {
+     "label": "Asunto",
+     "value": "Pedido PV-2026-0316: entrega parcial"
+    },
+    {
+     "label": "Mensaje",
+     "value": "Buenos días:\nHemos confirmado el pedido PV-2026-0316. Por falta de existencias enviamos ahora una parte y el resto en cuanto lo recibamos.\nUn saludo"
+    }
+   ],
+   "tables": [],
+   "candidates": [
+    "Entrega parcial",
+    "O Confirmación de pedido",
+    "Pedido PV-2026-0316: entrega parcial",
+    "compras@construcciones-atlantico.example",
+    "O",
+    "Pedido blc",
+    "Buenos días:",
+    "Plantilla",
+    "Asunto",
+    "Mensaje",
+    "Para"
+   ],
+   "usage": {
+    "prompt_tokens": 2461,
+    "output_tokens": 205
+   },
+   "error": null
+  },
+  {
+   "seq": 21,
+   "position": [
+    421,
+    837
+   ],
+   "seconds": 7.413,
+   "redactions": [],
+   "screen": "Responder por correo • Mini-ERP",
+   "target": {
+    "text": "Cancelar",
+    "kind": "button",
+    "choice": 1
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "compras@construcciones-atlantico.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "@ Entrega parcial"
+    },
+    {
+     "label": "Asunto",
+     "value": "Pedido PV-2026-0316: entrega parcial"
+    },
+    {
+     "label": "Mensaje",
+     "value": "Buenos días:\nHemos confirmado el pedido PV-2026-0316. Por falta de existencias enviamos ahora una parte y el resto en cuanto lo recibamos.\nUn saludo"
+    }
+   ],
+   "tables": [],
+   "candidates": [
+    "Cancelar",
+    "el resto en cuanto 10 recibamos.",
+    "Hemos confirmado el pedido PV-2026-0",
+    "enviados"
+   ],
+   "usage": {
+    "prompt_tokens": 2407,
+    "output_tokens": 206
+   },
+   "error": null
+  },
+  {
+   "seq": 22,
+   "position": [
+    1099,
+    949
+   ],
+   "seconds": 6.481,
+   "redactions": [],
+   "screen": "Correos enviados • Mini-ERP",
+   "target": {
+    "text": "Correos enviados - Mini-ERP",
+    "kind": "button",
+    "choice": 0
+   },
+   "fields": [],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Para",
+      "Asunto"
+     ],
+     "rows": [
+      [
+       "09/12/2026",
+       "compras@construcciones-atlantico.example",
+       "Pedido PV-2026-0316: entrega parcial"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 2367,
+    "output_tokens": 148
+   },
+   "error": null
+  },
+  {
+   "seq": 23,
+   "position": [
+    92,
+    264
+   ],
+   "seconds": 7.296,
+   "redactions": [],
+   "screen": "LibreOffice Calc spreadsheet",
+   "target": {
+    "text": "1",
+    "kind": "cell",
+    "choice": 11
+   },
+   "fields": [],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Pedido",
+      "Cliente",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "2026-11-28",
+       "PV-2026-031",
+       "C02",
+       "238",
+       "Entregado"
+      ],
+      [
+       "2026-12-01",
+       "PV-2026-031",
+       "C05",
+       "259,6",
+       "Entregado"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "2026. 0-01",
+    "2026-11-28",
+    "Fecha",
+    "ey-2026-031bc05",
+    "py-2026-031bc02",
+    "3",
+    "5",
+    "2",
+    "6",
+    "Pedido",
+    "1",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "usage": {
+    "prompt_tokens": 2488,
+    "output_tokens": 192
+   },
+   "error": null
+  },
+  {
+   "seq": 34,
+   "position": [
+    1264,
+    950
+   ],
+   "seconds": 8.022,
+   "redactions": [],
+   "screen": "LibreOffice Calc",
+   "target": {
+    "text": "Español (España)",
+    "kind": "button",
+    "choice": 2
+   },
+   "fields": [],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Pedido",
+      "Cliente",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "2026-11-28",
+       "PV-2026-031",
+       "C02",
+       "238",
+       "Entregado"
+      ],
+      [
+       "2026-12-01",
+       "PV-2026-031",
+       "C05",
+       "259,6",
+       "Entregado"
+      ],
+      [
+       "2026-12-09",
+       "PV-2026-031",
+       "C01",
+       "894",
+       "Entrega parcial"
+      ]
+     ]
+    }
+   ],
+   "candidates": [
+    "O",
+    "Español (España)",
+    "Promedio: ; Su"
+   ],
+   "usage": {
+    "prompt_tokens": 2388,
+    "output_tokens": 244
+   },
+   "error": null
+  }
+ ],
+ "stats": {
+  "screenshots": 20,
+  "errors": 0,
+  "seconds": 138.363,
+  "prompt_tokens": 48459,
+  "output_tokens": 3459
+ }
+}

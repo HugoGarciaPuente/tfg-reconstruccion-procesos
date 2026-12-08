@@ -1,0 +1,327 @@
+{
+ "ocr": {
+  "reader": {
+   "name": "ocr",
+   "ocr": "windows-ocr:es-ES",
+   "crop": [
+    640,
+    360
+   ],
+   "zoom": 2
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 10,
+    "similarity": 0.247,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 10,
+      "similarity": 0.319
+     },
+     "icon": {
+      "total": 12,
+      "exact": 0,
+      "similarity": 0.0
+     },
+     "cell": {
+      "total": 4,
+      "exact": 0,
+      "similarity": 0.0
+     }
+    }
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 19,
+    "partial": 0
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 6,
+    "cells": 90,
+    "exact_or_equivalent": 24,
+    "partial": 0,
+    "similarity": 0.449
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 0,
+    "seconds": 13.715,
+    "seconds_per_screenshot": 0.183,
+    "slowest_screenshot": 0.223,
+    "prompt_tokens": 0,
+    "output_tokens": 0
+   }
+  }
+ },
+ "vlm-4b": {
+  "reader": {
+   "name": "vlm-4b",
+   "model": "qwen3-vl:4b-instruct",
+   "image_width": 1280,
+   "crop": [
+    640,
+    360
+   ],
+   "temperature": 0,
+   "context": 8192,
+   "max_answer": 2048
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 53,
+    "similarity": 0.832,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 50,
+      "similarity": 0.976
+     },
+     "icon": {
+      "total": 12,
+      "exact": 0,
+      "similarity": 0.202
+     },
+     "cell": {
+      "total": 4,
+      "exact": 3,
+      "similarity": 0.75
+     }
+    }
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 26,
+    "partial": 4
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 8,
+    "cells": 90,
+    "exact_or_equivalent": 72,
+    "partial": 18,
+    "similarity": 0.954
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 0,
+    "seconds": 494.98,
+    "seconds_per_screenshot": 6.6,
+    "slowest_screenshot": 12.468,
+    "prompt_tokens": 171525,
+    "output_tokens": 12395,
+    "video_memory": {
+     "size": 4322691645,
+     "size_vram": 4322691645
+    }
+   }
+  }
+ },
+ "vlm-8b": {
+  "reader": {
+   "name": "vlm-8b",
+   "model": "qwen3-vl:8b-instruct",
+   "image_width": 1280,
+   "crop": [
+    640,
+    360
+   ],
+   "temperature": 0,
+   "context": 8192,
+   "max_answer": 2048
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 59,
+    "similarity": 0.873,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 52,
+      "similarity": 0.98
+     },
+     "icon": {
+      "total": 12,
+      "exact": 4,
+      "similarity": 0.423
+     },
+     "cell": {
+      "total": 4,
+      "exact": 3,
+      "similarity": 0.75
+     }
+    }
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 24,
+    "partial": 2
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 8,
+    "cells": 90,
+    "exact_or_equivalent": 62,
+    "partial": 8,
+    "similarity": 0.847
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 0,
+    "seconds": 1480.981,
+    "seconds_per_screenshot": 19.746,
+    "slowest_screenshot": 48.475,
+    "prompt_tokens": 171525,
+    "output_tokens": 13618,
+    "video_memory": {
+     "size": 6940314826,
+     "size_vram": 5406111825
+    }
+   }
+  }
+ },
+ "anchored-4b": {
+  "reader": {
+   "name": "anchored-4b",
+   "model": "qwen3-vl:4b-instruct",
+   "image_width": 1280,
+   "crop": [
+    640,
+    360
+   ],
+   "temperature": 0,
+   "context": 8192,
+   "max_answer": 2048,
+   "ocr": "windows-ocr:es-ES",
+   "zoom": 2,
+   "candidates": 15,
+   "snap": 0.8
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 20,
+    "similarity": 0.501,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 17,
+      "similarity": 0.565
+     },
+     "icon": {
+      "total": 12,
+      "exact": 3,
+      "similarity": 0.377
+     },
+     "cell": {
+      "total": 4,
+      "exact": 0,
+      "similarity": 0.0
+     }
+    },
+    "in_candidates": 22,
+    "free_text": 12
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 26,
+    "partial": 4
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 8,
+    "cells": 90,
+    "exact_or_equivalent": 72,
+    "partial": 18,
+    "similarity": 0.954
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 0,
+    "seconds": 529.97,
+    "seconds_per_screenshot": 7.066,
+    "slowest_screenshot": 16.148,
+    "prompt_tokens": 181802,
+    "output_tokens": 13526,
+    "video_memory": {
+     "size": 4322691645,
+     "size_vram": 4322691645
+    }
+   }
+  }
+ },
+ "anchored-8b": {
+  "reader": {
+   "name": "anchored-8b",
+   "model": "qwen3-vl:8b-instruct",
+   "image_width": 1280,
+   "crop": [
+    640,
+    360
+   ],
+   "temperature": 0,
+   "context": 8192,
+   "max_answer": 2048,
+   "ocr": "windows-ocr:es-ES",
+   "zoom": 2,
+   "candidates": 15,
+   "snap": 0.8
+  },
+  "summary": {
+   "targets": {
+    "total": 71,
+    "exact": 18,
+    "similarity": 0.464,
+    "by_kind": {
+     "text": {
+      "total": 55,
+      "exact": 18,
+      "similarity": 0.579
+     },
+     "icon": {
+      "total": 12,
+      "exact": 0,
+      "similarity": 0.089
+     },
+     "cell": {
+      "total": 4,
+      "exact": 0,
+      "similarity": 0.006
+     }
+    },
+    "in_candidates": 22,
+    "free_text": 11
+   },
+   "values": {
+    "total": 30,
+    "exact_or_equivalent": 24,
+    "partial": 2
+   },
+   "tables": {
+    "screenshots": 8,
+    "found": 8,
+    "cells": 90,
+    "exact_or_equivalent": 61,
+    "partial": 8,
+    "similarity": 0.843
+   },
+   "cost": {
+    "screenshots": 75,
+    "errors": 1,
+    "seconds": 1702.268,
+    "seconds_per_screenshot": 22.697,
+    "slowest_screenshot": 171.551,
+    "prompt_tokens": 181802,
+    "output_tokens": 16023,
+    "video_memory": {
+     "size": 6940314826,
+     "size_vram": 5406111825
+    }
+   }
+  }
+ }
+}
