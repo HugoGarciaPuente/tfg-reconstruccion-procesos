@@ -16,6 +16,20 @@ _Propuesta; el estudiante ajusta el alcance y las estimaciones._
 - **Fuera del sprint:** #21 (servicio que vigila la carpeta de SnapProcess) queda en el backlog. El banco procesa sesiones por lotes y no lo necesita todavía.
 - **Tutores:** enviarles la propuesta de procesos (#7) y los fallos de SnapProcess detectados en el Sprint 0.
 
+### Entraron durante el sprint
+
+Sin estimación previa; las horas reales irán en `gestion/horas.csv`.
+
+| Issue | Estado |
+| --- | --- |
+| #27 BPMN de referencia de P1, P2 y P4 | Cerrada (PR #28) |
+| #29 Interpretación de las capturas (fase 3) | Cerrada (PR #30) |
+| #31 Lectores de captura con recorte | Cerrada (PR #35) |
+| #36 Integrar `vlm-4b` en la fase 3 | Cerrada (PR #37) |
+| #38 Guardarraíles para el agente | Cerrada (PR #39) |
+
+Abiertas a raíz de #31 y llevadas al Sprint 2: #32 (sesiones nuevas y reparto desarrollo / evaluación) y #33 (valores tecleados en tablas).
+
 ## Revisión
 
 _Qué se consiguió, qué se enseñó a los tutores y qué dijeron._

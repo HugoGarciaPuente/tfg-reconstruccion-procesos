@@ -6,6 +6,7 @@
 ## Montaje
 
 - Diseño: ADR-010 (formato `snap2bpmn-reading/1`).
+- Código: PR #35 (commit `744b7d8` en `main`).
 - Ejecución, desde `codigo/`:
   - `python -m snap2bpmn.bench.reading --reader ocr vlm-4b vlm-8b anchored-4b anchored-8b -o ../banco/resultados/2026-12-08-lectores`
   - después, `--reader ocr-clean anchored-4b-clean`, que borran la marca del clic antes del OCR (ver «Borrar la marca del clic»)

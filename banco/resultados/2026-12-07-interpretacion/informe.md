@@ -6,6 +6,7 @@
 ## Montaje
 
 - Diseño y formato: ADR-009 (`snap2bpmn-interpretation/1`).
+- Código: PR #30 (commit `ade1231` en `main`). La ADR-011 retiró después estos intérpretes: el comando de abajo solo funciona en ese commit.
 - Ejecución: `python -m snap2bpmn.bench.interpretation --interpreter ocr vlm -o banco/resultados/2026-12-07-interpretacion`.
   - Escribe la interpretación de cada sesión (`<sesión>.<intérprete>.json`) y las cifras (`resultados.json`). Las cifras de este informe salen de ese fichero.
 - **Intérpretes:**
