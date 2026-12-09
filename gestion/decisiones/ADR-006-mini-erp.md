@@ -1,7 +1,7 @@
 # ADR-006 · Mini-ERP para los procesos del banco
 
 **Fecha:** 2026-12-07
-**Estado:** propuesta. La tecnología, los datos y el alcance los eligió el estudiante el 2026-12-07; el resto son detalles de diseño que revisa en la PR.
+**Estado:** aceptada (PR #24, fusionada el 2026-12-07). La tecnología, los datos y el alcance los eligió el estudiante el 2026-12-07.
 **Issue:** #16
 
 ## Contexto

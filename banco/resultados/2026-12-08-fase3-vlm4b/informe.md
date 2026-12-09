@@ -6,6 +6,7 @@
 ## Montaje
 
 - Diseño: ADR-011 (formato `snap2bpmn-interpretation/2`).
+- Código: PR #37 (commit `52af790` en `main`).
 - Ejecución, desde `codigo/`:
   - `python -m snap2bpmn.bench.interpretation -o ../banco/resultados/2026-12-08-fase3-vlm4b`
   - Escribe la interpretación de cada sesión (`<sesión>.json`) y las cifras (`resultados.json`). **Las cifras de este informe salen de ahí.**

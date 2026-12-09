@@ -1,7 +1,7 @@
 # ADR-009 · Interpretación de las capturas (fase 3)
 
 **Fecha:** 2026-12-07
-**Estado:** aceptada
+**Estado:** sustituida en parte por ADR-011: los intérpretes `ocr` y `vlm` y el formato `snap2bpmn-interpretation/1` se retiraron; sigue valiendo la deducción de lo tecleado comparando capturas
 **Issue:** #29
 
 ## Contexto

@@ -2,17 +2,18 @@
 
 Proyecto Python único (código en inglés) con el pipeline, el banco de pruebas y el visor: paquete `snap2bpmn` en `src/`, pruebas en `tests/`.
 
-Estructura prevista del paquete:
+Estructura del paquete (los módulos sin crear aún van en cursiva):
 
 | Módulo | Fase del concepto |
 | --- | --- |
-| `ingest/` | Fase 1 · Captura y envío. Ya existe la lectura de sesiones en el formato de SnapProcess (ADR-004); falta el servicio que vigila la carpeta de SnapProcess |
-| `preparation/` | Fase 2 · Preparación. Ya existe la línea temporal de eventos (ADR-007): códigos estables, calidad del control, evidencias (captura y tramo de voz), ruido marcado y secretos tapados en los textos. Uso: `uv run python -m snap2bpmn.preparation <sesión> -o timeline.json` |
-| `interpretation/` | Fase 3 · Interpretación por tipo de entrada (`events/`, `image/`, `voice/`) |
-| `reconstruction/` | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
-| `strategies/` | Combinaciones intercambiables de entrada y modelo |
-| `bench/` | Banco de pruebas. Ya existen los casos (`cases`: une los datos comunes con los de un caso y genera los datos del mini-ERP, el correo y la hoja de Calc) y las trazas del reproductor (`traces`); falta la evaluación |
-| `viewer/` | Fase 5 · Visor navegable |
+| `ingest/` | Fase 1 · Captura y envío. Lectura de sesiones en el formato de SnapProcess (ADR-004); falta el servicio que vigila la carpeta de SnapProcess (#21) |
+| `preparation/` | Fase 2 · Preparación. Línea temporal de eventos (ADR-007): códigos estables, calidad del control, evidencias (captura y tramo de voz), ruido marcado y secretos tapados en los textos. Uso: `uv run python -m snap2bpmn.preparation <sesión> -o timeline.json` |
+| `reading/` | Lectores de captura (ADR-010): OCR de Windows, modelo de visión local por Ollama (`vlm-4b`, `vlm-8b`), modelo anclado al OCR, borrado de la marca del clic (`marker`) y reconstrucción de tablas. La fase 3 usa solo `vlm-4b`; los demás quedan para repetir la comparación de #31 |
+| `interpretation/` | Fase 3 · Interpretación de las capturas con `vlm-4b` (ADR-009, ADR-011): pantalla, elemento pulsado, campos, tablas, objetos de negocio y lo tecleado. Uso: `uv run python -m snap2bpmn.interpretation <sesión> -o interpretacion.json`. La voz aún no se interpreta |
+| _`reconstruction/`_ | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
+| _`strategies/`_ | Combinaciones intercambiables de entrada y modelo |
+| `bench/` | Banco de pruebas: casos (`cases`), trazas del reproductor (`traces`), BPMN de referencia (`reference`), evaluación de los lectores (`reading`) y de la fase 3 (`interpretation`) |
+| _`viewer/`_ | Fase 5 · Visor navegable |
 
 Los módulos se crean a medida que se necesitan.
 
@@ -42,3 +43,14 @@ Python 3.14. Grupos de dependencias:
 uv run python -m snap2bpmn.bench.cases ..\banco\procesos\p1-facturas\datos\v3-incidencia.json <carpeta>
 uv run python -m snap2bpmn.bench.traces   # vuelve a generar las trazas de banco/procesos/*/trazas/
 ```
+
+Evaluaciones del banco (necesitan Ollama con `qwen3-vl:4b-instruct`; las cifras quedan en `resultados.json` de la carpeta de salida):
+
+```powershell
+uv run python -m snap2bpmn.bench.reading --reader vlm-4b -o ..\banco\resultados\<fecha>-lectores   # lectores de ADR-010
+uv run python -m snap2bpmn.bench.interpretation -o ..\banco\resultados\<fecha>-fase3               # fase 3 completa
+```
+
+Las dependencias `winrt-*` son el OCR de Windows: solo las usan los lectores `ocr` y `anchored-*` de la comparación.
+
+`.claude/settings.json` y `../githooks/pre-commit` son los guardarraíles del agente (ADR-012); `tests/test_githooks.py` prueba el hook.
