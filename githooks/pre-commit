@@ -1,0 +1,61 @@
+#!/bin/sh
+# Refuses commits that would publish what must never enter this public
+# repository (rule 1 of CLAUDE.md). Enable it once per clone with:
+#   git config core.hooksPath githooks
+#
+# Extra private strings (phone, ID number, another e-mail...) can be added
+# locally, outside the repository, with:
+#   git config --add guard.private "<text>"
+
+status=0
+
+fail() {
+	echo "pre-commit: $1" >&2
+	status=1
+}
+
+# 1. Paths that never enter the repository.
+git diff --cached --name-only --diff-filter=ACMR >"${TMPDIR:-/tmp}/guard-paths.$$"
+while IFS= read -r path; do
+	case "$path" in
+	gestion/privado/*) fail "privado: $path" ;;
+	herramientas/README.md) ;;
+	herramientas/*) fail "software de los tutores: $path" ;;
+	banco/sesiones/manifiesto.csv | banco/sesiones/README.md) ;;
+	banco/sesiones/*) fail "sesion grabada: $path" ;;
+	investigacion/bibliografia/pdf/* | investigacion/bibliografia/texto/*)
+		fail "texto completo de un articulo: $path" ;;
+	investigacion/bibliografia/pendientes/enlaces.md) ;;
+	investigacion/bibliografia/pendientes/*) fail "articulo pendiente: $path" ;;
+	*grabacion.zip) fail "grabacion de SnapProcess: $path" ;;
+	.env.example | */.env.example) ;;
+	.env | .env.* | */.env | */.env.*) fail "secretos: $path" ;;
+	.claude/settings.local.json) fail "configuracion local: $path" ;;
+	*.exe) fail "ejecutable: $path" ;;
+	esac
+done <"${TMPDIR:-/tmp}/guard-paths.$$"
+rm -f "${TMPDIR:-/tmp}/guard-paths.$$"
+
+# 2. Keys and private strings in the added lines.
+added=$(git diff --cached -U0 --no-color --diff-filter=ACMR | grep '^+' | grep -v '^+++')
+
+secrets='-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}'
+if printf '%s\n' "$added" | grep -Eq -- "$secrets"; then
+	fail "hay una clave o un token en los cambios"
+fi
+
+{
+	git config user.email
+	git config --get-all guard.private
+} | while IFS= read -r private; do
+	[ -n "$private" ] || continue
+	if printf '%s\n' "$added" | grep -Fqi -- "$private"; then
+		echo "pre-commit: hay un dato privado en los cambios (git config user.email o guard.private)" >&2
+		exit 1
+	fi
+done || status=1
+
+if [ "$status" -ne 0 ]; then
+	echo "pre-commit: commit rechazado; quita esos ficheros o datos del indice (git restore --staged <fichero>)." >&2
+fi
+exit "$status"
