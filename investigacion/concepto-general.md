@@ -11,7 +11,7 @@ Los procesos son de oficina, varios y con variantes; no se detallan aquí.
 | Captura | SnapProcess, que graba las sesiones en su carpeta local |
 | Envío | Un servicio que vigila la carpeta de SnapProcess y pasa cada sesión al pipeline cuando se cierra |
 | Pipeline | Etapas con estrategias intercambiables según la entrada (eventos, imagen, voz) y el modelo |
-| Banco de pruebas | Sesiones generadas desde guiones, con su diagrama de referencia, sobre las que se ejecutan y comparan las estrategias |
+| Banco de pruebas | Sesiones humanas grabadas por voluntarios que siguen guiones, con su diagrama de referencia y su anotación, sobre las que se ejecutan y comparan las estrategias (ADR-013) |
 | Visor | El diagrama navegable, con cada elemento enlazado a sus evidencias |
 
 Las tecnologías concretas se eligen durante el trabajo.
@@ -88,7 +88,13 @@ Cuando interviene un LLM, recibe la sesión resumida y sus afirmaciones se contr
 
 Es el punto fuerte del trabajo.
 
-**Datos:** se escriben varios guiones de procesos de oficina con variantes, decisiones y fricciones conocidas, y para cada uno el diagrama de referencia hecho a mano. Un agente ejecuta los guiones en el ordenador con distintos datos mientras SnapProcess graba, de modo que cada sesión sabe de antemano qué proceso, qué variante y qué decisiones contiene. Así se obtiene un banco de sesiones etiquetadas sin depender de datos confidenciales; la falta de conjuntos de referencia es un desafío reconocido [vanderaalst2011manifiesto, D3]. Un banco cercano en planteamiento es [wornow2024wonderbread].
+**Datos (ADR-013):** 4 o 5 procesos de oficina basados en procesos reales, con 2 a 4 variantes cada uno, decisiones y fricciones conocidas, y su diagrama BPMN de referencia. Del orden de 20 a 40 sesiones humanas reales: voluntarios que siguen paso a paso el guion de cada proceso graban con SnapProcess y comentan en voz alta lo que hacen. Las sesiones las proporciona el tutor. SnapProcess solo graba: no hay ningún agente, y la voz es la del propio usuario. Así se obtiene un banco de sesiones etiquetadas sin depender de datos confidenciales; la falta de conjuntos de referencia es un desafío reconocido [vanderaalst2011manifiesto, D3]. Un banco cercano en planteamiento es [wornow2024wonderbread]. No se encontró ningún conjunto público con el formato de SnapProcess ni con voz; los más cercanos [martinezrojas2024] son trabajo relacionado.
+
+**Verificación de cada sesión:** el resultado final del proceso es el esperado, la grabación está completa (sin cortes ni fallos de captura) y cubre la variante planificada. Si hubo un error, la sesión se descarta y se repite. Si el usuario se desvió del guion, la desviación se anota como fricción o como variante real.
+
+**Etiquetado:** manual asistido, con una guía de anotación común, apoyándose en el guion, las capturas, los eventos y la transcripción. Cada sesión lleva su diagrama de referencia y los intervalos temporales de cada caso, actividad, decisión o variante, fricción y bloque de ruido. Las etiquetas solo sirven como referencia de evaluación. La delimitación de casos y actividades se puede medir como la segmentación de registros de interfaz [leno2020segment].
+
+**Simulación (opcional):** antes de ADR-013, el banco se generaba con un reproductor determinista dentro de Windows Sandbox, con un mini-ERP propio y voz sintética (ADR-001, 002 y 006). Esas sesiones sirven para desarrollar el pipeline, y la simulación puede aparecer en la memoria como forma de generar sesiones etiquetadas automáticamente. No forma parte de la evaluación principal.
 
 **Qué se compara:**
 - **Tipos de entrada:** solo eventos, eventos e imagen, y eventos, imagen y voz.
@@ -107,5 +113,6 @@ El resultado es qué estrategia conviene según el acierto que se necesite y lo 
 
 - **Teclado:** SnapProcess no guarda el texto escrito, solo la actividad; se recupera en parte comparando capturas.
 - **Capturas:** solo se toman con los clics.
-- **Voz:** es opcional; las sesiones grabadas por un agente no la tienen de forma natural. Hay que decidir cómo se obtiene para la comparación con voz (p. ej. sesiones grabadas por mí narrando, o una narración sintética del agente).
-- **Agente:** hay que comprobar pronto que SnapProcess registra las acciones de un agente como las de una persona; además, un agente no se comporta igual que una persona (no duda ni se distrae), así que las fricciones se introducen desde el guion.
+- **Voz:** la del propio usuario, que comenta lo que hace mientras trabaja. La pista de SnapProcess empieza algo después de `Audio.Started` y deriva un poco (ADR-002, punto 2), así que no basta esa hora para situar la voz respecto a los pasos.
+- **Sesiones humanas:** llegan del tutor, así que su número y su calendario no dependen solo del estudiante. El etiquetado es manual y lleva tiempo.
+- **Datos personales:** las sesiones tienen la voz y la pantalla de los voluntarios. No se publican, y hay que vigilar qué se envía a modelos por API (riesgo R13).

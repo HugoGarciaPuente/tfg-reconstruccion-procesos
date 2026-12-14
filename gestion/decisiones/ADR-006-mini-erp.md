@@ -1,7 +1,7 @@
 # ADR-006 · Mini-ERP para los procesos del banco
 
 **Fecha:** 2026-12-07
-**Estado:** aceptada (PR #24, fusionada el 2026-12-07). La tecnología, los datos y el alcance los eligió el estudiante el 2026-12-07.
+**Estado:** aceptada (PR #24, fusionada el 2026-12-07). La tecnología, los datos y el alcance los eligió el estudiante el 2026-12-07. Desde ADR-013 (2026-12-14), el mini-ERP solo se usa en la simulación opcional, salvo que los procesos de las sesiones del tutor lo necesiten.
 **Issue:** #16
 
 ## Contexto

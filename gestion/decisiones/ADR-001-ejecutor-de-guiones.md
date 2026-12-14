@@ -1,7 +1,7 @@
 # ADR-001 · Cómo se graban las sesiones del banco de pruebas
 
 **Fecha:** 2026-12-02
-**Estado:** aceptada
+**Estado:** sustituida por ADR-013 (2026-12-14). El banco principal pasa a ser de sesiones humanas de voluntarios; el reproductor en el Sandbox queda como simulación opcional y sus sesiones, solo para desarrollar.
 **Issue:** #4
 
 ## Contexto

@@ -12,7 +12,7 @@ Estructura del paquete (los módulos sin crear aún van en cursiva):
 | `interpretation/` | Fase 3 · Interpretación de las capturas con `vlm-4b` (ADR-009, ADR-011): pantalla, elemento pulsado, campos, tablas, objetos de negocio y lo tecleado. Uso: `uv run python -m snap2bpmn.interpretation <sesión> -o interpretacion.json`. La voz aún no se interpreta |
 | _`reconstruction/`_ | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
 | _`strategies/`_ | Combinaciones intercambiables de entrada y modelo |
-| `bench/` | Banco de pruebas: casos (`cases`), trazas del reproductor (`traces`), BPMN de referencia (`reference`), evaluación de los lectores (`reading`) y de la fase 3 (`interpretation`) |
+| `bench/` | Banco de pruebas: casos (`cases`), trazas del reproductor (`traces`), BPMN de referencia (`reference`), evaluación de los lectores (`reading`) y de la fase 3 (`interpretation`). Los casos, las trazas y las evaluaciones actuales usan la referencia del reproductor (simulación); con las sesiones humanas (ADR-013) la referencia saldrá de la anotación manual |
 | _`viewer/`_ | Fase 5 · Visor navegable |
 
 Los módulos se crean a medida que se necesitan.
@@ -37,7 +37,7 @@ Python 3.14. Grupos de dependencias:
 
 `spikes/` contiene los experimentos del Sprint 0 (reproductor, comparador, Sandbox). No forma parte del paquete.
 
-`minierp/` es el mini-ERP de los procesos del banco (ADR-006): una página estática (`index.html`, `app.js`, `styles.css`) que se abre en Edge sin servidor. Los datos de cada caso van en `minierp/datos.js`, que genera `snap2bpmn.bench.cases` y no se sube a git:
+`minierp/` es el mini-ERP de los procesos de la simulación (ADR-006): una página estática (`index.html`, `app.js`, `styles.css`) que se abre en Edge sin servidor. Los datos de cada caso van en `minierp/datos.js`, que genera `snap2bpmn.bench.cases` y no se sube a git:
 
 ```powershell
 uv run python -m snap2bpmn.bench.cases ..\banco\procesos\p1-facturas\datos\v3-incidencia.json <carpeta>
