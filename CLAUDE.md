@@ -4,7 +4,9 @@ Instrucciones para el agente que trabaja en este repositorio. Es el TFG de Carlo
 
 ## El proyecto en breve
 
-Pipeline de IA: sesiones de SnapProcess (eventos + capturas + voz opcional) → BPMN 2.0 navegable con variantes, decisiones de negocio y fricciones, cada elemento enlazado a sus evidencias. La aportación principal es el **banco de pruebas**: sesiones etiquetadas generadas por un agente que ejecuta guiones, sobre las que se comparan tipos de entrada y de modelo (acierto, tiempo, coste). Detalle en `investigacion/concepto-general.md`.
+Pipeline de IA: sesiones de SnapProcess (eventos + capturas + voz opcional) → BPMN 2.0 navegable con variantes, decisiones de negocio y fricciones, cada elemento enlazado a sus evidencias. La aportación principal es el **banco de pruebas**: de 20 a 40 sesiones humanas reales de 4 o 5 procesos de oficina, grabadas con SnapProcess por voluntarios que siguen un guion y comentan en voz alta lo que hacen (las proporciona el tutor), verificadas y anotadas a mano. Sobre ellas se comparan tipos de entrada y de modelo (acierto, tiempo, coste). Detalle en `investigacion/concepto-general.md` y ADR-013.
+
+**Ojo, cambio de enfoque (2026-12-13):** ya **no** hay agente que ejecute guiones. El reproductor en Windows Sandbox, el mini-ERP y la voz sintética (ADR-001, 002 y 006) son una simulación opcional, y sus sesiones (`origen = agente` en el manifiesto) sirven solo para desarrollar. El alcance es el del anteproyecto revisado (`Anteproyecto/anteproyecto.md`, pendiente de aprobación por la Comisión). Las sesiones humanas contienen datos personales (voz y pantalla de los voluntarios): nunca a git, y no enviarlas a modelos por API sin que el estudiante lo autorice (riesgo R13).
 
 **Fechas:** entrega el 12-02-2027; defensas del 24 al 26-02-2027.
 

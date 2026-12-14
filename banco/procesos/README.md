@@ -1,6 +1,6 @@
 # Procesos del banco
 
-Los procesos elegidos (ADR-005) y su BPMN de referencia (ADR-008). Cada carpeta tiene:
+Los procesos de la simulación (ADR-005) y su BPMN de referencia (ADR-008). Desde ADR-013, el banco principal usará los procesos de las sesiones humanas que proporcione el tutor; aún no se sabe si coinciden con P1, P2 y P4. Cada carpeta tiene:
 
 - `proceso.json`, `datos/` y `trazas/`: las variantes, los datos de cada caso y las trazas del reproductor (ADR-006);
 - `referencia.bpmn`: el diagrama de referencia, que se abre en Camunda Modeler o en [demo.bpmn.io](https://demo.bpmn.io);

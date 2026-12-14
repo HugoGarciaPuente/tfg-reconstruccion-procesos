@@ -1,7 +1,7 @@
 # ADR-002 · Cómo se graba la voz de las sesiones
 
 **Fecha:** 2026-12-02
-**Estado:** aceptada en parte (puntos 1 y 2); los puntos 3 a 5 siguen abiertos
+**Estado:** sustituida en parte por ADR-013 (2026-12-14). La voz del banco es la del propio usuario, así que el punto 1 (cable de audio) y los puntos 3 a 5 (narración y voz sintéticas) solo valen para la simulación opcional. **El punto 2 sigue vigente**: el desfase de `Audio.Started` también afecta a la voz real.
 **Issue:** #13
 
 ## Contexto

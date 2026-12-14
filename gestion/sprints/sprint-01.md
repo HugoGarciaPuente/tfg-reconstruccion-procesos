@@ -28,7 +28,17 @@ Sin estimación previa; las horas reales irán en `gestion/horas.csv`.
 | #36 Integrar `vlm-4b` en la fase 3 | Cerrada (PR #37) |
 | #38 Guardarraíles para el agente | Cerrada (PR #39) |
 
+| #41 Banco de pruebas con sesiones humanas de voluntarios (ADR-013) | En curso |
+
 Abiertas a raíz de #31 y llevadas al Sprint 2: #32 (sesiones nuevas y reparto desarrollo / evaluación) y #33 (valores tecleados en tablas).
+
+### Cambio de enfoque del banco (2026-12-13)
+
+La Comisión de TFG pidió aclarar el anteproyecto: tamaño del banco, voz, verificación y etiquetado. Con el tutor (`reuniones/2026-12-13.md`) se decidió que el banco principal sean de 20 a 40 sesiones humanas de voluntarios, que proporcionará el tutor, en vez de sesiones del reproductor (ADR-013). El anteproyecto revisado está en `Anteproyecto/anteproyecto.md`. Consecuencias para el plan:
+
+- #32 ya no trata de grabar más sesiones en el Sandbox: el reparto entre desarrollo y evaluación se hará con las sesiones humanas.
+- Hacen falta issues nuevas para recibir y verificar las sesiones del tutor, definir sus procesos y diagramas de referencia y escribir la guía de anotación.
+- El reproductor, el mini-ERP y la voz sintética quedan como simulación opcional.
 
 ## Revisión
 

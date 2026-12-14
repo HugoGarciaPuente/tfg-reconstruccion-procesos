@@ -1,7 +1,7 @@
 # ADR-005 · Procesos del banco de pruebas
 
 **Fecha:** 2026-12-07
-**Estado:** aceptada (provisional)
+**Estado:** pendiente de revisar por ADR-013 (2026-12-14). El banco tendrá 4 o 5 procesos basados en procesos reales, los de las sesiones que proporcione el tutor. P1, P2 y P4 quedan para la simulación y el desarrollo mientras no se sepa si coinciden.
 **Issue:** #7
 
 ## Contexto
