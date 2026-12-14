@@ -37,7 +37,7 @@ Abiertas a raíz de #31 y llevadas al Sprint 2: #32 (sesiones nuevas y reparto d
 La Comisión de TFG pidió aclarar el anteproyecto: tamaño del banco, voz, verificación y etiquetado. Con el tutor (`reuniones/2026-12-13.md`) se decidió que el banco principal sean de 20 a 40 sesiones humanas de voluntarios, que proporcionará el tutor, en vez de sesiones del reproductor (ADR-013). El anteproyecto revisado está en `Anteproyecto/anteproyecto.md`. Consecuencias para el plan:
 
 - #32 ya no trata de grabar más sesiones en el Sandbox: el reparto entre desarrollo y evaluación se hará con las sesiones humanas.
-- Hacen falta issues nuevas para recibir y verificar las sesiones del tutor, definir sus procesos y diagramas de referencia y escribir la guía de anotación.
+- Issues nuevas, en el Sprint 2: #43 (recibir y verificar las sesiones del tutor), #44 (procesos, guiones y BPMN de referencia), #45 (guía, herramienta y formato de la anotación) y #46 (anotar las sesiones y repartir desarrollo / evaluación, en lugar de #32).
 - El reproductor, el mini-ERP y la voz sintética quedan como simulación opcional.
 
 ## Revisión
