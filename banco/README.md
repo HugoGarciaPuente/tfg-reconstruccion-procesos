@@ -10,10 +10,13 @@ Sesiones etiquetadas sobre las que se comparan las estrategias de reconstrucció
 | --- | --- | --- |
 | `procesos/erp-base.json` | Simulación: datos comunes del mini-ERP (ADR-006) | Sí |
 | `procesos/<proceso>/` | Simulación: `proceso.json`, `datos/` (un caso por variante, con su resultado esperado), `trazas/` (acciones del reproductor) y el BPMN de referencia (`referencia.bpmn`, `.json` y `.png`, ADR-008). Los procesos de las sesiones humanas tendrán aquí su guion y su BPMN de referencia | Sí |
-| `sesiones/` | Grabaciones de SnapProcess (capturas, audio) | No: solo `manifiesto.csv` |
+| `guia-anotacion.md` | Guía para anotar las sesiones (ADR-014) | Sí |
+| `sesiones/` | Grabaciones de SnapProcess (capturas, audio) y su anotación (`anotacion.json`) | No: solo `manifiesto.csv` |
 | `resultados/AAAA-MM-DD-<estrategia>/` | Configuración de la ejecución, versiones de modelos y prompts, métricas, tiempo y coste | Sí |
 | `analisis/` | Notebooks de análisis de los resultados | Sí |
 
 `sesiones/manifiesto.csv` relaciona cada sesión con su proceso, variante y datos, e incluye un hash para comprobar que la sesión local no ha cambiado.
 
-**Pendiente de decidir** (ADR-013): los procesos y guiones de las sesiones del tutor, la guía de anotación, la herramienta y el formato de la anotación, y dónde se guardan las anotaciones.
+**Anotación (ADR-014):** cada sesión se anota por evento en una página local (`uv run python -m snap2bpmn.annotation <sesión>`, desde `codigo/`), siguiendo `guia-anotacion.md`. La anotación (`snap2bpmn-annotation/1`) se guarda junto a la sesión, fuera de git.
+
+**Pendiente de decidir:** los procesos y guiones de las sesiones del tutor (#44) y cómo se mide la coherencia de la anotación (ADR-014).

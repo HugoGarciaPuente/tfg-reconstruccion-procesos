@@ -27,8 +27,8 @@ Sin estimación previa; las horas reales irán en `gestion/horas.csv`.
 | #31 Lectores de captura con recorte | Cerrada (PR #35) |
 | #36 Integrar `vlm-4b` en la fase 3 | Cerrada (PR #37) |
 | #38 Guardarraíles para el agente | Cerrada (PR #39) |
-
-| #41 Banco de pruebas con sesiones humanas de voluntarios (ADR-013) | En curso |
+| #41 Banco de pruebas con sesiones humanas de voluntarios (ADR-013) | Cerrada (PR #42) |
+| #45 Guía, herramienta y formato de la anotación (ADR-014), adelantada del Sprint 2 porque no depende de las sesiones | En curso |
 
 Abiertas a raíz de #31 y llevadas al Sprint 2: #32 (sesiones nuevas y reparto desarrollo / evaluación) y #33 (valores tecleados en tablas).
 

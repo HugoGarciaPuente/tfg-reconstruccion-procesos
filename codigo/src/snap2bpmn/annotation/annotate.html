@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Anotación · snap2bpmn</title>
+<style>
+  :root { --line: #d0d4da; --muted: #5f6670; --sel: #fff3c4; --bg: #f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.35 system-ui, "Segoe UI", sans-serif; color: #1d2126; background: var(--bg); }
+  header { display: flex; gap: 16px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; }
+  header .grow { flex: 1; }
+  #status { color: var(--muted); }
+  #status.bad { color: #a4262c; }
+  #status.good { color: #107c10; }
+  main { display: grid; grid-template-columns: minmax(230px, 280px) minmax(320px, 1fr) minmax(300px, 1.1fr); height: calc(100vh - 45px); }
+  section { overflow: auto; border-right: 1px solid var(--line); padding: 10px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+  h2:first-child { margin-top: 0; }
+  button { font: inherit; padding: 3px 8px; border: 1px solid var(--line); background: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #eef1f5; }
+  button.primary { background: #0f6cbd; color: #fff; border-color: #0f6cbd; }
+  select, input, textarea { font: inherit; }
+  .palette button { display: flex; width: 100%; text-align: left; margin: 2px 0; gap: 6px; align-items: center; }
+  .palette .key { min-width: 18px; color: var(--muted); font-family: ui-monospace, monospace; }
+  .palette .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .palette .app { margin-left: auto; color: var(--muted); font-size: 11px; }
+  .palette .off { opacity: .7; }
+  .case { border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 6px; margin-bottom: 6px; }
+  .case.current { border-color: #0f6cbd; box-shadow: 0 0 0 1px #0f6cbd; }
+  .case label { display: grid; grid-template-columns: 70px 1fr; gap: 4px; align-items: center; margin: 2px 0; }
+  .case .path { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .case .path.ok { color: #107c10; }
+  .case .path.diff { color: #a4262c; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border-bottom: 1px solid #eceef1; padding: 3px 5px; text-align: left; vertical-align: top; }
+  th { position: sticky; top: -10px; background: #fff; font-weight: 600; color: var(--muted); }
+  tr.sel td { background: var(--sel); }
+  tr { cursor: pointer; }
+  td.num { color: var(--muted); font-family: ui-monospace, monospace; white-space: nowrap; }
+  td.what { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip { display: inline-block; padding: 0 6px; border-radius: 3px; color: #fff; font-size: 11px; white-space: nowrap; }
+  .chip.none { background: #c8ccd2; color: #333; }
+  .chip.noise { background: #8a8f98; }
+  .fr { color: #b4009e; font-weight: 600; }
+  .shot { width: 100%; border: 1px solid var(--line); background: #fff; }
+  .meta { color: var(--muted); margin: 4px 0 8px; word-break: break-word; }
+  .problems { color: #a4262c; margin: 6px 0; padding-left: 18px; }
+  .friction { display: flex; gap: 6px; align-items: center; margin: 2px 0; }
+  .friction span { flex: 1; cursor: pointer; }
+  textarea { width: 100%; min-height: 48px; }
+  .help { color: var(--muted); font-size: 12px; }
+  kbd { font-family: ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 3px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Anotación</h1>
+  <span id="progress"></span>
+  <span id="timer"></span>
+  <span class="grow"></span>
+  <span id="status"></span>
+  <button class="primary" id="save">Guardar (Ctrl+S)</button>
+</header>
+<main>
+  <section>
+    <h2>Casos</h2>
+    <div id="cases"></div>
+    <button id="add-case">Añadir caso</button>
+    <h2>Etiquetar la selección</h2>
+    <div class="palette" id="palette"></div>
+    <h2>Fricción en la selección</h2>
+    <div class="friction">
+      <select id="fr-type"></select>
+      <select id="fr-ref"></select>
+    </div>
+    <button id="add-friction">Añadir fricción</button>
+    <div id="frictions"></div>
+    <h2>Ayuda</h2>
+    <p class="help">Una etiqueta puesta en un evento se extiende hasta el siguiente cambio: marca el <b>primer evento</b> de cada actividad.
+      Con varios eventos seleccionados (<kbd>Mayús</kbd>+clic o <kbd>Mayús</kbd>+<kbd>↓</kbd>) solo cambian esos.
+      <kbd>↑</kbd><kbd>↓</kbd> moverse · <kbd>1</kbd>–<kbd>9</kbd> actividad de la lista · <kbd>N</kbd> siguiente actividad del guion ·
+      <kbd>R</kbd> ruido ajeno · <kbd>Espacio</kbd> escuchar el tramo.</p>
+  </section>
+  <section>
+    <table>
+      <thead><tr><th>#</th><th>t (s)</th><th>Acción</th><th>Aplicación · elemento</th><th>Etiqueta</th><th></th></tr></thead>
+      <tbody id="events"></tbody>
+    </table>
+  </section>
+  <section>
+    <div id="detail"></div>
+    <img class="shot" id="shot" alt="">
+    <audio id="audio" preload="auto"></audio>
+  </section>
+</main>
+<script>
+"use strict";
+const FRICTION_NAMES = { wait: "espera", search: "búsqueda", copy: "copia de datos", back_and_forth: "idas y vueltas", rework: "retrabajo" };
+const NOISE_NAMES = { recorder: "Ruido: SnapProcess", unrelated: "Ruido: ajeno al proceso" };
+const RESULT_NAMES = { ok: "esperado", error: "con error", incomplete: "incompleto" };
+const DEVIATION_NAMES = { none: "sin desvío", friction: "desvío = fricción", variant: "desvío = variante real" };
+const COLORS = ["#0f6cbd", "#c239b3", "#0b6a0b", "#ca5010", "#5c2e91", "#038387", "#a4262c", "#8e562e", "#4f6bed", "#498205"];
+
+let D, events, labels, cases, frictions, notes, seconds = 0, currentCase, sel = [0, 0], lastInput = Date.now(), dirty = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+async function load() {
+  D = await (await fetch("/api/data")).json();
+  events = D.timeline.events;
+  $("title").textContent = `${D.name} · ronda ${D.round}`;
+  document.title = `Anotación · ${D.name}`;
+  const a = D.annotation;
+  if (a) {
+    cases = a.cases;
+    labels = events.map(() => null);
+    const pos = Object.fromEntries(events.map((e, i) => [e.seq, i]));
+    for (const s of a.segments) for (let i = pos[s.from]; i <= pos[s.to]; i++) labels[i] = labelOf(s);
+    frictions = a.frictions || [];
+    notes = Object.fromEntries((a.notes || []).map(n => [n.seq, n.text]));
+    seconds = a.seconds || 0;
+  } else {
+    const dc = D.default_case || { process: Object.keys(D.catalog)[0], variant: null };
+    cases = [{ id: "C1", process: dc.process, variant: dc.variant || Object.keys(D.catalog[dc.process].variants)[0], result: "ok", deviation: "none" }];
+    labels = events.map(e => e.noise ? { noise: "recorder" } : null);
+    frictions = []; notes = {};
+  }
+  currentCase = cases[0].id;
+  if (D.timeline.session.audio) $("audio").src = "/file?path=" + encodeURIComponent(D.timeline.session.audio.file);
+  for (const t of D.friction_types) $("fr-type").add(new Option(FRICTION_NAMES[t] || t, t));
+  renderAll();
+  setInterval(tick, 1000);
+}
+
+function labelOf(s) {
+  if ("noise" in s) return { noise: s.noise };
+  return "task" in s ? { case: s.case, task: s.task } : { case: s.case, extra: s.extra };
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const caseById = id => cases.find(c => c.id === id);
+const tasksOf = process => (D.catalog[process] || { tasks: [] }).tasks;
+const taskName = (process, id) => (tasksOf(process).find(t => t.id === id) || { name: id }).name;
+const pathOf = c => (D.catalog[c.process] || { variants: {} }).variants[c.variant] || [];
+
+function color(label) {
+  const c = caseById(label.case);
+  if (!c || !label.task) return "#6b7280";
+  return COLORS[tasksOf(c.process).findIndex(t => t.id === label.task) % COLORS.length];
+}
+
+function chip(label) {
+  if (!label) return '<span class="chip none">sin etiqueta</span>';
+  if (label.noise) return `<span class="chip noise">${esc(NOISE_NAMES[label.noise])}</span>`;
+  const c = caseById(label.case);
+  const name = label.task ? taskName(c?.process, label.task) : "+ " + label.extra;
+  const prefix = cases.length > 1 ? label.case + " · " : "";
+  return `<span class="chip" style="background:${color(label)}">${esc(prefix + name)}</span>`;
+}
+
+function action(e) {
+  if (e.kind === "click") return { left: "clic", right: "clic dcho.", middle: "clic central" }[e.button] || "clic";
+  if (e.kind === "typing") return `teclea ${e.duration ? e.duration.toFixed(1) + " s" : ""}`;
+  if (e.kind === "key") return e.keys || "tecla";
+  if (e.kind === "scroll") return "rueda " + (e.direction === "up" ? "↑" : "↓");
+  return e.kind;
+}
+
+function what(e) {
+  const ctl = e.control && e.control.name ? `«${e.control.name}»` : "";
+  return `${e.app || ""} · ${ctl || e.window || ""}`;
+}
+
+function frictionsAt(i) {
+  const seq = events[i].seq, pos = s => events.findIndex(e => e.seq === s);
+  return frictions.filter(f => pos(f.from) <= i && i <= pos(f.to)).map(f => FRICTION_NAMES[f.type] || f.type);
+}
+
+function renderEvents() {
+  const [a, b] = [Math.min(...sel), Math.max(...sel)];
+  $("events").innerHTML = events.map((e, i) => {
+    const fr = frictionsAt(i);
+    return `<tr data-i="${i}" class="${i >= a && i <= b ? "sel" : ""}">
+      <td class="num">${e.seq}</td><td class="num">${e.t.toFixed(1)}</td><td>${esc(action(e))}</td>
+      <td class="what" title="${esc(what(e))}">${esc(what(e))}</td><td>${chip(labels[i])}</td>
+      <td class="fr" title="${esc(fr.join(", "))}">${fr.length ? "F" : ""}${notes[e.seq] ? " ✎" : ""}</td></tr>`;
+  }).join("");
+  const done = labels.filter(Boolean).length;
+  $("progress").textContent = `${done} de ${events.length} eventos etiquetados`;
+}
+
+function renderDetail() {
+  const i = Math.min(...sel), e = events[i];
+  let shotEvent = e;
+  for (let j = i; j >= 0 && !shotEvent.evidence.screenshot; j--) shotEvent = events[j];
+  const shot = shotEvent.evidence.screenshot;
+  $("shot").src = shot ? "/file?path=" + encodeURIComponent(shot) : "";
+  const audio = e.evidence.audio;
+  $("detail").innerHTML = `
+    <b>Evento ${e.seq}</b> · ${e.t.toFixed(1)} s · ${esc(action(e))} · ${chip(labels[i])}
+    <div class="meta">${esc(e.window || "")}${e.control ? "<br>Elemento: " + esc(e.control.name || "(sin nombre)") + " · " + esc(e.control.role || "") : ""}
+      ${shotEvent !== e ? "<br><i>Sin captura propia: se muestra la del evento " + shotEvent.seq + "</i>" : ""}
+      ${e.noise ? "<br>Marcado como ruido en la línea temporal: " + esc(e.noise) : ""}</div>
+    ${audio ? `<button id="play">▶ Tramo de voz ${audio[0].toFixed(1)}–${audio[1].toFixed(1)} s</button>` : '<span class="help">Sesión sin voz</span>'}
+    <h2>Nota del evento (desvíos, dudas)</h2>
+    <textarea id="note">${esc(notes[e.seq] || "")}</textarea>`;
+  if (audio) $("play").onclick = playStretch;
+  $("note").oninput = ev => { const t = ev.target.value.trim(); if (t) notes[e.seq] = t; else delete notes[e.seq]; dirty = true; };
+}
+
+function renderCases() {
+  $("cases").innerHTML = cases.map((c, k) => {
+    const variants = Object.keys(D.catalog[c.process]?.variants || {}).concat(["other"]);
+    const actual = casePath(c.id), expected = pathOf(c);
+    const ok = actual.length && JSON.stringify(actual) === JSON.stringify(expected);
+    const pathText = actual.length ? actual.map(a => a.startsWith("+") ? a : taskName(c.process, a)).join(" → ") : "sin actividades todavía";
+    return `<div class="case ${c.id === currentCase ? "current" : ""}" data-k="${k}">
+      <b>${esc(c.id)}</b> ${cases.length > 1 ? '<button data-del="' + k + '">quitar</button>' : ""}
+      <label>Proceso <select data-f="process">${Object.keys(D.catalog).map(p => `<option ${p === c.process ? "selected" : ""}>${p}</option>`).join("")}</select></label>
+      <label>Variante <select data-f="variant">${variants.map(v => `<option value="${v}" ${v === c.variant ? "selected" : ""}>${v === "other" ? "otra (no prevista)" : v}</option>`).join("")}</select></label>
+      <label>Resultado <select data-f="result">${D.results.map(r => `<option value="${r}" ${r === c.result ? "selected" : ""}>${RESULT_NAMES[r] || r}</option>`).join("")}</select></label>
+      <label>Desvío <select data-f="deviation">${D.deviations.map(r => `<option value="${r}" ${r === c.deviation ? "selected" : ""}>${DEVIATION_NAMES[r] || r}</option>`).join("")}</select></label>
+      <div class="path ${actual.length ? (ok ? "ok" : "diff") : ""}">${ok ? "✓ sigue la variante: " : actual.length ? "≠ variante: " : ""}${esc(pathText)}</div>
+    </div>`;
+  }).join("");
+  $("cases").querySelectorAll(".case").forEach(div => {
+    const c = cases[+div.dataset.k];
+    div.onclick = ev => { if (ev.target.tagName !== "SELECT" && currentCase !== c.id) { currentCase = c.id; renderAll(); } };
+    div.querySelectorAll("select").forEach(s => s.onchange = () => {
+      c[s.dataset.f] = s.value;
+      if (s.dataset.f === "process") c.variant = Object.keys(D.catalog[c.process].variants)[0];
+      currentCase = c.id; dirty = true; renderAll();
+    });
+    const del = div.querySelector("[data-del]");
+    if (del) del.onclick = ev => {
+      ev.stopPropagation();
+      if (!confirm(`¿Quitar el caso ${c.id}? Sus eventos quedan sin etiqueta.`)) return;
+      labels = labels.map(l => l && l.case === c.id ? null : l);
+      frictions = frictions.filter(f => f.case !== c.id);
+      cases.splice(+div.dataset.k, 1); currentCase = cases[0].id; dirty = true; renderAll();
+    };
+  });
+}
+
+function casePath(id) {
+  const path = [];
+  for (const l of labels) {
+    if (!l || l.case !== id) continue;
+    const a = l.task || "+" + l.extra;
+    if (path[path.length - 1] !== a) path.push(a);
+  }
+  return path;
+}
+
+function paletteItems() {
+  const c = caseById(currentCase), path = pathOf(c), tasks = tasksOf(c.process);
+  const items = path.map(id => ({ label: { case: c.id, task: id }, name: taskName(c.process, id), app: (tasks.find(t => t.id === id) || {}).app }));
+  for (const t of tasks) if (!path.includes(t.id)) items.push({ label: { case: c.id, task: t.id }, name: t.name, app: t.app, off: true });
+  items.push({ extra: true, name: "Otra actividad (fuera de la referencia)…" });
+  for (const n of D.noise_kinds) items.push({ label: { noise: n }, name: NOISE_NAMES[n] || n });
+  return items;
+}
+
+function renderPalette() {
+  const items = paletteItems();
+  $("palette").innerHTML = items.map((it, k) => `<button data-k="${k}" class="${it.off ? "off" : ""}">
+      <span class="key">${k < 9 ? k + 1 : ""}</span>
+      <span class="sw" style="background:${it.label ? (it.label.noise ? "#8a8f98" : color(it.label)) : "transparent"}"></span>
+      ${esc(it.name)}<span class="app">${esc(it.app || "")}</span></button>`).join("");
+  $("palette").querySelectorAll("button").forEach(b => b.onclick = () => pick(items[+b.dataset.k]));
+  const c = caseById(currentCase);
+  $("fr-ref").innerHTML = '<option value="">— no prevista en la referencia —</option>' +
+    (D.catalog[c.process]?.frictions || []).map(f => `<option value="${f.id}">${f.id} · ${esc(f.description)}</option>`).join("");
+}
+
+function renderFrictions() {
+  const pos = s => events.findIndex(e => e.seq === s);
+  $("frictions").innerHTML = frictions.map((f, k) => `<div class="friction">
+      <span data-k="${k}">${esc(f.case)} · ${esc(FRICTION_NAMES[f.type] || f.type)} · eventos ${f.from}–${f.to}${f.ref ? " · " + esc(f.ref) : ""}</span>
+      <button data-del="${k}">×</button></div>`).join("");
+  $("frictions").querySelectorAll("span").forEach(s => s.onclick = () => { const f = frictions[+s.dataset.k]; sel = [pos(f.from), pos(f.to)]; renderEvents(); renderDetail(); });
+  $("frictions").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { frictions.splice(+b.dataset.del, 1); dirty = true; renderAll(); });
+}
+
+function renderAll() { renderCases(); renderPalette(); renderEvents(); renderDetail(); renderFrictions(); }
+
+function pick(item) {
+  let label = item.label;
+  if (item.extra) {
+    const name = prompt("Nombre de la actividad (verbo + objeto, como en la referencia):");
+    if (!name || !name.trim()) return;
+    label = { case: currentCase, extra: name.trim() };
+  }
+  assign(label);
+}
+
+function assign(label) {
+  let [a, b] = [Math.min(...sel), Math.max(...sel)];
+  if (a === b) {
+    // A single event starts a run: the label spreads over the following events that had the same label
+    const old = labels[a];
+    for (b = a; b + 1 < events.length && same(labels[b + 1], old); b++);
+  }
+  for (let i = a; i <= b; i++) labels[i] = label;
+  dirty = true;
+  const next = Math.min(Math.max(...sel) + 1, events.length - 1);
+  sel = [next, next];
+  renderAll();
+  scrollToSel();
+}
+
+function nextExpected() {
+  const c = caseById(currentCase), path = pathOf(c), i = Math.min(...sel);
+  let prev = null;
+  for (let j = i - 1; j >= 0 && !prev; j--) if (labels[j] && labels[j].case === c.id) prev = labels[j];
+  const k = prev && prev.task ? path.indexOf(prev.task) : -1;
+  const id = path[Math.min(k + 1, path.length - 1)];
+  if (id) assign({ case: c.id, task: id });
+}
+
+function addFriction() {
+  const [a, b] = [Math.min(...sel), Math.max(...sel)];
+  const f = { from: events[a].seq, to: events[b].seq, case: currentCase, type: $("fr-type").value };
+  if ($("fr-ref").value) f.ref = $("fr-ref").value;
+  frictions.push(f); dirty = true; renderAll();
+}
+
+function playStretch() {
+  const e = events[Math.min(...sel)], audio = $("audio");
+  if (!e.evidence.audio) return;
+  const [from, to] = e.evidence.audio;
+  audio.currentTime = from; audio.play();
+  const stop = () => { if (audio.currentTime >= to) { audio.pause(); audio.removeEventListener("timeupdate", stop); } };
+  audio.addEventListener("timeupdate", stop);
+}
+
+function scrollToSel() {
+  const row = $("events").querySelector(`tr[data-i="${sel[1]}"]`);
+  if (row) row.scrollIntoView({ block: "nearest" });
+}
+
+function segments() {
+  const out = [];
+  for (let i = 0; i < events.length; i++) {
+    const l = labels[i], last = out[out.length - 1];
+    if (last && same(last.label, l)) { last.to = events[i].seq; continue; }
+    out.push({ from: events[i].seq, to: events[i].seq, label: l });
+  }
+  return out.filter(s => s.label).map(s => ({ from: s.from, to: s.to, ...s.label }));
+}
+
+async function save() {
+  const body = {
+    cases, segments: segments(), frictions,
+    notes: Object.entries(notes).map(([seq, text]) => ({ seq: +seq, text })), seconds,
+  };
+  const r = await (await fetch("/api/save", { method: "POST", body: JSON.stringify(body) })).json();
+  dirty = false;
+  const st = $("status");
+  st.className = r.complete ? "good" : "bad";
+  st.innerHTML = r.complete ? `Guardada y completa en ${esc(r.file)}` :
+    `Guardada en ${esc(r.file)}, pero incompleta:<ul class="problems">${r.problems.slice(0, 6).map(p => "<li>" + esc(p) + "</li>").join("")}</ul>`;
+}
+
+function tick() {
+  // Annotation time (risk R15): counts only while the page has focus and was used in the last minute
+  if (document.hasFocus() && Date.now() - lastInput < 60000) seconds++;
+  $("timer").textContent = `⏱ ${Math.floor(seconds / 60)} min ${seconds % 60} s`;
+}
+
+$("events").addEventListener("click", ev => {
+  const row = ev.target.closest("tr"); if (!row) return;
+  const i = +row.dataset.i;
+  sel = ev.shiftKey ? [sel[0], i] : [i, i];
+  renderEvents(); renderDetail();
+});
+$("save").onclick = save;
+$("add-friction").onclick = addFriction;
+$("add-case").onclick = () => {
+  const c = caseById(currentCase);
+  const id = "C" + (Math.max(...cases.map(x => +x.id.slice(1) || 0)) + 1);
+  cases.push({ id, process: c.process, variant: Object.keys(D.catalog[c.process].variants)[0], result: "ok", deviation: "none" });
+  currentCase = id; dirty = true; renderAll();
+};
+document.addEventListener("keydown", ev => {
+  lastInput = Date.now();
+  if (ev.ctrlKey && ev.key.toLowerCase() === "s") { ev.preventDefault(); save(); return; }
+  if (["TEXTAREA", "INPUT", "SELECT"].includes(ev.target.tagName)) return;
+  const n = events.length;
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    ev.preventDefault();
+    const step = ev.key === "ArrowDown" ? 1 : -1, end = Math.min(Math.max(sel[1] + step, 0), n - 1);
+    sel = ev.shiftKey ? [sel[0], end] : [end, end];
+    renderEvents(); renderDetail(); scrollToSel();
+  } else if (/^[1-9]$/.test(ev.key)) {
+    const item = paletteItems()[+ev.key - 1]; if (item) pick(item);
+  } else if (ev.key.toLowerCase() === "n") nextExpected();
+  else if (ev.key.toLowerCase() === "r") assign({ noise: "unrelated" });
+  else if (ev.key === " ") { ev.preventDefault(); playStretch(); }
+});
+document.addEventListener("mousemove", () => { lastInput = Date.now(); });
+window.addEventListener("beforeunload", ev => { if (dirty) ev.preventDefault(); });
+load();
+</script>
+</body>
+</html>

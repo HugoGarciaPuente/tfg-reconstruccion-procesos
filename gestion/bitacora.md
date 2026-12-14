@@ -13,6 +13,19 @@ Formato:
 
 ---
 
+## 2026-12-14
+- **Hecho (revisión):** qué se puede avanzar sin las sesiones del tutor. Solo están bloqueadas #43, #44 (necesita los guiones, no las grabaciones) y #46. Se pueden avanzar la fase 4 con la evaluación, la anotación (#45), la voz de la fase 3, la verificación automática de las sesiones y la memoria.
+- **Hecho (#45):** guía, herramienta y formato de la anotación (ADR-014). Decisiones del estudiante: una página propia sobre la línea temporal, anotar por evento y guardar las anotaciones solo en local, junto a la sesión. La página (`snap2bpmn.annotation`):
+  - viene rellena con el proceso y la variante del manifiesto y con el ruido de la fase 2;
+  - anota por límites, con la tecla `N` para la siguiente actividad del guion;
+  - avisa si el recorrido se sale de la variante;
+  - valida al guardar y cuenta el tiempo de anotación;
+  - hace rondas a ciegas.
+
+  Se probó en el navegador con P1 v3 de la simulación (ronda de prueba, borrada después). Guía en `banco/guia-anotacion.md`. El commit que enlazaba #43–#46 se quedó fuera de la PR #42 y va en esta rama.
+- **Siguiente:** decidir cómo se mide la coherencia (volver a anotar una muestra o un segundo anotador); anotar las 4 sesiones válidas de la simulación como piloto para medir el tiempo y probar la guía; pedir al tutor los guiones y un calendario (#44, R14).
+- **Bloqueos:** las sesiones humanas (#43).
+
 ## 2026-12-08
 - **Hecho (diagramas):** PNG de los tres BPMN de referencia junto a cada `referencia.bpmn` y un `banco/procesos/README.md` con las imágenes y el comando para regenerarlas (`npx.cmd`, porque PowerShell bloquea `npx.ps1`).
 - **Hecho (#29):** interpretación de las capturas de la fase 3 (`snap2bpmn.interpretation`, formato `snap2bpmn-interpretation/1`). Decisiones del estudiante (ADR-009): solo imagen por ahora, campos estructurados, dos intérpretes locales (OCR de Windows con reglas y `qwen3-vl:4b-instruct` en Ollama) y lo tecleado deducido comparando capturas. La variante con razonamiento de Qwen3-VL se descartó: no respondía en 6 de 18 capturas. Resultados (`banco/resultados/2026-12-07-interpretacion/`): los dos aciertan los 10 valores tecleados del mini-ERP y ninguno de los 20 de Calc (la tabla no encaja en el modelo de campos y algunos valores no se ven enteros); elemento pulsado, 22 de 71 con el OCR y 49 de 71 con el VLM; 0,2 s frente a 5,45 s por captura. Una ejecución se repitió porque el portátil se suspendió a mitad.

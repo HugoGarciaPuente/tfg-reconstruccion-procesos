@@ -92,7 +92,7 @@ Es el punto fuerte del trabajo.
 
 **Verificación de cada sesión:** el resultado final del proceso es el esperado, la grabación está completa (sin cortes ni fallos de captura) y cubre la variante planificada. Si hubo un error, la sesión se descarta y se repite. Si el usuario se desvió del guion, la desviación se anota como fricción o como variante real.
 
-**Etiquetado:** manual asistido, con una guía de anotación común, apoyándose en el guion, las capturas, los eventos y la transcripción. Cada sesión lleva su diagrama de referencia y los intervalos temporales de cada caso, actividad, decisión o variante, fricción y bloque de ruido. Las etiquetas solo sirven como referencia de evaluación. La delimitación de casos y actividades se puede medir como la segmentación de registros de interfaz [leno2020segment].
+**Etiquetado:** manual asistido, con una guía de anotación común, apoyándose en el guion, las capturas, los eventos y la transcripción. Cada sesión lleva su diagrama de referencia y los intervalos temporales de cada caso, actividad, decisión o variante, fricción y bloque de ruido. Las etiquetas solo sirven como referencia de evaluación. Se anota por evento, en una página propia sobre la línea temporal (ADR-014, `banco/guia-anotacion.md`). La delimitación de casos y actividades se puede medir como la segmentación de registros de interfaz [leno2020segment].
 
 **Simulación (opcional):** antes de ADR-013, el banco se generaba con un reproductor determinista dentro de Windows Sandbox, con un mini-ERP propio y voz sintética (ADR-001, 002 y 006). Esas sesiones sirven para desarrollar el pipeline, y la simulación puede aparecer en la memoria como forma de generar sesiones etiquetadas automáticamente. No forma parte de la evaluación principal.
 
