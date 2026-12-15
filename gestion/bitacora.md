@@ -13,6 +13,34 @@ Formato:
 
 ---
 
+## 2026-12-15
+- **Hecho (relevo):** revisión de la documentación para que otro agente pueda continuar.
+  - Enlaces y rutas de los README comprobados.
+  - Tablero corregido: #32 (sustituida por #46), #40 y #42 en «Hecho»; #43, #44 y #46 en «Por hacer».
+  - Añadido a `CLAUDE.md` el apartado «Al retomar el trabajo».
+  - Puesta al día la memoria del agente.
+- **Estado:**
+  - Rama `feat/45-anotacion` con la [PR #47](https://github.com/HugoGarciaPuente/tfg-reconstruccion-procesos/pull/47) abierta. El estudiante no la aprueba por ahora.
+  - Lo que lleva esa rama **no está en `main`**:
+    - ADR-014;
+    - `banco/guia-anotacion.md`;
+    - `snap2bpmn.annotation`;
+    - el commit que enlaza #43–#46 en ADR-013, la reunión y el Sprint 1;
+    - esta entrada.
+  - #45 sigue abierta: falta decidir cómo se mide la coherencia de la anotación (ADR-014).
+  - `.claude/launch.json` es un fichero local del estudiante, sin versionar.
+- **Siguiente:**
+  - Sprint 1 (termina el 20-12): revisión, retrospectiva y `sprints/sprint-02.md`.
+  - Sprint 2: replanificarlo, porque su milestone tiene casi solo issues bloqueadas por las sesiones (#43, #44, #46).
+  - Se puede avanzar sin las sesiones del tutor (revisión del 2026-12-14), en este orden:
+    1. prototipo de la fase 4 («solo eventos») y código de evaluación contra los BPMN de referencia;
+    2. anotar como piloto las 4 sesiones válidas de la simulación;
+    3. voz de la fase 3, con sesiones grabadas por el propio estudiante;
+    4. verificación automática para #43;
+    5. memoria (#6).
+  - Pedir al tutor los guiones (desbloquean #44) y un calendario (R14).
+- **Bloqueos:** las sesiones humanas (#43); la revisión de la PR #47.
+
 ## 2026-12-14
 - **Hecho (revisión):** qué se puede avanzar sin las sesiones del tutor. Solo están bloqueadas #43, #44 (necesita los guiones, no las grabaciones) y #46. Se pueden avanzar la fase 4 con la evaluación, la anotación (#45), la voz de la fase 3, la verificación automática de las sesiones y la memoria.
 - **Hecho (#45):** guía, herramienta y formato de la anotación (ADR-014). Decisiones del estudiante: una página propia sobre la línea temporal, anotar por evento y guardar las anotaciones solo en local, junto a la sesión. La página (`snap2bpmn.annotation`):

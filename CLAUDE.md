@@ -10,6 +10,13 @@ Pipeline de IA: sesiones de SnapProcess (eventos + capturas + voz opcional) → 
 
 **Fechas:** entrega el 12-02-2027; defensas del 24 al 26-02-2027.
 
+## Al retomar el trabajo
+
+1. Leer la entrada más reciente de `gestion/bitacora.md` (qué se hizo, qué sigue, bloqueos, ramas y PR abiertas) y el sprint en curso (`gestion/sprints/`).
+2. Mirar la rama actual y las PR abiertas (`git status`, `gh pr list`). Lo que está en una PR sin fusionar no está en `main`. Si el trabajo nuevo depende de ella, preguntar al estudiante desde qué rama empezar.
+3. Mirar las issues abiertas y el tablero. Las decisiones pendientes están en los ADR con estado «propuesta» o con algún punto pendiente.
+4. Las cifras están en `banco/resultados/`, los riesgos en `gestion/riesgos.md` y las decisiones en `gestion/decisiones/`.
+
 ## Glosario
 
 Sesión, actividad, objeto de negocio, caso, variante, decisión de negocio, fricción: usar siempre estos términos con el significado de `investigacion/concepto-general.md`.
