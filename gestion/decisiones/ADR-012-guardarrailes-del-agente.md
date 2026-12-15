@@ -1,7 +1,7 @@
 # ADR-012 · Guardarraíles para el agente
 
 **Fecha:** 2026-12-09
-**Estado:** propuesta
+**Estado:** aceptada (actualizada el 2026-12-15 tras el relevo al agente principal en Antigravity)
 **Issue:** #38
 
 ## Contexto
@@ -66,4 +66,5 @@ Se propone la **B**, con los pasos de configuración de la cuenta que hace el es
   - Quien se lo puede impedir de verdad es GitHub (ruleset) y el alcance del token, por eso los pasos del estudiante importan más que las reglas.
 - **Límites del hook:** se puede saltar con `git commit --no-verify`, cosa que el agente tiene negada y el estudiante no. Un clon nuevo no lo tiene activo hasta ejecutar el paso 1.
 - **Coste:** a veces el estudiante tendrá que hacer a mano algo que antes hacía el agente: fusionar, activar el hook o cambiar los guardarraíles.
+- **Relevo a Antigravity (2026-12-15):** el agente principal pasa a ser Antigravity (Gemini 4 Neon), que lee `AGENTS.md` en lugar de `.claude/settings.json`. El hook `githooks/pre-commit`, el ruleset de GitHub y el token de grano fino siguen aplicando igual, y `AGENTS.md` mantiene vigentes exactamente las mismas prohibiciones para el agente (incluyendo no modificar `.claude/settings.json` ni `githooks/`).
 - **Para la memoria:** es la parte de «harness engineering» (entorno, permisos y ciclo del agente) del capítulo de metodología.

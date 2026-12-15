@@ -15,10 +15,13 @@ Formato:
 
 ## 2026-12-15
 - **Hecho (relevo y vuelta atrás de la PR #47):**
-  - Relevo del agente principal a Antigravity (Gemini 4 Neon): se crea `AGENTS.md` (descubierto automáticamente por Antigravity), se deja `CLAUDE.md` apuntando a él y se registra el cambio en `gestion/uso-ia.md`.
+  - Relevo del agente principal a Antigravity (Gemini 4 Neon): se crea `AGENTS.md` (descubierto automáticamente por Antigravity), se deja `CLAUDE.md` apuntando a él y se registra el cambio en `gestion/uso-ia.md` (PR #48, fusionada).
   - Se cierra sin fusionar la PR #47 (`feat/45-anotacion`) y se elimina su rama para revertir todos sus cambios; la issue #45 vuelve a «Por hacer» en el tablero. Se decide avanzar con cautela hasta recibir respuesta de la Comisión y del tutor.
-  - Revisión general del estado del repositorio, sprints e issues abiertas para planificar qué puede hacerse sin riesgo mientras siguen los bloqueos externos.
-- **Siguiente:** revisar y aprobar la planificación cautelosa (cierre del Sprint 1 el 20-12 y alcance real del Sprint 2) antes de abrir nuevo desarrollo.
+- **Hecho (planificación del cierre del Sprint 1 y coherencia):**
+  - Milestones de GitHub actualizados: `#6` entra en el Sprint 1 (para cerrarlo el 20-12 con un primer borrador compilable de la memoria y la release `v0.1`), `#45` pasa al Sprint 3 (hasta ver sesiones reales) y las descripciones de los Sprints 1–4 se alinean con ADR-013.
+  - Coherencia documental puesta al día: enlaces `#43–#46` en ADR-013, reunión del 13-12 y `sprint-01.md`; ADR-012 marcado como aceptado con nota del relevo; borrador de revisión y retrospectiva en `sprint-01.md`; `gestion/horas.csv` reconstruido aproximadamente desde el historial de git/PRs.
+  - Añadida a `AGENTS.md` la norma de revisar/buscar skills y conectores antes de cada tarea, y búsqueda inicial en el Marketplace.
+- **Siguiente:** adaptar la plantilla y redactar el primer borrador de la memoria (`#6`) antes del 20-12; después cerrar el Sprint 1 y publicar la release `v0.1` con `memoria_tfg.pdf`.
 - **Bloqueos:** aprobación del anteproyecto revisado por la Comisión; guiones (#44) y sesiones humanas (#43) del tutor.
 
 ## 2026-12-08
