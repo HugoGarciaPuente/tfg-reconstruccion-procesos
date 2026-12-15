@@ -13,6 +13,14 @@ Formato:
 
 ---
 
+## 2026-12-15
+- **Hecho (relevo y vuelta atrás de la PR #47):**
+  - Relevo del agente principal a Antigravity (Gemini 4 Neon): se crea `AGENTS.md` (descubierto automáticamente por Antigravity), se deja `CLAUDE.md` apuntando a él y se registra el cambio en `gestion/uso-ia.md`.
+  - Se cierra sin fusionar la PR #47 (`feat/45-anotacion`) y se elimina su rama para revertir todos sus cambios; la issue #45 vuelve a «Por hacer» en el tablero. Se decide avanzar con cautela hasta recibir respuesta de la Comisión y del tutor.
+  - Revisión general del estado del repositorio, sprints e issues abiertas para planificar qué puede hacerse sin riesgo mientras siguen los bloqueos externos.
+- **Siguiente:** revisar y aprobar la planificación cautelosa (cierre del Sprint 1 el 20-12 y alcance real del Sprint 2) antes de abrir nuevo desarrollo.
+- **Bloqueos:** aprobación del anteproyecto revisado por la Comisión; guiones (#44) y sesiones humanas (#43) del tutor.
+
 ## 2026-12-08
 - **Hecho (diagramas):** PNG de los tres BPMN de referencia junto a cada `referencia.bpmn` y un `banco/procesos/README.md` con las imágenes y el comando para regenerarlas (`npx.cmd`, porque PowerShell bloquea `npx.ps1`).
 - **Hecho (#29):** interpretación de las capturas de la fase 3 (`snap2bpmn.interpretation`, formato `snap2bpmn-interpretation/1`). Decisiones del estudiante (ADR-009): solo imagen por ahora, campos estructurados, dos intérpretes locales (OCR de Windows con reglas y `qwen3-vl:4b-instruct` en Ollama) y lo tecleado deducido comparando capturas. La variante con razonamiento de Qwen3-VL se descartó: no respondía en 6 de 18 capturas. Resultados (`banco/resultados/2026-12-07-interpretacion/`): los dos aciertan los 10 valores tecleados del mini-ERP y ninguno de los 20 de Calc (la tabla no encaja en el modelo de campos y algunos valores no se ven enteros); elemento pulsado, 22 de 71 con el OCR y 49 de 71 con el VLM; 0,2 s frente a 5,45 s por captura. Una ejecución se repitió porque el portátil se suspendió a mitad.
