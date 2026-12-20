@@ -1,0 +1,28 @@
+\chapter{Conclusiones y trabajo futuro}
+\label{chap:conclusions}
+
+\lettrine{E}{ste} capítulo recoge una valoración provisional del avance alcanzado al cierre del Sprint~1 (20 de diciembre de 2026) y los pasos inmediatos pendientes para completar el TFG.
+
+\section{Conclusiones preliminares}
+\label{sec:conc-preliminares}
+
+A fecha de este primer borrador, el proyecto cuenta con una base técnica verificada para las fases iniciales del \emph{pipeline} y con un diseño metodológico alineado con la respuesta de la Comisión Xestora de TFGs del \gls{gced}:
+
+\begin{itemize}
+  \item \textbf{Caracterización rigurosa de SnapProcess:} se han documentado empíricamente las limitaciones reales de la herramienta de captura (ausencia de texto tecleado, omisión de \texttt{Ctrl+A}, controles \gls{uia} desfasados en transiciones, marca roja con contorno blanco y desfase/deriva de \texttt{Audio.Started}), lo que permite diseñar el resto del sistema sobre evidencia real y no sobre suposiciones.
+  \item \textbf{Viabilidad de las fases~1 a~3 en hardware local:} el paquete \texttt{snap2bpmn} transforma las grabaciones en una línea temporal independiente del cliente (\texttt{snap2bpmn-timeline/1}) y en anotaciones visuales estructuradas (\texttt{snap2bpmn-interpretation/2}) ejecutándose íntegramente en 8\,GB de \gls{vram} con \texttt{vlm-4b} ($\approx 6{,}5$\,s por captura, $\approx 2$\,min por sesión de 17--20 clics).
+  \item \textbf{Descarte empírico del anclaje al \gls{ocr}:} frente a lo sugerido en la literatura documental, las pruebas mostraron que la marca roja del clic invalida el texto para el \gls{ocr} y hunde el rendimiento del anclaje (20--22/71 frente a 53/71 del \gls{vlm} solo).
+  \item \textbf{Giro prudente hacia sesiones humanas reales (\gls{adr}-013):} replantear el banco alrededor de 20--40 sesiones humanas grabadas por voluntarios resuelve las dudas sobre realismo, voz y validación, a costa de introducir dependencias externas de calendario (R14), privacidad (R13) y coste de anotación (R15).
+\end{itemize}
+
+\section{Trabajo futuro inmediato}
+\label{sec:conc-futuro}
+
+\begin{enumerate}
+  \item \textbf{Recepción, verificación y anotación del banco humano (\#43--\#46):} obtener los guiones y las primeras sesiones reales del tutor, validar su integridad, concretar la guía y la herramienta de anotación (\#45) y fijar la partición desarrollo/evaluación sin fuga de datos.
+  \item \textbf{Voz y valores en tablas (fase~3):} incorporar la transcripción local y la alineación temporal de la pista de voz (verificando el desfase en audio humano), y abordar \#33 si los procesos reales utilizan hojas de cálculo.
+  \item \textbf{Reconstrucción y visor (fases~4 y~5):} diseñar e implementar la abstracción de \glspl{actividad}, la correlación de \glspl{caso}, el descubrimiento de \glspl{variante}, la inferencia de \glspl{decision-negocio} y \glspl{friccion} en \gls{bpmn}~2.0, junto con el visor navegable accesible.
+  \item \textbf{Evaluación comparativa final:} ejecutar de forma sistemática las modalidades de entrada y modelos sobre el banco humano anotado antes del cierre de experimentos (31 de enero de 2027) y consolidar el análisis final en esta memoria.
+\end{enumerate}
+
+\emph{[Las conclusiones definitivas se redactarán en el Sprint~5 una vez completada la evaluación sobre sesiones humanas.]}

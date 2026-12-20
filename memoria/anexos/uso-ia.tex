@@ -1,0 +1,39 @@
+\chapter{Declaración de uso de inteligencia artificial}
+\label{chap:uso-ia}
+
+\lettrine{E}{ste} apéndice recoge la declaración de uso de herramientas de inteligencia artificial generativa como apoyo durante el desarrollo del TFG, conforme al borrador de la \emph{Normativa sobre o uso de sistemas de intelixencia artificial na actividade académica da Universidade da Coruña} (artículos~5 y~10, Anexo~II).
+
+\section{Herramientas de apoyo empleadas}
+\label{sec:ia-herramientas}
+
+Los modelos de \gls{ia} integrados dentro del propio \emph{pipeline} experimental (como \texttt{qwen3-vl:4b-instruct} y \texttt{qwen3-vl:8b-instruct} en la fase~3) constituyen objeto de estudio y método del TFG, no herramientas de apoyo a la autoría. La tabla~\ref{tab:anexo-ia-herramientas} enumera únicamente los asistentes de \gls{ia} utilizados para apoyar la realización del trabajo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Asistentes de \gls{ia} utilizados como apoyo durante el desarrollo (hasta 20-12-2026).}
+  \label{tab:anexo-ia-herramientas}
+  {\setlength{\tabcolsep}{6pt}\small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Herramienta} & \textbf{Modelo / versión} & \textbf{Periodo} & \textbf{Uso principal} \\
+    \midrule
+    Claude Code (Anthropic) & Claude Opus~5.5 (y Haiku~5.5 en una prueba exploratoria) & 24-11-2026 a 14-12-2026 & Organización inicial, programación de \emph{spikes} y fases~1--3, búsqueda y síntesis bibliográfica, borradores de documentación \\
+    Antigravity (Google) & Gemini~4~Neon & Desde 15-12-2026 & Gestión y coherencia del repositorio, planificación, revisión de \emph{skills}/conectores, adaptación de la plantilla y primer borrador de la memoria \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\section{Alcance del uso y supervisión humana}
+\label{sec:ia-alcance}
+
+El registro detallado tarea por tarea (fecha, herramienta, resumen de indicación, ficheros afectados y revisión humana) se mantiene actualizado en el fichero \texttt{gestion/uso-ia.md} del repositorio y se complementa con el historial de \emph{pull requests}. En síntesis, la intervención de las herramientas de apoyo se ha limitado a:
+
+\begin{itemize}
+  \item \textbf{Organización y gestión:} estructura del repositorio, borradores de sprints, bitácora, registros de decisión (\glspl{adr}), gestión de \emph{issues} y catálogo de \emph{skills} (\texttt{gestion/skills.md}).
+  \item \textbf{Programación y pruebas:} asistencia en la escritura de \emph{spikes}, módulos de las fases~1 a~3 del paquete \texttt{snap2bpmn}, scripts de evaluación y pruebas automatizadas.
+  \item \textbf{Investigación y documentación:} localización de artículos y borradores de fichas de lectura, informes de resultados a partir de las salidas JSON reales y primer borrador en \LaTeX{} de esta memoria.
+\end{itemize}
+
+\textbf{Supervisión y autoría:} el estudiante ha tomado todas las decisiones de diseño y alcance (recogidas en los \glspl{adr}), ha manejado SnapProcess en las grabaciones, ha aprobado las descargas e instalaciones de modelos y herramientas, ha revisado y fusionado manualmente cada \emph{pull request} (sin permisos de fusión para el agente, \gls{adr}-012) y es el único responsable de la interpretación de los resultados y de las conclusiones finales del trabajo.
+
+\emph{[Este apéndice se actualizará antes de la entrega final del 12 de febrero de 2027 para cubrir íntegramente el resto de sprints.]}

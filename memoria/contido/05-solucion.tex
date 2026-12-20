@@ -1,0 +1,92 @@
+\chapter{Diseño e implementación del sistema}
+\label{chap:solucion}
+
+\lettrine{E}{l} sistema se implementa como un único paquete Python denominado \texttt{snap2bpmn} (Python~3.14, gestión de entorno y dependencias con \texttt{uv}, análisis estático y formato con \texttt{ruff} y pruebas automatizadas con \texttt{pytest}). Su arquitectura desacopla las etapas de procesamiento mediante formatos de intercambio propios, de modo que las particularidades de SnapProcess queden confinadas al inicio del \emph{pipeline} (\gls{adr}-004).
+
+\section{Arquitectura general en cinco fases}
+\label{sec:sol-arquitectura}
+
+La tabla~\ref{tab:sol-fases} resume las cinco fases del \emph{pipeline} y su estado de implementación al cierre del Sprint~1. Cada modalidad de la fase~3 (eventos, imagen, voz) puede activarse o desactivarse de forma independiente para sustentar la comparación experimental del banco de pruebas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Arquitectura del paquete \texttt{snap2bpmn} y estado de cada fase (20-12-2026).}
+  \label{tab:sol-fases}
+  {\setlength{\tabcolsep}{5pt}\footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Fase} & \textbf{Responsabilidad} & \textbf{Módulo / formato} & \textbf{Estado} \\
+    \midrule
+    1 & Captura e ingesta de sesiones de SnapProcess & \texttt{ingest/} (\texttt{session.json}) & Lectura implementada; servicio vigilante (\#21) pendiente \\
+    2 & Línea temporal unificada, ruido y secretos & \texttt{preparation/} (\path{snap2bpmn-timeline/1}) & Implementada y probada (\gls{adr}-007) \\
+    3 & Interpretación de capturas (y voz futura) & \texttt{reading/}, \texttt{interpretation/} (\path{snap2bpmn-interpretation/2}) & Imagen integrada con \texttt{vlm-4b} (\gls{adr}-010, \gls{adr}-011); voz y tablas tecleadas (\#33) pendientes \\
+    4 & Reconstrucción de actividades, casos, variantes, decisiones y fricciones & \emph{reconstruction/} (pendiente) & Diseño conceptual; pendiente de sesiones reales \\
+    5 & Visor \gls{bpmn}~2.0 navegable con evidencias & \emph{viewer/} (pendiente) & Diseño conceptual; pendiente de fase~4 \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\section{Fase 1 · Captura e ingesta (\texttt{snap2bpmn.ingest})}
+\label{sec:sol-fase1}
+
+El módulo de ingesta lee las \glspl{sesion} directamente en el formato de salida de SnapProcess (\texttt{session.json}), tanto desde una carpeta descomprimida como desde el archivo comprimido \texttt{grabacion.zip} (\gls{adr}-004). De este modo se evita inventar un formato intermedio antes de conocer todos los requisitos de las fases posteriores y se mantiene intacta la fuente original.
+
+\emph{[Pendiente: implementación del servicio que vigila automáticamente la carpeta de recuperables de SnapProcess para enviar las sesiones cerradas sin intervención manual (\#21).]}
+
+\section{Fase 2 · Preparación y línea temporal (\texttt{snap2bpmn.preparation})}
+\label{sec:sol-fase2}
+
+Las fases posteriores nunca leen \texttt{session.json}, sino la línea temporal normalizada en formato JSON propio \texttt{snap2bpmn-timeline/1} (\gls{adr}-007). Este diseño aísla al \emph{pipeline} de los cambios de versión o de idioma del sistema operativo en SnapProcess y resuelve cinco tareas:
+
+\begin{enumerate}
+  \item \textbf{Códigos estables independientes del idioma:} traduce los textos localizados del cliente (p.~ej., \texttt{«Izquierdo»} $\rightarrow$ \texttt{left}, \texttt{«Rueda abajo»} $\rightarrow$ \texttt{down}) y lanza una excepción explícita (\texttt{UnknownClientValue}) si aparece un valor no contemplado, evitando fallos silenciosos.
+  \item \textbf{Calidad del control de \gls{uia}:} cada clic recibe una etiqueta de fiabilidad —\texttt{named}, \texttt{unnamed}, \texttt{stale} o \texttt{missing}—. En navegadores Chromium se detecta el estado \texttt{stale} comprobando si el control pertenece a la misma página (\texttt{RootWebArea}) que tenía el foco o si ni siquiera proviene del navegador.
+  \item \textbf{Enlazado de evidencias:} vincula cada evento con su captura de pantalla (si la tiene) y con el tramo correspondiente de la pista de voz usando \texttt{Audio.Started} sin corregir todavía el desfase medido en \gls{adr}-002, dejando la compensación para la etapa de voz de la fase~3.
+  \item \textbf{Marcado de ruido sin borrado:} siguiendo las directrices GL10--GL11~\cite[p.~153]{vanderaalst2016}, los eventos ajenos al proceso (como el clic en la barra de tareas para detener la grabación, etiquetado \texttt{recorder\_stop}) se marcan como ruido sin eliminarse.
+  \item \textbf{Protección de secretos en texto:} el submódulo \texttt{secrets.py} oculta patrones sensibles (claves, tokens, tarjetas, IBAN válidos, URL con contraseña) antes de que ningún texto pueda llegar a un modelo externo~\cite[GL12, p.~153]{vanderaalst2016}.
+\end{enumerate}
+
+\section{Fase 3 · Interpretación multimodal (\texttt{snap2bpmn.reading} e \texttt{interpretation})}
+\label{sec:sol-fase3}
+
+\subsection{Lectores de captura con recorte (\gls{adr}-010)}
+Para evaluar de forma aislada la extracción de información visual —sin depender del control de la línea temporal—, se creó el paquete \texttt{snap2bpmn.reading} (formato \texttt{snap2bpmn-reading/1}). Inspirándose en los hallazgos sobre percepción de detalles pequeños~\cite{zhang2025vicrop,li2025screenspotpro}, todos los lectores operan sobre un recorte de $640 \times 360$\,px centrado en el punto del clic además de la captura completa.
+
+Se implementaron y compararon cinco configuraciones principales, más dos variantes que borran la marca roja del clic antes del \gls{ocr} (\texttt{marker.py}):
+
+\begin{itemize}
+  \item \texttt{ocr} / \texttt{ocr-clean}: \gls{ocr} nativo de Windows (\texttt{windows-ocr:es-ES}) sobre la captura entera y el recorte ampliado al doble, con reconstrucción geométrica de tablas.
+  \item \texttt{vlm-4b} / \texttt{vlm-8b}: modelos locales \texttt{qwen3-vl:4b-instruct} y \texttt{qwen3-vl:8b-instruct}~\cite{qwen2025qwen3vl} ejecutados en Ollama (temperatura~0, contexto de 8.192 tokens, máximo de 2.048 tokens de salida, sin modo de razonamiento), recibiendo la captura escalada a 1.280\,px y el recorte a resolución completa. La variante con razonamiento (\emph{thinking}) se descartó previamente en \gls{adr}-009 porque dejaba sin responder 6 de 18 capturas.
+  \item \texttt{anchored-4b} / \texttt{anchored-4b-clean} / \texttt{anchored-8b}: siguiendo \emph{Set-of-Mark}~\cite{yang2023som} y OmniParser~\cite{lu2024omniparser}, superponen marcas numeradas sobre hasta 15 líneas detectadas por el \gls{ocr} dentro del recorte e incluyen su texto en la petición para que el \gls{vlm} elija un número (o responda libremente con 0).
+\end{itemize}
+
+Tras la comparativa detallada en la sección~\ref{sec:eval-lectores}, se seleccionó \texttt{vlm-4b} como lector único para la fase~3 porque cabe íntegramente en los 8\,GB de \gls{vram}, ofrece la mejor relación entre acierto, lectura de tablas y latencia, y no requiere borrar la marca del clic.
+
+\subsection{Integración en \texttt{snap2bpmn-interpretation/2} (\gls{adr}-011)}
+El módulo \texttt{snap2bpmn.interpretation} invoca a \texttt{vlm-4b} únicamente con la captura y las coordenadas del clic (sin inyectar el control registrado por SnapProcess, ya que se comprobó que en todos los clics donde la línea temporal acertaba el nombre, \texttt{vlm-4b} también lo hacía). Cada anotación conserva el identificador \texttt{seq} para reintegrarse con la línea temporal e incluye:
+
+\begin{itemize}
+  \item pantalla detectada, elemento pulsado (tipo y texto), campos con etiqueta y valor, y tablas estructuradas (cabeceras y filas)~\cite{smock2022pubtables};
+  \item \glspl{objeto-negocio} extraídos por expresiones regulares sobre los textos leídos (identificadores, correos electrónicos e importes en euros);
+  \item valores tecleados en ráfagas \texttt{TypingBurst}, deducidos comparando los campos presentes en las capturas de los clics anterior y posterior (\texttt{deduce\_typed}, conservado de \gls{adr}-009) y enmascarando campos sensibles como contraseña.
+\end{itemize}
+
+Todos los textos extraídos atraviesan la misma función de ocultación de secretos de la fase~2.
+
+\subsection{Partes pendientes de la fase 3}
+\begin{itemize}
+  \item \textbf{Valores tecleados en tablas (\#33):} la deducción actual compara solo campos etiquetados y no asocia aún las celdas leídas de LibreOffice Calc con cada ráfaga de escritura. Se deja en pausa hasta confirmar si los procesos humanos reales utilizan hojas de cálculo con este patrón.
+  \item \textbf{Interpretación de la voz:} \emph{[Pendiente de implementación: transcripción local, alineación teniendo en cuenta el desfase y deriva de \texttt{Audio.Started} (\gls{adr}-002) y fusión con la línea temporal.]}
+\end{itemize}
+
+\section{Fase 4 · Reconstrucción del proceso (\emph{pendiente})}
+\label{sec:sol-fase4}
+
+\emph{[Módulo \texttt{reconstruction/} pendiente de implementación para evitar sobreajustar heurísticas a las sesiones de simulación antes de conocer los procesos humanos reales.]}
+
+Según el diseño conceptual del proyecto, esta fase agrupará los eventos enriquecidos en \glspl{actividad} con nombre (abstracción de eventos~\cite{vanzelst2021abstraction}), delimitará los \glspl{caso} mediante sus \glspl{objeto-negocio}~\cite{leno2020segment,dumas2022rpm}, combinará varios casos para descubrir el flujo y sus \glspl{variante}, inferirá las \glspl{decision-negocio} con sus condiciones~\cite{martinezrojas2024} y estimará las \glspl{friccion}. Cuando intervenga un \gls{llm}, recibirá resúmenes estructurados y sus hipótesis se contrastarán contra los datos subyacentes~\cite{berti2023llmpm}, entregando un diagrama \gls{bpmn}~2.0 válido con cada elemento vinculado a sus evidencias~\cite{vanderaalst2011manifiesto}.
+
+\section{Fase 5 · Visor navegable (\emph{pendiente})}
+\label{sec:sol-fase5}
+
+\emph{[Módulo \texttt{viewer/} pendiente de implementación.]} El visor mostrará el diagrama \gls{bpmn}~2.0 de forma interactiva: al seleccionar una tarea o compuerta permitirá consultar sus capturas y fragmentos de voz, la condición de cada decisión, la frecuencia de las \glspl{variante} y el tiempo estimado de las \glspl{friccion}, además de exportar el modelo en formato estándar. Su diseño e interfaz aplicarán pautas de accesibilidad (WCAG~2.2) y paneles de indicadores claros (\texttt{gestion/skills.md}).

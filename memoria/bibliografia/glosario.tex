@@ -1,9 +1,45 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Obxectivo: Lista de termos empregados no documento,                          %
-%            xunto cos seus respectivos significados.                          %
+% Glosario de términos del proyecto (alineado con concepto-general.md).        %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newglossaryentry{bytecode}{
-  name=bytecode,
-  description={Código independente da máquina que xeran compiladores de determinadas linguaxes (Java, Erlang,\dots) e que é executado polo correspondente intérprete.}
+\newglossaryentry{sesion}{
+  name={sesión},
+  plural={sesiones},
+  description={Grabación completa generada por el cliente SnapProcess, compuesta por el registro de eventos de interacción, las capturas de pantalla asociadas a los clics y, opcionalmente, la pista de audio de la voz del usuario.}
+}
+
+\newglossaryentry{actividad}{
+  name={actividad},
+  plural={actividades},
+  description={Acción con sentido de negocio formada por varios eventos consecutivos de bajo nivel (por ejemplo, copiar el importe de una factura). Pasar de clics a actividades constituye la abstracción de eventos.}
+}
+
+\newglossaryentry{objeto-negocio}{
+  name={objeto de negocio},
+  plural={objetos de negocio},
+  description={Entidad que se está tramitando en el proceso y aparece en pantalla con un identificador reconocible (por ejemplo, una factura, un pedido o un cliente).}
+}
+
+\newglossaryentry{caso}{
+  name={caso},
+  plural={casos},
+  description={Ejecución concreta del proceso, definida por los objetos de negocio con los que se trabaja. No coincide necesariamente con una sesión: una misma sesión puede contener varios casos o solo parte de uno.}
+}
+
+\newglossaryentry{variante}{
+  name={variante},
+  plural={variantes},
+  description={Cada uno de los caminos distintos que siguen los casos de un mismo proceso a través de sus actividades y decisiones.}
+}
+
+\newglossaryentry{decision-negocio}{
+  name={decisión de negocio},
+  plural={decisiones de negocio},
+  description={Punto del proceso en el que el flujo se bifurca en función de los datos del caso (por ejemplo, requerir aprobación si el importe supera un umbral). En BPMN se representa como una compuerta con su condición.}
+}
+
+\newglossaryentry{friccion}{
+  name={fricción},
+  plural={fricciones},
+  description={Tiempo perdido en acciones que no aportan valor al resultado del proceso. Se clasifica de forma medible en cinco tipos: esperas, búsquedas, datos copiados o reintroducidos, idas y vueltas entre pantallas y errores corregidos.}
 }

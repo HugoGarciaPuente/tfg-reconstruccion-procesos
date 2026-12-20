@@ -1,0 +1,100 @@
+\chapter{Evaluación y resultados}
+\label{chap:avaliacion}
+
+\lettrine{E}{ste} capítulo expone el protocolo de evaluación previsto sobre el banco de sesiones humanas (\gls{adr}-013) y documenta los resultados preliminares obtenidos durante el Sprint~1 en las fases~2 y~3 sobre las sesiones de desarrollo. \textbf{Las cifras preliminares respaldan únicamente decisiones internas de arquitectura y se volverán a medir sobre las sesiones humanas anotadas.}
+
+\section{Diseño experimental previsto (\gls{adr}-013)}
+\label{sec:eval-diseno}
+
+Sobre las mismas \glspl{sesion} humanas verificadas y anotadas —divididas honestamente entre desarrollo y evaluación por voluntario o por caso para evitar fuga de datos— se compararán:
+
+\begin{itemize}
+  \item \textbf{Modalidades de entrada:} (a) solo eventos; (b) eventos e imagen; y (c) eventos, imagen y voz, eliminando entradas de una misma grabación para garantizar una comparación pareada.
+  \item \textbf{Estrategias y modelos:} modelos locales ejecutables en 8\,GB de \gls{vram} frente a otras arquitecturas o modelos por \gls{api} (únicamente si se autoriza expresamente respecto al riesgo R13).
+  \item \textbf{Métricas:} acierto estructural y comportamental frente al \gls{bpmn} de referencia (conformidad~\cite[§8.5.2, p.~269]{vanderaalst2016}\cite{pads_processmining}), acierto complementario en segmentación~\cite[p.~7]{leno2020segment}, \glspl{actividad}, \glspl{decision-negocio} y \glspl{friccion}, tiempo de ejecución por sesión y coste computacional o económico.
+\end{itemize}
+
+\emph{[La definición exacta de métricas compuestas y el protocolo de coherencia de la anotación se cerrarán junto con las issues \#45 y \#46.]}
+
+\section{Resultados preliminares · Fase 2 (línea temporal)}
+\label{sec:eval-fase2}
+
+Los datos de esta sección proceden de \path{banco/resultados/2026-12-07-linea-temporal/informe.md}, calculados sobre las 14 grabaciones de desarrollo del manifiesto (todas de origen \texttt{agente}).
+
+\begin{itemize}
+  \item \textbf{Conversión completa:} las 14 grabaciones se transformaron a \path{snap2bpmn-timeline/1} sin errores ni valores desconocidos, sumando \textbf{292 eventos} (184 clics, 54 ráfagas de escritura, 45 teclas o atajos y 9 desplazamientos de rueda).
+  \item \textbf{Fidelidad respecto al reproductor:} en las 9 sesiones con traza de referencia \path{acciones.jsonl}, cada acción ejecutada tiene su evento correspondiente en tipo, ventana temporal y posición, salvo el atajo \texttt{Ctrl+A} en las tres sesiones del 2 de diciembre (limitación conocida de SnapProcess). El único evento adicional en las 14 sesiones es el clic final en la barra de tareas para detener la grabación, correctamente marcado como \texttt{recorder\_stop}.
+  \item \textbf{Voz sin corrección de desfase:} en la sesión con audio por cable (\path{2026-12-02-sandbox-voz-cable}), las 5 frases comienzan dentro del tramo asignado a la acción siguiente.
+  \item \textbf{Calidad del control de \gls{uia}:} sobre los 184 clics totales, 70 quedaron clasificados como \texttt{named}, 54 como \texttt{unnamed}, 35 como \texttt{stale} y 25 como \texttt{missing}. En el contraste específico sobre los 31 clics en Edge de las tres sesiones válidas del mini-\gls{erp} (tabla~\ref{tab:eval-control}), la etiqueta \texttt{named} resultó fiable en 11 de 12 casos (91,7\,\%); el único fallo fue «Consultar stock» registrado como «Consultando stock\dots» al mutar el propio botón en el mismo lugar.
+  \item \textbf{Secretos:} ninguna grabación real de desarrollo contenía secretos, por lo que no se enmascaró ningún texto; las reglas se verificaron con casos sintéticos en \texttt{pytest}.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fiabilidad de \texttt{control\_quality} en los 31 clics en Edge del mini-\gls{erp} (fuente: \texttt{2026-12-07-linea-temporal/informe.md}).}
+  \label{tab:eval-control}
+  {\setlength{\tabcolsep}{6pt}\small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Calidad asignada} & \textbf{Clics} & \textbf{Nombre correcto} & \textbf{Proporción} \\
+    \midrule
+    \texttt{named} & 12 & 11 & 91,7\,\% \\
+    \texttt{stale} & 17 & 3 & 17,6\,\% \\
+    \texttt{missing} & 2 & 0 & 0,0\,\% \\
+    \midrule
+    \textbf{Total} & \textbf{31} & \textbf{14} & \textbf{45,2\,\%} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Resultados preliminares · Fase 3 (comparación de lectores)}
+\label{sec:eval-lectores}
+
+Los datos proceden de \path{banco/resultados/2026-12-08-lectores/informe.md}, obtenidos sobre las 4 sesiones del mini-\gls{erp} con traza de referencia: \textbf{75 capturas}, \textbf{71 clics} con captura (55 de tipo texto, 12 iconos de barra de tareas y 4 celdas vacías de Calc), \textbf{30 valores tecleados} (10 en el mini-\gls{erp} y 20 en Calc) y \textbf{90 celdas} en 8 tablas de Calc. En todas las configuraciones la salida de los \glspl{vlm} se ejecutó en local (Ollama, RTX~5050 de 8\,GB, temperatura~0).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparación de los lectores de captura con recorte de $640 \times 360$\,px (fuente: \texttt{2026-12-08-lectores/resultados.json}).}
+  \label{tab:eval-lectores}
+  {\setlength{\tabcolsep}{4pt}\footnotesize
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    \textbf{Lector} & \textbf{Elem. (71)} & \textbf{Simil.} & \textbf{Valores (30)} & \textbf{Tablas (90)} & \textbf{s/capt.} & \textbf{\gls{vram} (GB)} \\
+    \midrule
+    \texttt{ocr} & 10 & 0,247 & 19 + 0 & 24 + 0 & 0,18 & — \\
+    \texttt{ocr-clean} & 13 & 0,411 & 19 + 0 & 24 + 0 & 0,20 & — \\
+    \texttt{vlm-4b} & 53 & 0,832 & 26 + 4 & \textbf{72 + 18} & 6,60 & 4,32 (100\,\% GPU) \\
+    \texttt{vlm-8b} & \textbf{59} & \textbf{0,873} & 24 + 2 & 62 + 8 & 19,75 & 6,94 (5,41 GPU) \\
+    \texttt{anchored-4b} & 20 & 0,501 & 26 + 4 & 72 + 18 & 7,07 & 4,32 (100\,\% GPU) \\
+    \texttt{anchored-4b-clean} & 22 & 0,620 & 26 + 4 & 72 + 18 & 7,10 & 4,32 (100\,\% GPU) \\
+    \texttt{anchored-8b} & 18 & 0,464 & 24 + 2 & 61 + 8 & 22,70 & 6,94 (5,41 GPU) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+En la columna de valores y tablas, la suma \emph{exactos o equivalentes + parciales} distingue los valores completos (incluyendo equivalencias numéricas como \texttt{655} = \texttt{655,00}) de los cortados en pantalla por el ancho de columna (\texttt{PC-2026-014} por \texttt{PC-2026-0143}). La variante \texttt{anchored-8b} produjo además 1 error de respuesta truncada al alcanzar el límite de 2.048 tokens (171,6\,s), frente a 0 errores del resto de lectores.
+
+\subsection{Análisis de hallazgos}
+\begin{itemize}
+  \item \textbf{Fallo del anclaje al \gls{ocr}:} en contra de lo esperado según OmniParser~\cite[p.~5]{lu2024omniparser}, los lectores anclados empeoraron drásticamente el acierto en el elemento pulsado (20 y 18 frente a 53 y 59). La causa fue la marca roja de SnapProcess: al partir o tapar las letras bajo el cursor, el texto esperado solo aparecía entre las candidatas del \gls{ocr} en \textbf{22 de 71 clics} (24 de 71 tras borrar la marca en \texttt{-clean}). Cuando la candidata correcta sí estaba presente, el modelo la elegía bien (17/22 en 4B y 18/22 en 8B); cuando faltaba, elegía una candidata errónea en 37 ocasiones.
+  \item \textbf{Iconos sin texto:} en los 12 clics de la barra de tareas, \texttt{ocr} y \texttt{vlm-4b} acertaron 0 y \texttt{vlm-8b} acertó 4 (los de Thunderbird), coherente con la dificultad documentada en \textsc{ScreenSpot-Pro}~\cite[p.~7]{li2025screenspotpro}. En la práctica, la línea temporal ya aporta la aplicación destino.
+  \item \textbf{Texto y alucinaciones semánticas:} sobre los 55 clics de tipo texto, \texttt{vlm-4b} acertó 50 y \texttt{vlm-8b} acertó 52. Los fallos del 4B reflejan alucinaciones semánticas~\cite[p.~1]{shu2025semantichallu} (p.~ej., «Constructores Atlántico» por «Construcciones Atlántico» o «Rechazoso» por «Reembolso»), además de capturas tardías («Consultando stock...»).
+  \item \textbf{Lectura de tablas y compromiso 4B frente a 8B:} \texttt{vlm-4b} reconstruyó las 8 tablas de Calc con las 90 celdas presentes (72 exactas y 18 cortadas en pantalla, similitud 0,954), mientras que \texttt{vlm-8b} fusionó dos columnas en P2 (similitud 0,847), tardó el triple (19,75 frente a 6,60\,s/captura) y desbordó parcialmente la \gls{vram} hacia la CPU. Ello motivó elegir \texttt{vlm-4b} en \gls{adr}-010.
+\end{itemize}
+
+\section{Resultados preliminares · Fase 3 integrada con \texttt{vlm-4b}}
+\label{sec:eval-integracion}
+
+Tras integrar \texttt{vlm-4b} en \texttt{snap2bpmn.interpretation} (\gls{adr}-011), la evaluación completa (\path{banco/resultados/2026-12-08-fase3-vlm4b/informe.md}) confirmó los mismos aciertos por clic que en la comparativa aislada: \textbf{53 de 71} elementos pulsados (similitud 0,832), \textbf{26 + 4 de 30} valores visibles y \textbf{72 + 18 de 90} celdas de tabla en \textbf{6,51\,s por captura} (488,3\,s en total, 171.525 tokens de entrada, 12.395 de salida y 0 errores).
+
+Respecto a la deducción de lo tecleado comparando capturas consecutivas, se recuperaron \textbf{10 de 10} escrituras en el mini-\gls{erp} y \textbf{0 de 20} en LibreOffice Calc (todas quedaron sin valor asignado por estar dentro de una tabla y no en campos etiquetados; los valores sí aparecen en la tabla leída). Por comparación con los primeros prototipos de \gls{adr}-009 (que no leían tablas y lograron 22/71 con \gls{ocr} y 49/71 con \gls{vlm} frente a notas manuales de las trazas), la versión integrada añade la lectura estructural completa de tablas manteniendo intacto el 10/10 en formularios web.
+
+\section{Limitaciones de las pruebas preliminares}
+\label{sec:eval-limitaciones}
+
+Estas mediciones preliminares deben interpretarse con cautela por tres motivos: (1) solo abarcan 4 sesiones sintéticas de 3 procesos, estando P2 repetida con casi idénticas capturas; (2) algunas reglas del \gls{ocr} y parámetros del borrado de marca se ajustaron inspeccionando las mismas sesiones; y (3) no incluyen todavía voz humana real, errores humanos ni las fases~4 y~5.
+
+\section{Resultados finales sobre sesiones humanas}
+\label{sec:eval-final}
+
+\emph{[Sección pendiente de redacción tras recibir, verificar y anotar las sesiones humanas reales (\#43--\#46) y completar la ejecución experimental prevista en los Sprints~3 y~4.]}

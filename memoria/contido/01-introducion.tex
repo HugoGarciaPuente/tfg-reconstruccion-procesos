@@ -1,0 +1,42 @@
+\chapter{Introducción}
+\label{chap:introducion}
+
+\lettrine{L}{as} organizaciones ejecutan a diario multitud de procesos de oficina —tramitación de facturas, gestión de pedidos, atención de reclamaciones— repartidos entre correo electrónico, hojas de cálculo y aplicaciones de gestión. Comprender cómo se realizan realmente estos procesos es un paso previo imprescindible para mejorarlos o automatizarlos; sin embargo, documentar el flujo de trabajo de forma manual ocupa en torno al 60\,\% del tiempo de un proyecto típico de optimización de procesos~\cite{wornow2024wonderbread}.
+
+La minería de procesos tradicional~\cite{vanderaalst2016} resuelve parte de este problema a partir de los registros de eventos estructurados que generan los sistemas empresariales. En el trabajo de oficina real, no obstante, buena parte de la interacción ocurre directamente en la interfaz gráfica del ordenador y carece de un identificador explícito de \gls{caso}~\cite{dumas2022rpm}. Además, las razones por las que una persona elige un camino u otro suelen verse únicamente en pantalla o expresarse en voz alta mientras trabaja, sin dejar rastro en los eventos de interacción~\cite{martinezrojas2024}.
+
+\section{Planteamiento del problema y propuesta}
+\label{sec:intro-planteamiento}
+
+Este Trabajo de Fin de Grado aborda el problema de reconstruir procesos de oficina a partir de grabaciones de escritorio obtenidas con el cliente \textbf{SnapProcess}, proporcionado por la dirección del trabajo. Cada \gls{sesion} recoge los eventos de interacción del usuario (clics, escritura, atajos y rueda del ratón), capturas de pantalla asociadas a los clics y, opcionalmente, una pista de audio con la voz del propio usuario.
+
+Se propone un \emph{pipeline} de \gls{ia} multimodal en cinco fases que transforma esas \glspl{sesion} en un diagrama \gls{bpmn}~2.0 navegable. El modelo final explicita las \glspl{variante} observadas, las \glspl{decision-negocio} junto con la condición que las desencadena y las \glspl{friccion} detectadas, enlazando cada elemento del diagrama con las evidencias originales que lo respaldan~\cite{vanderaalst2011manifiesto}.
+
+El peso principal del trabajo reside en la \textbf{evaluación experimental}. Dado que no se ha localizado ningún conjunto público de registros de interfaz con el formato requerido ni con pista de voz real, se construirá un banco de pruebas propio compuesto por entre 20 y 40 \glspl{sesion} humanas reales de 4 o 5 procesos de oficina, grabadas con SnapProcess por voluntarios que siguen un guion y comentan en voz alta lo que hacen, verificadas y anotadas de forma manual asistida (\gls{adr}-013). Sobre un mismo conjunto de sesiones se compararán distintas combinaciones de entradas (solo eventos; eventos e imagen; eventos, imagen y voz) y de modelos, midiendo acierto, tiempo de ejecución y coste.
+
+\section{Objetivos}
+\label{sec:intro-objetivos}
+
+De acuerdo con el anteproyecto revisado, el trabajo persigue cuatro objetivos concretos:
+
+\begin{enumerate}
+  \item \textbf{Integrar las fuentes de cada \gls{sesion}:} unificar en una única línea temporal los eventos de interacción, las capturas de pantalla y la voz, enlazando cada evento con su evidencia y marcando el ruido (como los clics ajenos al proceso) sin eliminarlo. Las sesiones deben poder incorporarse al \emph{pipeline} sin intervención manual.
+  \item \textbf{Reconstruir el proceso a partir de las sesiones:} agrupar los eventos de bajo nivel en \glspl{actividad}, delimitar los \glspl{caso} mediante \glspl{objeto-negocio}, identificar las \glspl{variante}, inferir las \glspl{decision-negocio} con sus condiciones y detectar las \glspl{friccion}.
+  \item \textbf{Representar el proceso:} plasmar el proceso reconstruido en un diagrama \gls{bpmn}~2.0 navegable, con las decisiones y fricciones visibles y cada elemento enlazado a sus evidencias.
+  \item \textbf{Construir un banco de pruebas y comparar estrategias:} reunir de 20 a 40 sesiones humanas reales de 4 o 5 procesos de oficina, grabadas siguiendo guiones, verificadas y etiquetadas frente a su diagrama de referencia, y evaluar sobre él distintas combinaciones de entrada y de modelo en términos de acierto, tiempo y coste.
+\end{enumerate}
+
+\section{Estructura de la memoria}
+\label{sec:intro-estructura}
+
+El resto del documento se organiza en los siguientes capítulos y un apéndice:
+
+\begin{itemize}
+  \item \textbf{Capítulo~\ref{chap:estado-arte} · Estado del arte:} revisa la literatura sobre minería de procesos, \emph{task mining}, abstracción de eventos, uso de \glspl{llm} en \gls{bpm} y comprensión visual de interfaces y documentos.
+  \item \textbf{Capítulo~\ref{chap:metodoloxia} · Metodología y planificación:} describe el enfoque Scrum adaptado, la planificación por iteraciones, la gestión de riesgos, el uso de asistentes de \gls{ia} con guardarraíles y el entorno de recursos.
+  \item \textbf{Capítulo~\ref{chap:banco-probas} · Banco de pruebas y fuentes de datos:} recoge el análisis empírico de SnapProcess, el diseño del banco de sesiones humanas (\gls{adr}-013), las convenciones \gls{bpmn} de referencia (\gls{adr}-008) y la simulación opcional empleada para desarrollar.
+  \item \textbf{Capítulo~\ref{chap:solucion} · Diseño e implementación del sistema:} detalla la arquitectura de cinco fases y la implementación actual de las fases~1 a~3 en el paquete \texttt{snap2bpmn}.
+  \item \textbf{Capítulo~\ref{chap:avaliacion} · Evaluación y resultados:} presenta el diseño experimental previsto y los resultados preliminares obtenidos en las fases~2 y~3 sobre las sesiones de desarrollo.
+  \item \textbf{Capítulo~\ref{chap:conclusions} · Conclusiones y trabajo futuro:} sintetiza las conclusiones parciales al cierre del Sprint~1 y los próximos pasos hacia la evaluación final.
+  \item \textbf{Apéndice~\ref{chap:uso-ia} · Declaración de uso de inteligencia artificial:} resume las herramientas de apoyo empleadas conforme al Anexo~II del borrador de normativa de la \gls{udc}.
+\end{itemize}

@@ -2,13 +2,19 @@
 
 \pagestyle{empty}
 \begin{abstract}
-  \blindtext % substitúe este comando polo resumo do teu TFG
-             % na lingua principal do documento (tipicamente: galego)
+  Este Trabajo de Fin de Grado propone el diseño, la implementación y la evaluación de un \emph{pipeline} de inteligencia artificial multimodal que, a partir de sesiones de trabajo grabadas con el cliente SnapProcess (eventos de interacción, capturas de pantalla y pista de voz opcional), reconstruye el proceso de oficina ejecutado y lo entrega como un diagrama BPMN~2.0 navegable. El modelo final recogerá las variantes observadas, las decisiones de negocio con la condición que las origina y las fricciones —el tiempo perdido en tareas que no aportan valor—, enlazando cada elemento con las evidencias que lo respaldan.
+
+  El peso principal del trabajo recae en la evaluación sobre un banco de pruebas propio compuesto por entre 20 y 40 sesiones humanas reales de 4 o 5 procesos de oficina, grabadas por voluntarios que siguen un guion y comentan en voz alta sus acciones, verificadas y anotadas de forma manual asistida (ADR-013). Sobre un mismo conjunto de sesiones se compararán distintas combinaciones de entradas (solo eventos; eventos e imagen; eventos, imagen y voz) y de modelos, midiendo acierto, tiempo de ejecución y coste.
+
+  \emph{[Borrador inicial al cierre del Sprint~1: las fases~1 a~3 del \emph{pipeline} están implementadas y evaluadas de forma preliminar sobre sesiones de desarrollo; los resultados finales sobre sesiones humanas, las fases~4 y~5 y las conclusiones definitivas quedan pendientes de incorporación.]}
 
   \vspace*{25pt}
   \begin{segundoresumo}
-    \blindtext % substitúe este comando polo resumo do teu TFG
-               % na lingua secundaria do documento (tipicamente: inglés)
+    This Bachelor's Thesis proposes the design, implementation, and evaluation of a multimodal artificial intelligence pipeline that takes desktop work sessions recorded with the SnapProcess client (interaction events, screenshots, and optional voice track), reconstructs the executed office process, and outputs a navigable BPMN~2.0 diagram. The resulting model captures observed variants, business decisions with their triggering conditions, and frictions—time lost on non-value-adding steps—linking every element to its supporting evidence.
+
+    The main contribution focuses on evaluation through a custom benchmark consisting of roughly 20 to 40 real human sessions across 4 or 5 office processes, recorded by volunteers following scripted scenarios while thinking aloud, verified, and manually annotated with assistance (ADR-013). Using the same sessions, different input modalities (events only; events and screenshots; events, screenshots, and voice) and model families will be compared in terms of accuracy, runtime, and cost.
+
+    \emph{[Initial draft at the close of Sprint~1: pipeline phases~1--3 are implemented and preliminarily evaluated on development sessions; final human-session results, phases~4 and~5, and final conclusions remain pending.]}
   \end{segundoresumo}
 \vspace*{25pt}
 \input{portada/palabras_chave}

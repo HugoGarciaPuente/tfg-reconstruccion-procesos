@@ -1,0 +1,72 @@
+\chapter{Estado del arte}
+\label{chap:estado-arte}
+
+\lettrine{E}{ste} capítulo sitúa el proyecto en la intersección de cuatro líneas de investigación: la minería de procesos clásica, la minería de tareas (\emph{task mining}) y de rutinas de interfaz, el empleo de modelos grandes de lenguaje (\glspl{llm}) en gestión de procesos de negocio (\gls{bpm}) y la comprensión visual de interfaces gráficas y documentos mediante modelos de visión-lenguaje (\glspl{vlm}) y \gls{ocr}.
+
+\section{Minería de procesos y registros de eventos}
+\label{sec:sota-pm}
+
+La minería de procesos actúa como puente entre la ciencia de procesos y la ciencia de datos~\cite{pads_processmining}. Según el manual de referencia de van der Aalst~\cite{vanderaalst2016}, la disciplina abarca tres tipos principales de tareas: descubrimiento de modelos a partir de registros de eventos, comprobación de conformidad y mejora de procesos. Para que los resultados sean fiables, el \emph{Manifiesto sobre Minería de Procesos}~\cite{vanderaalst2011manifiesto} establece seis principios rectores y once desafíos abiertos; entre los más relevantes para este trabajo destacan:
+
+\begin{itemize}
+  \item \textbf{Calidad y seguridad de los datos (PR1):} los eventos deben ser fiables, completos, con semántica definida y seguros desde el punto de vista de la privacidad~\cite[pp.~8--9]{vanderaalst2011manifiesto}.
+  \item \textbf{Trazabilidad (PR4):} los elementos del modelo deben poder relacionarse con los eventos reales que los originan~\cite[p.~11]{vanderaalst2011manifiesto}.
+  \item \textbf{Borrado lógico y privacidad (GL10--GL12):} los registros deben conservarse lo más en bruto posible, marcando los eventos irrelevantes en lugar de borrarlos, y aplicando seudonimización o \emph{hashing} para proteger datos sensibles sin perder correlaciones~\cite[p.~153]{vanderaalst2016}.
+  \item \textbf{Realidad no plana y datos centrados en objetos (D1):} los modelos clásicos asumen un único \gls{caso} por evento, pero en los procesos reales intervienen múltiples objetos relacionados (pedidos, facturas, clientes)~\cite[§5.5, p.~153]{vanderaalst2016}\cite[pp.~13--14]{vanderaalst2011manifiesto}. El estándar \gls{ocel} formaliza esta perspectiva al vincular cada evento con un número arbitrario de objetos de distintos tipos~\cite{pads_processmining}.
+  \item \textbf{Falta de referencias (D3) y calidad del modelo (D6):} la comunidad señala la escasez de bancos de pruebas representativos~\cite[p.~15]{vanderaalst2011manifiesto} y la necesidad de equilibrar cuatro dimensiones de calidad en los modelos descubiertos: ajuste (\emph{fitness}), precisión, generalización y simplicidad~\cite[§6.4.3, p.~188]{vanderaalst2016}\cite{pads_processmining}.
+\end{itemize}
+
+Respecto a la evaluación de algoritmos de descubrimiento, la comprobación de conformidad sobre datos no vistos permite medir el ajuste comportamental mediante técnicas como \emph{token replay} o alineamientos~\cite[§8.5.2, p.~269]{vanderaalst2016}\cite{pads_processmining}. Por su parte, la minería inductiva destaca como algoritmo de descubrimiento por sus garantías formales, mientras que \gls{bpmn} ofrece la representación más comprensible para el negocio~\cite{pads_processmining}.
+
+\section{Task mining, minería robótica y abstracción de eventos}
+\label{sec:sota-tm}
+
+A diferencia de los registros de sistemas empresariales, los registros de interfaz de usuario (\emph{UI logs}) acumulan decenas o cientos de interacciones de grano fino por tarea (clics, coordenadas, pulsaciones, capturas) y carecen de un identificador explícito de \gls{caso}~\cite[p.~474]{dumas2022rpm}. Dumas et~al.~\cite{dumas2022rpm} distinguen entre \emph{task mining} (orientado a comprender y optimizar cómo se ejecutan las tareas) y minería robótica de procesos (\gls{rpm}), orientada a sintetizar automatizaciones \gls{rpa}. Además, subrayan que los modelos de puro control de flujo no bastan para explicar ni automatizar una rutina cuando no recogen los datos manipulados en cada paso~\cite[p.~485]{dumas2022rpm}.
+
+Una grabación de escritorio real suele presentarse como una única secuencia continua sin segmentar, mezclada con ruido~\cite[p.~1]{leno2020segment}. Leno et~al.~\cite{leno2020segment} abordan este problema normalizando los eventos por sus parámetros de contexto (aplicación, campo) frente a los datos concretos, detectando ciclos en el grafo de control de flujo y evaluando la segmentación mediante distancia de edición y cobertura~\cite[pp.~3, 7]{leno2020segment}. Sin embargo, reconocen que el método falla cuando existen rutinas solapadas o intercaladas~\cite[p.~8]{leno2020segment}, precisamente el escenario frecuente en el trabajo de oficina con varios casos abiertos.
+
+En paralelo, aplicar descubrimiento directamente sobre clics produce modelos ilegibles. Van Zelst et~al.~\cite{vanzelst2021abstraction} denominan a este reto \emph{abstracción de eventos} y proponen una taxonomía de siete dimensiones (supervisión, intercalado, determinismo, tipo de dato, uso de otras perspectivas, relación entre clases y relación entre instancias)~\cite[pp.~7--9]{vanzelst2021abstraction}. En su revisión constatan que pocas técnicas explotan atributos adicionales al orden temporal y que los métodos puramente no supervisados no garantizan que los grupos hallados correspondan a \glspl{actividad} reales~\cite[p.~16]{vanzelst2021abstraction}.
+
+El trabajo más cercano a este TFG es el marco basado en capturas de Martínez-Rojas et~al.~\cite{martinezrojas2024}, que asocia una captura de pantalla a cada evento de interfaz para explicar qué datos visuales motivan una decisión humana variable. Los autores señalan que gran parte de las decisiones permanece oculta fuera del registro textual~\cite[pp.~1--2]{martinezrojas2024} y entrenan árboles de decisión explicables (CHAID) sobre características detectadas en pantalla, resaltando en la captura los elementos relevantes~\cite[pp.~4--7]{martinezrojas2024}. Entre sus limitaciones reconocen la sensibilidad al ruido, la degradación con pantallas cargadas o procesos largos y el uso de registros sintéticos sin voz en su evaluación~\cite[pp.~13, 15]{martinezrojas2024}.
+
+\section{Modelos de lenguaje y multimodales en gestión de procesos}
+\label{sec:sota-llm}
+
+La aparición de los \glspl{llm} y modelos multimodales abre nuevas vías para salvar el «hueco semántico» entre las trazas de bajo nivel y las descripciones de negocio. Berti et~al.~\cite{berti2023llmpm} demuestran que no es posible introducir un registro de eventos completo en el contexto de un \gls{llm} y proponen abstracciones textuales (variantes con frecuencia y rendimiento, relaciones frecuentes del \gls{dfg} y modelos de proceso en texto)~\cite[pp.~1--2, 4--5]{berti2023llmpm}. Definen dos estrategias de consulta: respuesta directa y formulación de hipótesis que se verifican mediante consultas contra los datos originales, reduciendo así el riesgo de afirmaciones infundadas~\cite[p.~5]{berti2023llmpm}. También advierten de la variabilidad entre respuestas y de las restricciones de privacidad que favorecen el despliegue de modelos locales~\cite[pp.~5, 11]{berti2023llmpm}.
+
+En el ámbito multimodal, el banco de pruebas \textsc{Wonderbread}~\cite{wornow2024wonderbread} evalúa modelos fundacionales sobre 2.928 demostraciones grabadas de 598 flujos web (sin voz) en tareas de documentación, transferencia de conocimiento y mejora de procesos. Sus resultados muestran que los modelos multimodales generan guías con un buen desempeño (F1 de 0,82 y 88\,\% de pasos recordados), pero fallan en comprobaciones finas como validar si una demostración siguió exactamente los pasos esperados (F1 máximo de 0,27) o en ordenar ejecuciones por eficiencia~\cite[pp.~1, 3]{wornow2024wonderbread}. Este contraste refuerza la necesidad de verificación frente a datos y de evaluación rigurosa.
+
+\section{Comprensión visual de interfaces y documentos}
+\label{sec:sota-vis}
+
+En las capturas de escritorio de alta resolución, los elementos de interfaz pueden ser muy pequeños: en \textsc{ScreenSpot-Pro}, los objetivos ocupan de media apenas el 0,07\,\% del área de la pantalla~\cite[p.~5]{li2025screenspotpro}. Diversos trabajos recientes analizan cómo mejorar la percepción visual sin reentrenar modelos:
+
+\begin{itemize}
+  \item \textbf{Recorte de la región de interés:} Zhang et~al.~\cite{zhang2025vicrop} prueban que la degradación con objetos pequeños tiene un origen causal en la percepción de detalle (no en la localización) y que aportar un recorte de la zona relevante junto a la imagen completa mejora de forma notable el acierto (p.~ej., en LLaVA-1.5 de 47,80 a 55,17 en TextVQA y de 42,41 a 62,30 en V*)~\cite[pp.~4, 7, 9]{zhang2025vicrop}. De forma análoga, \textsc{ScreenSpot-Pro} demuestra que reducir progresivamente el área de búsqueda eleva el acierto de OS-Atlas-7B del 18,9\,\% al 48,1\,\%, y evidencia que los iconos sin texto resultan mucho más difíciles que el texto (4,0\,\% frente a 28,1\,\%)~\cite[pp.~1--2, 7]{li2025screenspotpro}.
+  \item \textbf{Anclaje visual con marcas y \gls{ocr}:} \emph{Set-of-Mark} (SoM)~\cite{yang2023som} superpone marcas numeradas sobre regiones para que el modelo elija una etiqueta en vez de generar coordenadas numéricas~\cite[pp.~1--2]{yang2023som}. OmniParser~\cite{lu2024omniparser} aplica esta idea a interfaces combinando detector de regiones, \gls{ocr} y descripciones de iconos; añadir el texto de cada caja a la petición eleva la elección correcta de GPT-4V del 70,5\,\% al 93,8\,\%, aunque el rendimiento cae al aumentar el número de cajas~\cite[pp.~3, 5]{lu2024omniparser}. En comprensión documental, Borchmann~\cite{borchmann2024gpt4doc} observa igualmente que combinar imagen y \gls{ocr} externo supera tanto a la imagen sola (87,4 frente a 84,6 en DocVQA) como al texto solo (78,2)~\cite[p.~2]{borchmann2024gpt4doc}.
+  \item \textbf{Modelos compactos de \gls{ocr} y \gls{vlm}:} el informe técnico de Qwen3-VL~\cite{qwen2025qwen3vl} muestra que las variantes densas compactas (2B, 4B y 8B) ofrecen un rendimiento competitivo en lectura documental y de interfaz; concretamente, en su evaluación propia, Qwen3-VL-4B-Instruct obtiene 881 en OCRBench y 59,5 en ScreenSpot Pro frente a 896 y 54,6 de la variante 8B, y las versiones \emph{instruct} superan a las \emph{thinking} en OCRBench~\cite[pp.~17--18]{qwen2025qwen3vl}. En el ámbito del \gls{ocr} dedicado, PaddleOCR~3.0~\cite{cui2025paddleocr3} ilustra que modelos de menos de 100 millones de parámetros pueden competir con \glspl{vlm} de miles de millones en reconocimiento textual y análisis estructural.
+  \item \textbf{Alucinación semántica y extracción de tablas:} Shu et~al.~\cite{shu2025semantichallu} describen la \emph{alucinación semántica}, fenómeno por el cual un modelo multimodal sustituye texto visualmente ambiguo por palabras reales semánticamente plausibles pero incorrectas~\cite[p.~1]{shu2025semantichallu}. Por otra parte, Smock et~al.~\cite{smock2022pubtables} estructuran la extracción de tablas en tres subtareas diferenciadas: detección, reconocimiento de la estructura (filas, columnas y celdas) y análisis funcional (cabeceras y valores)~\cite[p.~1]{smock2022pubtables}.
+\end{itemize}
+
+\section{Síntesis y posicionamiento del trabajo}
+\label{sec:sota-posicionamiento}
+
+La tabla~\ref{tab:sota-comparativa} resume el posicionamiento de este TFG respecto a los trabajos más cercanos analizados. Ninguna de las referencias consultadas combina simultáneamente registros de interfaz de escritorio con capturas por evento, pista de voz real del usuario, reconstrucción explícita de \glspl{variante}, \glspl{decision-negocio} y \glspl{friccion} en \gls{bpmn}~2.0 y una comparativa sistemática de modalidades de entrada y modelos bajo restricciones de cómputo local (8\,GB de \gls{vram}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparativa conceptual frente a los trabajos más cercanos de la literatura.}
+  \label{tab:sota-comparativa}
+  {\setlength{\tabcolsep}{6pt}\small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.3cm}}
+    \toprule
+    \textbf{Trabajo} & \textbf{Tipo de registro} & \textbf{Capturas} & \textbf{Voz} & \textbf{Objetivo principal} \\
+    \midrule
+    Leno et~al.~\cite{leno2020segment} & \emph{UI log} continuo & No & No & Segmentación en rutinas \gls{rpa} \\
+    Martínez-Rojas et~al.~\cite{martinezrojas2024} & \emph{UI log} sintético & Sí & No & Explicar decisiones (CHAID) \\
+    Berti et~al.~\cite{berti2023llmpm} & Registro de eventos & No & No & Consultas con \gls{llm} y PM4Py \\
+    \textsc{Wonderbread}~\cite{wornow2024wonderbread} & Flujos web & Vídeo / traza & No & Benchmark \gls{bpm} (SOP, validación) \\
+    \textbf{Este TFG} & \textbf{Sesiones reales de escritorio} & \textbf{Sí (por clic)} & \textbf{Sí (opcional)} & \textbf{\gls{bpmn} con decisiones, fricciones y banco multimodal} \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
