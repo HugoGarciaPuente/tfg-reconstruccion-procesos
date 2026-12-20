@@ -16,7 +16,7 @@ Pipeline de IA: sesiones de SnapProcess (eventos + capturas + voz opcional) → 
 2. Comprobar la rama actual y las PR abiertas (`git status`, `gh pr list`). Lo que está en una PR sin fusionar no está en `main`. Si una tarea nueva depende de una PR abierta, preguntar al estudiante desde qué rama partir.
 3. Revisar las issues abiertas (`gh issue list`) y el tablero del Project «TFG». Las decisiones pendientes están en los ADR con estado «propuesta» o con algún punto abierto.
 4. Consultar cifras en `banco/resultados/`, riesgos en `gestion/riesgos.md` y decisiones en `gestion/decisiones/`.
-5. **Skills y conectores antes de actuar:** antes de empezar cualquier tarea o fase nueva, revisar las skills ya instaladas y buscar en el Marketplace plugins, skills o conectores que faciliten el trabajo (proponiendo al estudiante los que aporten valor real antes de improvisar).
+5. **Skills y conectores antes de actuar:** antes de empezar cualquier tarea o fase nueva, revisar `gestion/skills.md`, las skills ya instaladas y buscar en el Marketplace plugins, skills o conectores que faciliten el trabajo (proponiendo al estudiante los que aporten valor real antes de improvisar).
 
 ## Glosario
 
@@ -34,7 +34,7 @@ Sesión, actividad, objeto de negocio, caso, variante, decisión de negocio, fri
 3. **Registrar el uso de IA** en `gestion/uso-ia.md` (normativa UDC, Anexo II): qué se hizo con IA, en qué partes y qué revisó o decidió el estudiante.
 4. **No inventar datos ni resultados.** Las cifras de la memoria salen de `banco/resultados/`. Las afirmaciones sobre la literatura salen de las fichas o del texto de las fuentes, con su página.
 5. **No precipitar decisiones ni trabajo dependiente.** Antes de implementar algo que dependa de los procesos reales, los guiones o las sesiones del tutor, confirmar el alcance con el estudiante.
-6. **Buscar skills y conectores como norma.** Antes de iniciar cualquier trabajo técnico, de documentación o de investigación, comprobar si existen skills o conectores disponibles que mejoren la calidad o reduzcan errores.
+6. **Buscar skills y conectores como norma.** Antes de iniciar cualquier trabajo técnico, de documentación o de investigación, comprobar `gestion/skills.md` y si existen skills o conectores disponibles que mejoren la calidad o reduzcan errores.
 7. Al terminar una sesión de trabajo, proponer la entrada de `gestion/bitacora.md` y la línea de `gestion/horas.csv`.
 
 ## Convenciones de git
@@ -62,6 +62,16 @@ Sesión, actividad, objeto de negocio, caso, variante, decisión de negocio, fri
 - Única fuente de verdad: `investigacion/bibliografia/referencias.bib`. Cada clave tiene ficha (`fichas/<clave>.md`) y, en local, PDF y texto (`pdf/`, `texto/`, ignorados por git).
 - Para citar en Markdown: `[clave]` o `[clave, p. X]`. En LaTeX: `\cite{clave}`.
 - Para añadir fuentes: seguir `investigacion/bibliografia/indice.md` («procesa las fuentes nuevas»).
+
+## Skills y conectores de referencia
+
+El inventario completo, la revisión del proyecto anterior y el mapa por fase están en `gestion/skills.md`. Disparadores clave antes de actuar:
+
+- **Memoria y bibliografía (#6, Cap. 2):** plugin `scientific-literature` y `keenable-web`.
+- **Banco, calidad de datos y evaluación (#43, #46):** `data-quality-frameworks`, `scikit-learn`, `ml-best-practices` (y criterios de `dataviz`).
+- **Pipeline y BPMN (fases 1–4, #44):** `bpmn`, `python-testing-patterns`, plugin `context7` (`gemini-api-dev` solo si aplica, respetando R13).
+- **Visor (Fase 5):** `modern-web-guidance`, `web-design-guidelines`, `accessibility`, `kpi-dashboard-design`, `a11y-debugging`, `chrome-devtools`.
+- **Seguridad, diagramas y defensa:** `security-and-hardening`, `security-audit`, `drawio-skill`, `gslides`.
 
 ## Comandos
 

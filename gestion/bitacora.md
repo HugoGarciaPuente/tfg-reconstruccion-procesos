@@ -13,6 +13,11 @@ Formato:
 
 ---
 
+## 2026-12-20
+- **Hecho:** PR #49 fusionada. Revisión selectiva de las skills y conectores del proyecto anterior del estudiante: se documenta el catálogo activo y el mapa de uso por fase en `gestion/skills.md`, enlazado desde `AGENTS.md` y `gestion/README.md`.
+- **Siguiente:** arrancar `#6` (adaptar la plantilla y primer borrador de la memoria) y cerrar el Sprint 1 con la release `v0.1` (fecha prevista de cierre: 20-12).
+- **Bloqueos:** aprobación del anteproyecto revisado por la Comisión; guiones (#44) y sesiones humanas (#43) del tutor.
+
 ## 2026-12-15
 - **Hecho (relevo y vuelta atrás de la PR #47):**
   - Relevo del agente principal a Antigravity (Gemini 4 Neon): se crea `AGENTS.md` (descubierto automáticamente por Antigravity), se deja `CLAUDE.md` apuntando a él y se registra el cambio en `gestion/uso-ia.md` (PR #48, fusionada).
