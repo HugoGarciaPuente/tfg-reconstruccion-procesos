@@ -1,0 +1,93 @@
+\chapter{Metodología y planificación}
+\label{chap:metodoloxia}
+
+\lettrine{E}{l} desarrollo sigue una metodología ágil, iterativa e incremental basada en una adaptación de Scrum a un único desarrollador, combinada con un enfoque experimental en el que cada iteración valida las decisiones de diseño mediante mediciones reproducibles.
+
+\section{Organización del trabajo}
+\label{sec:met-scrum}
+
+Para evitar ceremonias innecesarias manteniendo trazabilidad completa, el flujo de trabajo se articula en cinco piezas:
+
+\begin{itemize}
+  \item \textbf{Pila de producto (\emph{backlog}):} gestionada mediante \emph{issues} en GitHub etiquetadas por tipo (\texttt{historia}, \texttt{tarea}, \texttt{experimento}, \texttt{decisión}, \texttt{memoria}).
+  \item \textbf{Tablero:} proyecto Kanban en GitHub con tres estados (\emph{Por hacer}, \emph{En curso}, \emph{Hecho}).
+  \item \textbf{Sprints de dos semanas:} cada iteración cuenta con un \emph{milestone} y un documento en \texttt{gestion/sprints/} que recoge objetivo, estimaciones, revisión y retrospectiva. La reunión diaria (\emph{daily}) se sustituye por una bitácora por sesión de trabajo (\texttt{gestion/bitacora.md}).
+  \item \textbf{Registros de decisión (\glspl{adr}):} cada decisión de arquitectura o de diseño relevante se documenta con su contexto, alternativas, elección y consecuencias en \texttt{gestion/decisiones/} (hasta la fecha, \gls{adr}-001 a \gls{adr}-013).
+  \item \textbf{Control de versiones y entregas:} trabajo en ramas por tarea con integración a \texttt{main} únicamente mediante \emph{pull request} revisada y fusionada por el autor (\emph{squash}). Al cerrar cada sprint se genera una \emph{release} manual (\texttt{v0.N}) con el PDF compilado de la memoria. El repositorio se mantiene intencionadamente sencillo, sin flujos de integración continua externos ni automatizaciones innecesarias.
+\end{itemize}
+
+\section{Planificación y evolución de los hitos}
+\label{sec:met-plan}
+
+La tabla~\ref{tab:met-sprints} recoge el calendario previsto de sprints hasta la defensa del TFG (24--26 de febrero de 2027), actualizado tras el cambio de enfoque hacia sesiones humanas reales (\gls{adr}-013).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Calendario de sprints e hitos del proyecto (actualizado a 20-12-2026).}
+  \label{tab:met-sprints}
+  {\setlength{\tabcolsep}{6pt}\small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.8cm}}
+    \toprule
+    \textbf{Sprint} & \textbf{Fechas} & \textbf{Objetivo principal} & \textbf{Estado} \\
+    \midrule
+    Sprint~0 & 30 nov -- 6 dic 2026 & Entorno de trabajo, análisis de SnapProcess y arranque de fase~1 & Cerrado (04-12) \\
+    Sprint~1 & 7 -- 20 dic 2026 & Procesos de desarrollo, fases~2 y~3, giro a sesiones humanas (\gls{adr}-013), guardarraíles y primer borrador de memoria & En cierre \\
+    Sprint~2 & 21 dic -- 3 ene 2027 & Avance seguro mientras llegan sesiones humanas (memoria, diseño de evaluación) y recepción inicial si llegan & Planificado \\
+    Sprint~3 & 4 -- 17 ene 2027 & Anotación de sesiones humanas, reconstrucción (fase~4), voz, decisiones, fricciones y visor & Planificado \\
+    Sprint~4 & 18 -- 31 ene 2027 & Ejecución completa del banco sobre sesiones humanas y análisis; cierre de experimentos y código & Planificado \\
+    Sprint~5 & 1 -- 12 feb 2027 & Memoria completa, revisión final y entrega (12 feb) & Planificado \\
+    Defensa & 13 -- 23 feb 2027 & Presentación, demostración y ensayos (defensas 24--26 feb) & Planificado \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+El 13 de diciembre de 2026 se mantuvo una reunión con la dirección del trabajo para responder a las aclaraciones solicitadas por la Comisión Xestora de TFGs del \gls{gced} sobre el anteproyecto. De ella resultó la reescritura del anteproyecto (\gls{adr}-013) eliminando el concepto de agente ejecutor y fijando como banco principal entre 20 y 40 sesiones humanas grabadas por voluntarios. A fecha de este borrador, la aprobación formal del anteproyecto revisado y el calendario definitivo de entrega de las sesiones del tutor siguen pendientes, por lo que se ha adoptado un criterio prudente: priorizar el avance que no dependa de los procesos reales ni obligue a rehacer código.
+
+\section{Gestión de riesgos}
+\label{sec:met-riesgos}
+
+El proyecto mantiene un registro vivo de riesgos (\texttt{gestion/riesgos.md}) revisado al cerrar cada sprint. Los riesgos R1, R5, R6 y R9, asociados a la simulación mediante agente, han quedado cerrados o sustituidos por el protocolo de verificación de \gls{adr}-013. La tabla~\ref{tab:met-riesgos} resume los principales riesgos activos o mitigados que afectan al trabajo actual.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen de los principales riesgos del proyecto (fuente: \texttt{gestion/riesgos.md}).}
+  \label{tab:met-riesgos}
+  {\setlength{\tabcolsep}{6pt}\small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}p{1.8cm}}
+    \toprule
+    \textbf{ID} & \textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Estado} \\
+    \midrule
+    R2 & Falta de tiempo antes del 12-02-2027 (experimentos cerrados el 31-01) & Alta & Alto & Abierto \\
+    R3 & Modelos locales demasiado grandes o lentos en 8\,GB de \gls{vram} y 16\,GB de RAM & Media & Medio & Abierto \\
+    R4 & Coste de \glspl{api} comerciales superior a lo asumible & Media & Medio & Abierto \\
+    R7 & Publicación accidental de datos privados o con derechos de autor & Baja & Alto & Abierto \\
+    R8 & SnapProcess registra mal o pierde el control pulsado (\emph{stale}/\emph{missing}) & Alta & Medio & Abierto \\
+    R10 & La marca roja del clic en la captura tapa el texto del elemento & Alta & Medio & Mitigado (\texttt{vlm-4b}) \\
+    R11 & Valores tecleados en Calc cortados o no visibles en pantalla & Alta & Medio & Abierto \\
+    R12 & Modelo de visión mayor no cabe en 8\,GB de \gls{vram} & Media & Medio & Mitigado (\gls{adr}-010) \\
+    R13 & Exposición o envío a \glspl{api} de datos personales de voluntarios (voz/pantalla) & Media & Alto & Abierto \\
+    R14 & Retraso o escasez de sesiones humanas proporcionadas por el tutor & Media & Alto & Abierto \\
+    R15 & Coste temporal elevado o falta de coherencia en la anotación manual & Media & Medio & Abierto \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\section{Desarrollo asistido por IA y guardarraíles}
+\label{sec:met-ia}
+
+Durante el desarrollo se utilizan asistentes de \gls{ia} como apoyo para organización, programación, síntesis bibliográfica y redacción de borradores. El autor conserva todas las decisiones de diseño, la revisión de código, la interpretación de resultados y las conclusiones. Conforme al borrador de normativa de la \gls{udc}, cada intervención relevante se documenta en \texttt{gestion/uso-ia.md} y se resume en el Apéndice~\ref{chap:uso-ia}. Asimismo, se mantiene un catálogo selectivo de \emph{skills} y conectores por fase (\texttt{gestion/skills.md}) para asegurar calidad en bibliografía, validación de datos, \gls{bpmn}, pruebas e interfaz web.
+
+Dado que el repositorio es público, en el Sprint~1 se implantaron guardarraíles técnicos (\gls{adr}-012) para que las restricciones de seguridad no dependan únicamente de instrucciones textuales:
+
+\begin{itemize}
+  \item \textbf{Protección de rama en GitHub:} la rama \texttt{main} exige \emph{pull request}, solo admite fusión \emph{squash} e impide el borrado o el \emph{push} forzado.
+  \item \textbf{Hook local \texttt{githooks/pre-commit}:} bloquea commits que incluyan rutas sensibles (\texttt{gestion/privado/}, \texttt{herramientas/}, grabaciones de \texttt{banco/sesiones/}, PDF o texto completo de artículos, \texttt{.env}, ejecutables), claves o tokens y cadenas privadas configuradas en local (\texttt{user.email}, \texttt{guard.private}). Su comportamiento está cubierto por 16 pruebas automatizadas en \texttt{codigo/tests/test\_githooks.py}.
+  \item \textbf{Reglas del agente y token limitado:} permisos restringidos en \texttt{.claude/settings.json} y reglas equivalentes en \texttt{AGENTS.md} tras el relevo al agente principal en Antigravity (Gemini~4~Neon) el 15 de diciembre de 2026, impidiendo fusionar \emph{pull requests}, hacer \emph{push} a \texttt{main}, saltarse hooks o leer credenciales.
+\end{itemize}
+
+\section{Recursos y seguimiento de horas}
+\label{sec:met-recursos}
+
+Todo el desarrollo y las pruebas con modelos locales se ejecutan en un portátil personal Acer Nitro ANV15-52 (procesador Intel Core i7-13620H, 16\,GB de RAM y GPU NVIDIA RTX~5050 con 8\,GB de \gls{vram}) bajo Windows~11, con MiKTeX, Docker y entorno Python gestionado con \texttt{uv}. El presupuesto prioriza herramientas libres y modelos locales o planes gratuitos; hasta la fecha no se han registrado gastos de \glspl{api} comerciales en \texttt{gestion/presupuesto.md}.
+
+El registro de horas (\texttt{gestion/horas.csv}) se reconstruyó de forma aproximada al cierre del Sprint~1 a partir del historial de commits, \emph{pull requests} y bitácora: suma aproximadamente 16,5\,h en el Sprint~0 y 15,75\,h hasta el 15 de diciembre en el Sprint~1 (32,25\,h acumuladas antes de redactar este borrador). \emph{[El balance final de horas y costes se consolidará en la versión de entrega.]}

@@ -1,0 +1,58 @@
+\chapter{Banco de pruebas y fuentes de datos}
+\label{chap:banco-probas}
+
+\lettrine{E}{ste} capítulo documenta la fuente primaria de datos del proyecto —el cliente de captura SnapProcess—, el diseño del banco de pruebas principal basado en sesiones humanas reales (\gls{adr}-013), las convenciones de los diagramas \gls{bpmn} de referencia (\gls{adr}-008) y la simulación opcional empleada para desarrollar el \emph{pipeline}.
+
+\section{Análisis empírico de SnapProcess}
+\label{sec:banco-snapprocess}
+
+SnapProcess (versión~0.6.4, formato \texttt{session.json} versión~4) captura la actividad de escritorio del usuario y genera una carpeta o archivo comprimido con tres tipos de ficheros: el registro estructurado \texttt{session.json} (que engloba la información de \texttt{events.csv} y \texttt{clicks.jsonl}), las capturas de pantalla en formato \texttt{.webp} tomadas al hacer clic y, si se activa el micrófono, una única pista de voz \texttt{audio.m4a} (AAC; 44,1\,kHz mono en las pruebas realizadas). La grabación no incluye transcripción automática; únicamente registra las marcas de tiempo de inicio y fin (\texttt{Audio.Started} y \texttt{Audio.Ended}).
+
+Las pruebas sistemáticas de los Sprints~0 y~1 revelaron varias limitaciones técnicas relevantes para el diseño del \emph{pipeline}:
+
+\begin{itemize}
+  \item \textbf{Ausencia de texto tecleado:} el cliente no almacena los caracteres escritos, sino ráfagas \texttt{TypingBurst} con su intervalo temporal y el número de pulsaciones. Por tanto, los valores introducidos deben recuperarse parcialmente comparando capturas antes y después de escribir.
+  \item \textbf{Atajos no registrados:} en las pruebas del Sprint~0 se comprobó que el atajo \texttt{Ctrl+A} no aparece registrado en \texttt{session.json}, mientras que \texttt{Ctrl+C}, \texttt{Ctrl+V} y \texttt{Esc} sí se registran como eventos \texttt{Hotkey} y no hubo pérdidas de cola (\texttt{Dropped=0}).
+  \item \textbf{Controles de \gls{uia} ausentes o desfasados (riesgo R8):} al hacer clics seguidos en aplicaciones ofimáticas (LibreOffice Calc o Thunderbird) o en clics que cambian de pantalla en el navegador, SnapProcess registra con frecuencia el control de la pantalla siguiente o ningún control. En los 31 clics en Edge de las tres sesiones válidas de desarrollo, el control estaba desfasado (\texttt{stale}) en 17 casos (acertando el nombre solo en 3 enlaces fijos del menú) y faltaba en 2.
+  \item \textbf{Capturas tardías:} en algunos clics que provocan una transición inmediata (como abrir una aplicación desde la barra de tareas o pulsar un botón que cambia de estado), la captura ya muestra la pantalla posterior.
+  \item \textbf{Marca roja sobre el punto del clic (riesgo R10):} SnapProcess pinta en cada captura un anillo de unos 19\,px de radio y una cruz de $\pm 25$\,px en rojo puro (603 píxeles idénticos en cada clic), rodeados de un contorno blanco de 2--3\,px. Aunque sobre fondos claros resulta discreto, dicho contorno borra físicamente los trazos de las letras bajo el cursor y perjudica de forma severa al \gls{ocr}.
+  \item \textbf{Desfase y deriva de \texttt{Audio.Started} (\gls{adr}-002):} en la prueba con señal limpia mediante cable de audio virtual (VB-CABLE, relación señal/ruido de 73,9\,dB y 5/5 frases localizadas con correlación entre 0,84 y 0,98), la pista duró 79,95\,s frente a 80,88\,s entre \texttt{Audio.Started} y \texttt{Audio.Ended} (0,93\,s de diferencia). El ajuste lineal sobre las cinco frases arrojó un desfase inicial de $-0{,}431$\,s y una deriva de $-4{,}14$\,ms por segundo de grabación (residuos $\le 50$\,ms). Al tratarse de una única medición, será necesario confirmarlo sobre sesiones humanas.
+  \item \textbf{Entrada simulada:} fuera de Windows Sandbox, SnapProcess registra los clics simulados con \texttt{InputInjected=true} (salvo la rueda, siempre en \texttt{false}) y descarta el teclado simulado. Dentro del Sandbox, la entrada llega con \texttt{InputInjected=false} y las ráfagas de teclado sí se registran (aunque miden entre 0,27 y 0,33\,s menos que el tiempo real de escritura, coherente con medir de primera a última pulsación).
+\end{itemize}
+
+\section{Banco principal: sesiones humanas reales (\gls{adr}-013)}
+\label{sec:banco-humano}
+
+Tras la respuesta de la Comisión Xestora de TFGs del \gls{gced} y la reunión del 13 de diciembre de 2026 con la dirección del trabajo, se estableció que el banco de evaluación principal estará formado por sesiones humanas reales (\gls{adr}-013), en lugar de sesiones generadas por un agente:
+
+\begin{itemize}
+  \item \textbf{Tamaño y diseño:} entre 4 y 5 procesos de oficina basados en procesos reales, cada uno con entre 2 y 4 \glspl{variante}, \glspl{decision-negocio} y \glspl{friccion} conocidas, y con su diagrama \gls{bpmn} de referencia. El objetivo es reunir entre 20 y 40 \glspl{sesion}.
+  \item \textbf{Grabación y voz:} voluntarios siguen paso a paso el guion o lista de comprobación de cada proceso grabando con SnapProcess y comentando en voz alta lo que hacen. El cliente únicamente captura; las sesiones serán proporcionadas por el tutor. Al incluir todas ellas la pista de voz real, las estrategias «solo eventos» y «eventos e imagen» podrán compararse sobre las mismas sesiones eliminando las modalidades correspondientes.
+  \item \textbf{Protocolo de verificación:} cada sesión recibida se comprueba según tres criterios: (1) el resultado final del proceso es el esperado; (2) la grabación está completa, sin cortes ni fallos de captura; y (3) cubre la variante planificada. Si se produce un error, la sesión se descarta y se repite; si el usuario se desvía del guion de forma válida, la desviación se anota como \gls{friccion} o como \gls{variante} real.
+  \item \textbf{Etiquetado de referencia (\emph{ground truth}):} cada sesión se anotará de forma manual asistida siguiendo una guía común, apoyándose en el guion, las capturas, los eventos y la transcripción. Contendrá su diagrama \gls{bpmn} de referencia y los intervalos temporales de cada \gls{caso}, \gls{actividad}, decisión o \gls{variante}, \gls{friccion} y bloque de ruido. La definición concreta de la guía, la herramienta y el formato (\emph{issue} \#45) queda pospuesta hasta recibir los guiones y las primeras sesiones reales para evitar decisiones prematuras.
+  \item \textbf{Privacidad y datos personales (riesgo R13):} las sesiones humanas contienen la voz y la pantalla de voluntarios. Se exige consentimiento informado, permanecen fuera de Git (protegidas por \texttt{.gitignore} y por \texttt{githooks/pre-commit}) y no se enviarán a modelos externos por \gls{api} sin autorización expresa del autor conforme a la normativa de la \gls{udc}.
+\end{itemize}
+
+\section{Convenciones de los diagramas BPMN de referencia (\gls{adr}-008)}
+\label{sec:banco-bpmn}
+
+Para que cada diagrama de referencia resulte legible por una persona en un modelador estándar y al mismo tiempo verificable de forma automática por el banco, se fijaron cuatro convenciones (\gls{adr}-008):
+
+\begin{enumerate}
+  \item \textbf{Granularidad de \glspl{actividad}:} actividades de negocio (entre 6 y 10 por proceso, formuladas como verbo más objeto), evitando descender a pasos de pantalla individuales.
+  \item \textbf{Estructura del diagrama:} un único \emph{pool} sin \emph{lanes}, con un evento de inicio, un evento de fin y compuertas exclusivas. La aplicación asociada a cada tarea se almacena en el atributo propio \texttt{s2b:app} (espacio de nombres \texttt{urn:snap2bpmn:bpmn}).
+  \item \textbf{Condiciones evaluables:} cada compuerta de bifurcación incluye una pregunta, una rama por defecto y condiciones en sus restantes salidas escritas en un subconjunto común a \gls{feel} y Python, lo que permite evaluar automáticamente el camino de cada caso a partir de sus datos.
+  \item \textbf{Fricciones tipificadas:} cada \gls{friccion} prevista se refleja como anotación textual en el diagrama \texttt{.bpmn} y se estructura en un fichero complementario \texttt{referencia.json} (\texttt{snap2bpmn-reference/1}) con los cinco tipos definidos en el glosario: \texttt{wait}, \texttt{search}, \texttt{copy}, \texttt{back\_and\_forth} y \texttt{rework}.
+\end{enumerate}
+
+\section{Simulación opcional para desarrollo}
+\label{sec:banco-simulacion}
+
+Antes de adoptar \gls{adr}-013, se construyó un entorno de simulación determinista para probar SnapProcess y desarrollar las primeras fases del \emph{pipeline} sin depender de datos externos: un reproductor basado en tiempos del modelo \gls{klm} ejecutado dentro de Windows Sandbox (\gls{adr}-001), audio sintético mediante VB-CABLE (\gls{adr}-002), perfiles preinstalados de LibreOffice Calc y Thunderbird (\gls{adr}-003) y un mini-\gls{erp} web estático (\gls{adr}-006).
+
+Se definieron tres procesos provisionales (\gls{adr}-005) —P1 (facturas), P2 (pedidos) y P4 (reclamaciones)— con cuatro variantes cada uno y sus respectivos diagramas \gls{bpmn} de referencia validados con \texttt{bpmn-cli} (sin errores ni avisos en modo estricto). El manifiesto local (\texttt{banco/sesiones/manifiesto.csv}) registra 14 grabaciones de origen \texttt{agente} (60\,MB comprimidas en ZIP), entre las que figuran 4 sesiones completas de los procesos del mini-\gls{erp} (P1~v3, P2~v3 grabada dos veces y P4~v2). Estas sesiones sirven exclusivamente para desarrollo y pruebas internas; \textbf{no forman parte de la evaluación principal del TFG}.
+
+\section{Procesos reales y reparto del banco}
+\label{sec:banco-pendiente}
+
+\emph{[Sección pendiente de redacción una vez se reciban los guiones de los procesos reales (\#44) y las sesiones humanas verificadas del tutor (\#43), y se defina la partición entre desarrollo y evaluación por voluntario o por caso (\#46).]}

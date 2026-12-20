@@ -14,8 +14,13 @@ Formato:
 ---
 
 ## 2026-12-20
-- **Hecho:** PR #49 fusionada. Revisión selectiva de las skills y conectores del proyecto anterior del estudiante: se documenta el catálogo activo y el mapa de uso por fase en `gestion/skills.md`, enlazado desde `AGENTS.md` y `gestion/README.md`.
-- **Siguiente:** arrancar `#6` (adaptar la plantilla y primer borrador de la memoria) y cerrar el Sprint 1 con la release `v0.1` (fecha prevista de cierre: 20-12).
+- **Hecho:** PR #49 y PR #50 fusionadas. Revisión selectiva de las skills y conectores del proyecto anterior del estudiante: se documenta el catálogo activo y el mapa de uso por fase en `gestion/skills.md`, enlazado desde `AGENTS.md` y `gestion/README.md`. Instalado el plugin **Deep Review** y añadido al catálogo.
+- **Hecho (#6):** plantilla de la memoria adaptada y primer borrador compilable listo (`memoria/6-plantilla-borrador`):
+  - eliminados los ejemplos de la plantilla FIC (`demo.tex`, `taboa-longa.tex`, `introducion.tex`, `conclusions.tex`, `adicional.tex`, `bibliografia.bib`);
+  - conectada la fuente única `investigacion/bibliografia/referencias.bib` vía `BIBINPUTS` en `memoria/.latexmkrc` (y corregido el entrecomillado de `makeglossaries` para Windows);
+  - redactados resumen (ES/EN), palabras clave, acrónimos, glosario de `concepto-general.md`, 7 capítulos y el anexo de declaración de uso de IA con cifras verificadas de `banco/resultados/` y las 18 citas de las fichas;
+  - compilado en local con `latexmk -xelatex`: 43 páginas totales (36 numeradas desde el Cap. 1), 0 citas rotas, 0 referencias indefinidas.
+- **Siguiente:** tras revisar y fusionar la PR de `#6`, cerrar el milestone `Sprint 1` y publicar la release `v0.1` con `memoria/memoria_tfg.pdf`.
 - **Bloqueos:** aprobación del anteproyecto revisado por la Comisión; guiones (#44) y sesiones humanas (#43) del tutor.
 
 ## 2026-12-15
