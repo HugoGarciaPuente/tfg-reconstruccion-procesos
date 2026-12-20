@@ -20,7 +20,8 @@ Formato:
   - conectada la fuente única `investigacion/bibliografia/referencias.bib` vía `BIBINPUTS` en `memoria/.latexmkrc` (y corregido el entrecomillado de `makeglossaries` para Windows);
   - redactados resumen (ES/EN), palabras clave, acrónimos, glosario de `concepto-general.md`, 7 capítulos y el anexo de declaración de uso de IA con cifras verificadas de `banco/resultados/` y las 18 citas de las fichas;
   - compilado en local con `latexmk -xelatex`: 43 páginas totales (36 numeradas desde el Cap. 1), 0 citas rotas, 0 referencias indefinidas.
-- **Siguiente:** tras revisar y fusionar la PR de `#6`, cerrar el milestone `Sprint 1` y publicar la release `v0.1` con `memoria/memoria_tfg.pdf`.
+- **Hecho (cierre del Sprint 1):** PR #51 fusionada (`#6` en «Hecho»); milestone **Sprint 1** cerrado (10 cerradas, 0 abiertas) y release **`v0.1`** publicada con `memoria/memoria_tfg.pdf`. Abierta PR de cierre con `gestion/sprints/sprint-01.md` cerrado y la propuesta cautelosa de `gestion/sprints/sprint-02.md`.
+- **Siguiente:** revisar y fusionar la PR de cierre del Sprint 1; arrancar el Sprint 2 con el bloque seguro (revisión del borrador con Deep Review, estado del arte y diseño teórico de métricas) y pedir calendario de guiones y sesiones al tutor (R14).
 - **Bloqueos:** aprobación del anteproyecto revisado por la Comisión; guiones (#44) y sesiones humanas (#43) del tutor.
 
 ## 2026-12-15
