@@ -21,3 +21,4 @@ fecha,horas,issue,sprint,actividad,descripcion
 2026-12-14,1.0,#41,1,gestion,Documentación del cambio a sesiones humanas ADR-013 actualización de riesgos y Sprint 1 (PR #42; aprox.)
 2026-12-14,1.5,#45,1,desarrollo,Exploración de guía y herramienta de anotación (PR #47 cerrada sin fusionar por cautela; aprox.)
 2026-12-15,1.5,,1,gestion,Relevo de agente a Antigravity reversión PR #47 coherencia documental búsqueda de skills y planificación del cierre del Sprint 1 (PR #48; aprox.)
+2026-12-20,4.0,#6,1,memoria,Catálogo de skills (#50) adaptación de la plantilla y primer borrador de la memoria (#6 PR #51) cierre del Sprint 1 y release v0.1
