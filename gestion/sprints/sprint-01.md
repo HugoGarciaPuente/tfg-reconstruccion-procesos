@@ -26,7 +26,7 @@ Sin estimación previa; las horas reales (aproximadas a partir del historial de 
 | #36 Integrar `vlm-4b` en la fase 3 | Cerrada (PR #37) |
 | #38 Guardarraíles para el agente | Cerrada (PR #39) |
 | #41 Banco de pruebas con sesiones humanas de voluntarios (ADR-013) | Cerrada (PR #42) |
-| #6 Adaptar la plantilla de la memoria y primer borrador (traída del Sprint 2 el 15-12) | PR abierta (lista para cierre y release `v0.1`) |
+| #6 Adaptar la plantilla de la memoria y primer borrador (traída del Sprint 2 el 15-12) | Cerrada (PR #51) |
 
 Abiertas a raíz de #31 y llevadas al Sprint 2: #32 (sustituida después por #46) y #33 (valores tecleados en tablas).
 
@@ -39,7 +39,9 @@ La Comisión de TFG pidió aclarar el anteproyecto: tamaño del banco, voz, veri
 - El 15-12 se decide avanzar con cautela hasta recibir respuesta de la Comisión y del tutor: se cierra sin fusionar la PR #47 (adelanto de #45), se mueve #45 al Sprint 3 (hasta ver sesiones reales) y se incorpora #6 para cerrar el Sprint 1 con un primer borrador de la memoria y la release `v0.1`.
 - El reproductor, el mini-ERP y la voz sintética quedan como simulación opcional.
 
-## Revisión (en preparación; cierre previsto el 20-12)
+## Revisión
+
+Cerrado el 2026-12-20. **Release:** `v0.1` (con `memoria_tfg.pdf`, 43 páginas totales).
 
 | Issue | Resultado | Evidencia |
 | --- | --- | --- |
@@ -52,13 +54,15 @@ La Comisión de TFG pidió aclarar el anteproyecto: tamaño del banco, voz, veri
 | #36 Integrar `vlm-4b` en fase 3 | Hecho. Formato `snap2bpmn-interpretation/2` con tablas y objetos por forma | PR #37; ADR-011; `banco/resultados/2026-12-08-fase3-vlm4b/` |
 | #38 Guardarraíles para el agente | Hecho. Hook `pre-commit`, reglas de permisos y pruebas; ampliado en relevo a Antigravity | PR #39, #40, #48; ADR-012 |
 | #41 Sesiones humanas (ADR-013) | Hecho. Nuevo enfoque documentado y anteproyecto revisado | PR #42; ADR-013; `Anteproyecto/anteproyecto.md` |
-| #6 Plantilla y borrador de memoria | Hecho (PR abierta). Plantilla FIC adaptada, `referencias.bib` conectado, 7 capítulos + anexo de IA, 43 págs. totales compiladas en local | PR `#6` (`memoria/6-plantilla-borrador`) |
+| #6 Plantilla y borrador de memoria | Hecho. Plantilla FIC adaptada, `referencias.bib` conectado, 7 capítulos + anexo de IA (43 págs. totales) | PR #51; release `v0.1` |
 | #45 Guía y herramienta de anotación | Iniciada (PR #47) y revertida por cautela; aplazada al Sprint 3 hasta recibir sesiones reales | PR #47 (cerrada sin fusionar) |
 
 - **Horas:** reconstruidas aproximadamente desde el historial git y PRs en `gestion/horas.csv` (pendientes de ajuste fino por el estudiante).
-- **Comisión y tutores:** reunión del 13-12 con el tutor y envío del anteproyecto revisado; a 15-12 sigue pendiente la aprobación de la Comisión y el calendario de guiones/sesiones del tutor.
+- **Comisión y tutores:** reunión del 13-12 con el tutor y envío del anteproyecto revisado; a 20-12 sigue pendiente la aprobación de la Comisión y el calendario de guiones/sesiones del tutor.
 
-## Retrospectiva (borrador para el cierre)
+## Retrospectiva
+
+_El estudiante ajusta o completa estos puntos si lo desea en la PR de cierre._
 
 - **Bien:**
   - Pipeline sólido en fases 1–3, con decisiones basadas en experimentos medidos (`vlm-4b`, lectores, línea temporal) y pruebas automatizadas.
