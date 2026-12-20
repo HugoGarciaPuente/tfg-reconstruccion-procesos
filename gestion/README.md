@@ -15,6 +15,7 @@ Planificación y seguimiento del TFG con una adaptación de Scrum a un único de
 | Riesgos | `riesgos.md` |
 | Costes | `presupuesto.md` |
 | Uso de IA (normativa UDC, Anexo II) | `uso-ia.md` |
+| Skills y conectores útiles | `skills.md` |
 
 **Definition of Done** de cada issue: la PR está revisada y fusionada, los tests pasan y la memoria compila en local, la memoria recoge el cambio si procede y el uso de IA está registrado.
 
