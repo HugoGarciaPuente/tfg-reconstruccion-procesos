@@ -12,7 +12,7 @@ Estructura del paquete (los módulos sin crear aún van en cursiva):
 | `interpretation/` | Fase 3 · Interpretación de las capturas con `vlm-4b` (ADR-009, ADR-011): pantalla, elemento pulsado, campos, tablas, objetos de negocio y lo tecleado. Uso: `uv run python -m snap2bpmn.interpretation <sesión> -o interpretacion.json`. La voz aún no se interpreta |
 | _`reconstruction/`_ | Fase 4 · Reconstrucción (actividades, casos, variantes, decisiones, fricciones → BPMN) |
 | _`strategies/`_ | Combinaciones intercambiables de entrada y modelo |
-| `bench/` | Banco de pruebas: casos (`cases`), trazas del reproductor (`traces`), BPMN de referencia (`reference`), evaluación de los lectores (`reading`) y de la fase 3 (`interpretation`). Los casos, las trazas y las evaluaciones actuales usan la referencia del reproductor (simulación); con las sesiones humanas (ADR-013) la referencia saldrá de la anotación manual |
+| `bench/` | Banco de pruebas: verificación automática de sesiones (`verify`, #43), casos (`cases`), trazas del reproductor (`traces`), BPMN de referencia (`reference`), evaluación de los lectores (`reading`) y de la fase 3 (`interpretation`). Los casos, las trazas y las evaluaciones actuales usan la referencia del reproductor (simulación); con las sesiones humanas (ADR-013) la referencia saldrá de la anotación manual |
 | _`viewer/`_ | Fase 5 · Visor navegable |
 
 Los módulos se crean a medida que se necesitan.
@@ -47,6 +47,7 @@ uv run python -m snap2bpmn.bench.traces   # vuelve a generar las trazas de banco
 Evaluaciones del banco (necesitan Ollama con `qwen3-vl:4b-instruct`; las cifras quedan en `resultados.json` de la carpeta de salida):
 
 ```powershell
+uv run python -m snap2bpmn.bench.verify ..\banco\sesiones\<lote>                                   # verificación de calidad (#43)
 uv run python -m snap2bpmn.bench.reading --reader vlm-4b -o ..\banco\resultados\<fecha>-lectores   # lectores de ADR-010
 uv run python -m snap2bpmn.bench.interpretation -o ..\banco\resultados\<fecha>-fase3               # fase 3 completa
 ```

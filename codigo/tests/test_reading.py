@@ -19,6 +19,7 @@ from snap2bpmn.reading import (
     VlmReader,
     crop_box,
     make_reader,
+    screenshot_point,
     similarity,
     windows_ocr,
 )
@@ -36,6 +37,18 @@ def test_crop_is_centred_and_stays_inside() -> None:
     assert crop_box((1920, 980), (10, 970)) == (0, 620, 640, 980)
     assert crop_box((1920, 980), (1915, 5)) == (1280, 0, 1920, 360)
     assert crop_box((300, 200), (150, 100)) == (0, 0, 300, 200)
+
+
+def test_screenshot_point_maps_multimonitor_and_rescaled_captures() -> None:
+    screens = [[-1920, 0, 1920, 1080], [0, 0, 1920, 1080]]
+    # Secondary monitor on the left, rescaled 1920x1080 -> 1600x900
+    assert screenshot_point((-960, 540), (1600, 900), screens) == pytest.approx((800.0, 450.0))
+    # Primary monitor on the right, rescaled 1920x1080 -> 1600x900
+    assert screenshot_point((192, 108), (1600, 900), screens) == pytest.approx((160.0, 90.0))
+    # Same resolution single screen stays unchanged
+    assert screenshot_point((500, 300), (1920, 1080), [[0, 0, 1920, 1080]]) == (500.0, 300.0)
+    # Without display info, coordinates pass through
+    assert screenshot_point((500, 300), (1600, 900), []) == (500.0, 300.0)
 
 
 def test_similarity_is_one_minus_normalised_edit_distance() -> None:

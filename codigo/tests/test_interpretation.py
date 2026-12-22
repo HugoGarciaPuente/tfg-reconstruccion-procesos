@@ -197,6 +197,39 @@ def test_clicks_are_handed_to_the_reader_scoring() -> None:
     }
 
 
+def test_objects_of_extracts_consistent_anonymized_entity_tokens() -> None:
+    reading = {
+        "screen": "Ficha [CLIENTE_007] - [EXP_NUM]",
+        "target": {"text": "Abrir [CASE_012]"},
+        "fields": [{"label": "Correo", "value": "[EMAIL_REDACTADO]"}],
+        "tables": [],
+    }
+    assert objects_of(reading) == [
+        {"type": "entity", "id": "[CLIENTE_007]"},
+        {"type": "entity", "id": "[CASE_012]"},
+    ]
+
+
+def test_interpret_projects_multimonitor_coordinates_before_reading() -> None:
+    reader = FakeReader()
+    tl = {
+        "format": "snap2bpmn-timeline/1",
+        "session": {"id": "s1", "name": "multi", "screens": [[-400, 0, 400, 200], [0, 0, 400, 200]]},
+        "events": [
+            {
+                "seq": 1,
+                "kind": "click",
+                "position": [-200, 100],
+                "noise": None,
+                "sensitive": False,
+                "evidence": {"screenshot": "s1.png"},
+            }
+        ],
+    }
+    interpret(FakeSession(), tl, reader=reader)  # FakeSession image is 200x100
+    assert reader.points == [(100.0, 50.0)]
+
+
 # ---------------------------------------------------------------- recorded sessions
 
 

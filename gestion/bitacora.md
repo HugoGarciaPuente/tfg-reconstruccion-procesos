@@ -13,6 +13,16 @@ Formato:
 
 ---
 
+## 2026-12-22
+- **Hecho (recepción y auditoría local del primer lote real · #43):**
+  - Primer lote real anonimizado del tutor (28 sesiones, 5 operadoras, 13.695 eventos, 839 capturas clave, 0 eventos perdidos, sin pista de voz) movido dentro de `banco/sesiones/` para quedar blindado por `.gitignore` y `githooks/pre-commit`. Ningún contenido confidencial entra en git ni sale a APIs externas (R13).
+  - Detectado y resuelto el desfase de coordenadas en capturas multi-monitor reescaladas: con `screenshot_point` (proyección desde `System.Displays` al tamaño real de cada imagen), pasan de 444/839 clics fuera de rango a 839/839 dentro de la imagen (mediana de 0,92 px respecto a la marca roja del clic en 789/839 capturas).
+  - Adaptaciones de código en rama `feat/43-verificacion-multimonitor`: `pauses` y dos nuevos códigos de error UIA (`uia_unavailable`, `uia_process_error`) en `snap2bpmn.preparation`; proyección `screenshot_point` en `reading` e `interpretation`; reconocimiento de tokens anonimizados consistentes (`[ENTIDAD_NNN]`) en `objects_of`; y nuevo verificador automático de calidad `snap2bpmn.bench.verify` (#43) siguiendo `data-quality-frameworks` (229 pruebas en verde, `ruff` limpio).
+  - Verificación automática sobre las 28 sesiones en local: 20 ok, 8 avisos (7 sin `recorder_stop`, 1 con 100 % controles `missing`), 0 errores.
+  - Piloto 100 % local con `vlm-4b` en una sesión corta (20 capturas, GPU RTX 5050): 18/20 lecturas válidas (mediana 9,8 s en caliente) y 2 errores por desbordamiento de `max_tokens = 2.048` en bandejas densas de correo — hallazgo útil para ajustar el prompt/límite de tablas en Fase 3 antes de procesar el lote completo.
+- **Siguiente:** consultar al tutor sobre (1) disponibilidad de voz en futuros lotes, (2) documentación/validación de procesos de referencia (#44) y (3) nivel de abstracción publicable en la memoria; revisar y fusionar la PR de este avance de #43.
+- **Bloqueos:** aprobación formal del anteproyecto por la Comisión; confirmación del tutor sobre voz, procesos de referencia (#44) y confidencialidad en la memoria.
+
 ## 2026-12-20
 - **Hecho:** PR #49 y PR #50 fusionadas. Revisión selectiva de las skills y conectores del proyecto anterior del estudiante: se documenta el catálogo activo y el mapa de uso por fase en `gestion/skills.md`, enlazado desde `AGENTS.md` y `gestion/README.md`. Instalado el plugin **Deep Review** y añadido al catálogo.
 - **Hecho (#6):** plantilla de la memoria adaptada y primer borrador compilable listo (`memoria/6-plantilla-borrador`):
