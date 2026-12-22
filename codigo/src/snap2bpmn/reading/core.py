@@ -62,6 +62,29 @@ class Reader(Protocol):
         ...
 
 
+def screenshot_point(
+    point: tuple[float, float],
+    image_size: tuple[int, int],
+    screens: list[list[int]] | None = None,
+) -> tuple[float, float]:
+    """Map desktop click coordinates onto a screenshot cropped to one display and possibly rescaled.
+
+    When ``screens`` (each ``[x, y, width, height]`` in virtual desktop pixels) is provided, the
+    display containing ``point`` (or the nearest display if on a border) is used to turn global
+    coordinates—including negative coordinates on secondary monitors—into image pixels.
+    """
+    x, y = float(point[0]), float(point[1])
+    w, h = image_size
+    valid = [s for s in (screens or []) if len(s) == 4 and s[2] > 0 and s[3] > 0]
+    if not valid or w <= 0 or h <= 0:
+        return (x, y)
+    display = next((s for s in valid if s[0] <= x < s[0] + s[2] and s[1] <= y < s[1] + s[3]), None)
+    if display is None:
+        display = min(valid, key=lambda s: (x - (s[0] + s[2] / 2)) ** 2 + (y - (s[1] + s[3] / 2)) ** 2)
+    sx, sy, sw, sh = display
+    return ((x - sx) * w / sw, (y - sy) * h / sh)
+
+
 def crop_box(size: tuple[int, int], point: tuple[float, float], crop: tuple[int, int] = CROP) -> tuple[int, ...]:
     """Box of ``crop`` pixels centred on ``point``, moved inside the image when it reaches a border."""
     (w, h), (cw, ch) = size, (min(crop[0], size[0]), min(crop[1], size[1]))
@@ -114,14 +137,16 @@ def read_session(session: Session, timeline: dict[str, Any], reader: Reader) -> 
 
     The timeline is only used to find each click's screenshot and point: the reader gets nothing else.
     """
+    screens = (timeline.get("session") or {}).get("screens") or []
     readings, totals = [], {"screenshots": 0, "errors": 0, "seconds": 0.0, "prompt_tokens": 0, "output_tokens": 0}
     for e in timeline["events"]:
         shot = (e.get("evidence") or {}).get("screenshot")
         if e["kind"] not in ("click", "double_click", "right_click") or not shot or not e.get("position"):
             continue
         image = Image.open(io.BytesIO(session.read_file(shot)))
+        pt = screenshot_point(tuple(e["position"]), image.size, screens)
         start = time.perf_counter()
-        reading = reader.read(image, tuple(e["position"]))
+        reading = reader.read(image, pt)
         seconds = round(time.perf_counter() - start, 3)
         data, redactions = masked(reading)
         readings.append(

@@ -1,6 +1,14 @@
 """Screen readers compared on their own, without the timeline (ADR-010, issue #31)."""
 
-from snap2bpmn.reading.core import FORMAT, Reader, ScreenReading, crop_box, read_session, similarity
+from snap2bpmn.reading.core import (
+    FORMAT,
+    Reader,
+    ScreenReading,
+    crop_box,
+    read_session,
+    screenshot_point,
+    similarity,
+)
 from snap2bpmn.reading.ocr import OcrEngine, OcrReader
 from snap2bpmn.reading.vlm import AnchoredReader, VlmReader
 
@@ -40,5 +48,6 @@ __all__ = [
     "crop_box",
     "make_reader",
     "read_session",
+    "screenshot_point",
     "similarity",
 ]

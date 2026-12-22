@@ -45,7 +45,10 @@ KEY_NAMES = {"esc": "escape"}
 CLIENT_ERRORS = {
     "UI Automation: consulta anterior ocupada": "uia_busy",
     "UI Automation: tiempo límite": "uia_timeout",
+    "UI Automation: elemento no disponible": "uia_unavailable",
+    "UI Automation: An error occurred trying to start process": "uia_process_error",
 }
+PAUSE_REASONS = {"Privada": "private"}
 
 RECORDER_PROCESS = "SnapProcess"
 TASKBAR_CLASS = "Shell_TrayWnd"
@@ -239,6 +242,26 @@ def link_audio(events: list[dict[str, Any]], session: Session, started: datetime
     return {"file": audio["File"], "t": offset, "length": length, "alignment": "none"}
 
 
+def _pauses(data: dict[str, Any], started: datetime) -> list[dict[str, Any]]:
+    """Explicit recording pauses recorded by SnapProcess, in seconds from session start."""
+    pauses = []
+    for raw in data.get("Pauses") or []:
+        p_start, p_end = raw.get("Started"), raw.get("Ended")
+        if not p_start or not p_end:
+            continue
+        t0, t1 = _time(p_start), _time(p_end)
+        reason = raw.get("Reason")
+        pauses.append(
+            {
+                "start": _seconds(started, t0),
+                "end": _seconds(started, t1),
+                "duration": _seconds(t0, t1),
+                "reason": PAUSE_REASONS.get(reason, "other") if reason else None,
+            }
+        )
+    return pauses
+
+
 def build_timeline(session: Session) -> dict[str, Any]:
     """The session's timeline (``snap2bpmn-timeline/1``)."""
     started = _time(session.data["Started"])
@@ -260,6 +283,7 @@ def build_timeline(session: Session) -> dict[str, Any]:
             "duration": _seconds(started, session.ended),
             "dropped": session.dropped,
             "screens": [[b["X"], b["Y"], b["Width"], b["Height"]] for b in screens if b],
+            "pauses": _pauses(session.data, started),
             "audio": audio,
         },
         "events": events,

@@ -27,7 +27,7 @@ from PIL import Image
 
 from snap2bpmn.ingest import Session
 from snap2bpmn.reading import make_reader
-from snap2bpmn.reading.core import TARGET_KINDS, Reader, ScreenReading, masked, norm
+from snap2bpmn.reading.core import TARGET_KINDS, Reader, ScreenReading, masked, norm, screenshot_point
 
 FORMAT = "snap2bpmn-interpretation/2"
 READER = "vlm-4b"  # the reader chosen in ADR-010
@@ -37,6 +37,7 @@ OBJECT_PATTERNS = [
     ("email", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")),
     ("amount", re.compile(r"(?<![\w,.])\d{1,3}(?:\.\d{3})*,\d{2}\s?€")),
     ("id", re.compile(r"\b[A-Z]{1,5}-\d{2,4}(?:-\d{2,6})?\b")),
+    ("entity", re.compile(r"\[[A-Z]+_\d+\]")),
 ]
 
 __all__ = ["TARGET_KINDS", "norm"]  # re-exported for the phases that follow
@@ -121,13 +122,15 @@ def interpret(session: Session, timeline: dict[str, Any], reader: Reader | None 
     annotations: list[dict[str, Any]] = []
     total = 0.0
     tokens = {"prompt_tokens": 0, "output_tokens": 0}
+    screens = (timeline.get("session") or {}).get("screens") or []
     for e in timeline["events"]:
         shot = e["evidence"].get("screenshot")
         if e["kind"] != "click" or not shot or not e.get("position"):
             continue
         image = Image.open(io.BytesIO(session.read_file(shot)))
+        pt = screenshot_point(tuple(e["position"]), image.size, screens)
         start = time.perf_counter()
-        reading = reader.read(image, tuple(e["position"]))
+        reading = reader.read(image, pt)
         seconds = time.perf_counter() - start
         total += seconds
         data, redactions = masked(reading)

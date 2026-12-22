@@ -287,3 +287,30 @@ def test_read_rejects_other_formats(tmp_path: Path) -> None:
     (tmp_path / "x.json").write_text('{"format": "otro/1"}', encoding="utf-8")
     with pytest.raises(ValueError):
         read_timeline(tmp_path / "x.json")
+
+
+def test_pauses_and_additional_uia_errors_are_mapped(tmp_path: Path) -> None:
+    s = session(
+        [
+            step(
+                1,
+                1,
+                Errors=[
+                    "UI Automation: elemento no disponible.",
+                    "UI Automation: An error occurred trying to start process 'x'.",
+                ],
+            )
+        ],
+        tmp_path,
+    )
+    s.data["Pauses"] = [
+        {
+            "Reason": "Privada",
+            "Detail": None,
+            "Started": "2026-12-07T10:00:10.0000000+01:00",
+            "Ended": "2026-12-07T10:00:25.5000000+01:00",
+        }
+    ]
+    timeline = build_timeline(s)
+    assert timeline["session"]["pauses"] == [{"start": 10.0, "end": 25.5, "duration": 15.5, "reason": "private"}]
+    assert timeline["events"][0]["client_errors"] == ["uia_unavailable", "uia_process_error"]
