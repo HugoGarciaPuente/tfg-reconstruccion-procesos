@@ -341,8 +341,23 @@ def video_memory(model: str, url: str = "http://localhost:11434") -> dict[str, i
             loaded = json.load(r)["models"]
     except OSError:
         return None
-    m = next((m for m in loaded if m["name"] == model), None)
+    names = {model, f"{model}:latest"} if ":" not in model else {model}
+    m = next((m for m in loaded if m["name"] in names), None)
     return {"size": m["size"], "size_vram": m["size_vram"]} if m else None
+
+
+def unload_model(model: str, url: str = "http://localhost:11434") -> None:
+    """Release ``model`` from Ollama memory so the next reader gets a clean GPU."""
+    req = urllib.request.Request(
+        f"{url}/api/generate",
+        json.dumps({"model": model, "keep_alive": 0}).encode(),
+        {"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15):
+            pass
+    except OSError:
+        pass
 
 
 def run(name: str, out: Path, rescore: bool = False) -> dict[str, Any]:
@@ -370,6 +385,8 @@ def run(name: str, out: Path, rescore: bool = False) -> dict[str, Any]:
     result = {"reader": described, "summary": summarize(sessions), "sessions": sessions}
     if "model" in described:
         result["summary"]["cost"]["video_memory"] = memory if rescore else video_memory(described["model"])
+        if not rescore:
+            unload_model(described["model"])
     (out / f"resultados-{name}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
     )

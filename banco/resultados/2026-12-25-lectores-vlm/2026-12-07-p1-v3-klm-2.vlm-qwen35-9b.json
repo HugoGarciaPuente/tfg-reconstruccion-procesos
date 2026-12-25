@@ -1,0 +1,987 @@
+{
+ "format": "snap2bpmn-reading/1",
+ "session": "88dde950291f4e3786b90dc11820f246",
+ "reader": {
+  "name": "vlm-qwen35-9b",
+  "model": "qwen3.5:9b",
+  "image_width": 1280,
+  "crop": [
+   640,
+   360
+  ],
+  "temperature": 0,
+  "context": 8192,
+  "max_answer": 2048
+ },
+ "readings": [
+  {
+   "seq": 1,
+   "position": [
+    1154,
+    949
+   ],
+   "seconds": 24.141,
+   "redactions": [],
+   "screen": "Configuración de Mozilla Thunderbird",
+   "target": {
+    "text": "",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Buscar...",
+     "value": ""
+    },
+    {
+     "label": "Nuevo mens...",
+     "value": ""
+    },
+    {
+     "label": "Carpeta local",
+     "value": "Carpeta local"
+    },
+    {
+     "label": "Leer mensajes",
+     "value": ""
+    },
+    {
+     "label": "Buscar mensajes",
+     "value": ""
+    },
+    {
+     "label": "Administrar filtros de mensajes",
+     "value": ""
+    },
+    {
+     "label": "Correo",
+     "value": ""
+    },
+    {
+     "label": "Libreta de direcciones",
+     "value": ""
+    },
+    {
+     "label": "Calendario",
+     "value": ""
+    },
+    {
+     "label": "Chat",
+     "value": ""
+    },
+    {
+     "label": "Filelink",
+     "value": ""
+    },
+    {
+     "label": "Canales",
+     "value": ""
+    },
+    {
+     "label": "Grupos de noticias",
+     "value": ""
+    },
+    {
+     "label": "Importar",
+     "value": ""
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 364
+   },
+   "error": null
+  },
+  {
+   "seq": 2,
+   "position": [
+    73,
+    137
+   ],
+   "seconds": 13.265,
+   "redactions": [],
+   "screen": "Thunderbird - Carpetas locales",
+   "target": {
+    "text": "Carpetas locales",
+    "kind": "menu"
+   },
+   "fields": [
+    {
+     "label": "Nuevo mens...",
+     "value": ""
+    },
+    {
+     "label": "Leer mensajes",
+     "value": ""
+    },
+    {
+     "label": "Buscar mensajes",
+     "value": ""
+    },
+    {
+     "label": "Administrar filtros de mensajes",
+     "value": ""
+    },
+    {
+     "label": "Correo",
+     "value": ""
+    },
+    {
+     "label": "Libreta de direcciones",
+     "value": ""
+    },
+    {
+     "label": "Calendario",
+     "value": ""
+    },
+    {
+     "label": "Chat",
+     "value": ""
+    },
+    {
+     "label": "Filelink",
+     "value": ""
+    },
+    {
+     "label": "Canales",
+     "value": ""
+    },
+    {
+     "label": "Grupos de noticias",
+     "value": ""
+    },
+    {
+     "label": "Importar",
+     "value": ""
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 320
+   },
+   "error": null
+  },
+  {
+   "seq": 3,
+   "position": [
+    203,
+    173
+   ],
+   "seconds": 5.979,
+   "redactions": [],
+   "screen": "Bandeja de entrada",
+   "target": {
+    "text": "Bandeja de entrada",
+    "kind": "menu"
+   },
+   "fields": [
+    {
+     "label": "Buscar...",
+     "value": ""
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 80
+   },
+   "error": null
+  },
+  {
+   "seq": 4,
+   "position": [
+    720,
+    147
+   ],
+   "seconds": 9.904,
+   "redactions": [],
+   "screen": "Correo electrónico - Bandeja de entrada",
+   "target": {
+    "text": "Talleres Ria <administracion@talleres-ria.example>",
+    "kind": "list_item"
+   },
+   "fields": [
+    {
+     "label": "Bandeja de entrada",
+     "value": "1 Mensaje"
+    },
+    {
+     "label": "Remitente",
+     "value": "Talleres Ria <administracion@talleres-ria.example>"
+    },
+    {
+     "label": "Asunto",
+     "value": "Factura TR-0982"
+    },
+    {
+     "label": "Fecha",
+     "value": "09/12/2026, 9:30"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 204
+   },
+   "error": null
+  },
+  {
+   "seq": 5,
+   "position": [
+    1210,
+    949
+   ],
+   "seconds": 12.973,
+   "redactions": [],
+   "screen": "Correo electrónico - Bandeja de entrada",
+   "target": {
+    "text": "Buscar",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Asunto",
+     "value": "Factura TR-0982"
+    },
+    {
+     "label": "Remitente",
+     "value": "Talleres Ria <administracion@talleres-ria.example>"
+    },
+    {
+     "label": "Destinatario",
+     "value": "Administración <administracion@arume.example>"
+    },
+    {
+     "label": "Fecha",
+     "value": "09/12/2026, 9:30"
+    },
+    {
+     "label": "Cuerpo del mensaje",
+     "value": "Buenos días:\n\nLes enviamos la factura TR-0982 por la reparación de la carretilla del almacén (pedido PC-2026-0143).\nImporte total: 655,00 €. Vencimiento: 08/01/2027.\n\nUn saludo,\nAdministración\nTalleres Ria"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 305
+   },
+   "error": null
+  },
+  {
+   "seq": 6,
+   "position": [
+    149,
+    230
+   ],
+   "seconds": 7.771,
+   "redactions": [],
+   "screen": "Inicio - Mini-ERP",
+   "target": {
+    "text": "Pedidos de compra",
+    "kind": "menu"
+   },
+   "fields": [
+    {
+     "label": "Facturas pendientes de aprobación",
+     "value": "0"
+    },
+    {
+     "label": "Pedidos bloqueados",
+     "value": "0"
+    },
+    {
+     "label": "Reclamaciones registradas",
+     "value": "1"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 136
+   },
+   "error": null
+  },
+  {
+   "seq": 7,
+   "position": [
+    565,
+    302
+   ],
+   "seconds": 23.963,
+   "redactions": [],
+   "screen": "Pedidos de compra",
+   "target": {
+    "text": "",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Buscar por número o proveedor",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Número",
+      "Proveedor",
+      "Fecha",
+      "Descripción",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "PC-2026-0131",
+       "Distribuciones Miño",
+       "28/10/2026",
+       "Suministro de material de oficina de octubre",
+       "310,00 €",
+       "Facturado"
+      ],
+      [
+       "PC-2026-0136",
+       "Papelería Ortegal",
+       "09/11/2026",
+       "Sobres y carpetas",
+       "890,00 €",
+       "Facturado"
+      ],
+      [
+       "PC-2026-0141",
+       "Distribuciones Miño",
+       "20/11/2026",
+       "Suministro de material de oficina de noviembre",
+       "250,00 €",
+       "Recibido"
+      ],
+      [
+       "PC-2026-0142",
+       "Papelería Ortegal",
+       "24/11/2026",
+       "Papel y archivadores para el almacén",
+       "1.480,00 €",
+       "Recibido"
+      ],
+      [
+       "PC-2026-0143",
+       "Talleres Ría",
+       "26/11/2026",
+       "Reparación de la carretilla del almacén",
+       "615,00 €",
+       "Recibido"
+      ],
+      [
+       "PC-2026-0144",
+       "Embalajes Sil",
+       "27/11/2026",
+       "Cajas de cartón para envíos",
+       "320,00 €",
+       "Recibido"
+      ],
+      [
+       "PC-2026-0145",
+       "Informática Breogán",
+       "30/11/2026",
+       "Equipos informáticos para la oficina",
+       "2.150,00 €",
+       "Recibido"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 660
+   },
+   "error": null
+  },
+  {
+   "seq": 10,
+   "position": [
+    418,
+    420
+   ],
+   "seconds": 10.938,
+   "redactions": [],
+   "screen": "Pedidos de compra",
+   "target": {
+    "text": "PC-2026-0143",
+    "kind": "link"
+   },
+   "fields": [
+    {
+     "label": "Buscar por número o proveedor",
+     "value": "PC-2026-0143"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Número",
+      "Proveedor",
+      "Fecha",
+      "Descripción",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "PC-2026-0143",
+       "Talleres Ría",
+       "26/11/2026",
+       "Reparación de la carretilla del almacén",
+       "615,00 €",
+       "Recibido"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 237
+   },
+   "error": null
+  },
+  {
+   "seq": 11,
+   "position": [
+    502,
+    526
+   ],
+   "seconds": 9.99,
+   "redactions": [],
+   "screen": "Pedido de compra PC-2026-0143",
+   "target": {
+    "text": "Registrar factura de este pedido",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ria"
+    },
+    {
+     "label": "Fecha",
+     "value": "26/11/2026"
+    },
+    {
+     "label": "Descripción",
+     "value": "Reparación de la carretilla del almacén"
+    },
+    {
+     "label": "Importe",
+     "value": "615,00 €"
+    },
+    {
+     "label": "Estado",
+     "value": "Recibido"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 211
+   },
+   "error": null
+  },
+  {
+   "seq": 12,
+   "position": [
+    595,
+    553
+   ],
+   "seconds": 9.525,
+   "redactions": [],
+   "screen": "Nueva factura de proveedor",
+   "target": {
+    "text": "",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ría"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Número de factura",
+     "value": ""
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Importe (€)",
+     "value": ""
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 192
+   },
+   "error": null
+  },
+  {
+   "seq": 14,
+   "position": [
+    459,
+    766
+   ],
+   "seconds": 10.096,
+   "redactions": [],
+   "screen": "Nueva factura de proveedor",
+   "target": {
+    "text": "",
+    "kind": "field"
+   },
+   "fields": [
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ría"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Número de factura",
+     "value": "TR-0982"
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Importe (€)",
+     "value": ""
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 199
+   },
+   "error": null
+  },
+  {
+   "seq": 16,
+   "position": [
+    853,
+    869
+   ],
+   "seconds": 9.986,
+   "redactions": [],
+   "screen": "Nueva factura de proveedor",
+   "target": {
+    "text": "Registrar incidencia",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ría"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Número de factura",
+     "value": "TR-0982"
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Importe (€)",
+     "value": "655,00"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 209
+   },
+   "error": null
+  },
+  {
+   "seq": 17,
+   "position": [
+    467,
+    526
+   ],
+   "seconds": 10.141,
+   "redactions": [],
+   "screen": "Factura TR-0982 - Mini-ERP",
+   "target": {
+    "text": "Responder al proveedor",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Proveedor",
+     "value": "Talleres Ria"
+    },
+    {
+     "label": "Pedido de compra",
+     "value": "PC-2026-0143"
+    },
+    {
+     "label": "Fecha de factura",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Importe",
+     "value": "655,00 €"
+    },
+    {
+     "label": "Estado",
+     "value": "Incidencia"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 210
+   },
+   "error": null
+  },
+  {
+   "seq": 18,
+   "position": [
+    397,
+    432
+   ],
+   "seconds": 8.522,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Discrepancia de importe",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "administracion@talleres-ria.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "Discrepancia de importe"
+    },
+    {
+     "label": "Asunto",
+     "value": ""
+    },
+    {
+     "label": "Mensaje",
+     "value": ""
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 158
+   },
+   "error": null
+  },
+  {
+   "seq": 19,
+   "position": [
+    421,
+    837
+   ],
+   "seconds": 10.945,
+   "redactions": [],
+   "screen": "Responder por correo",
+   "target": {
+    "text": "Enviar",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Para",
+     "value": "administracion@talleres-ria.example"
+    },
+    {
+     "label": "Plantilla",
+     "value": "Discrepancia de importe"
+    },
+    {
+     "label": "Asunto",
+     "value": "Factura TR-0982: importe distinto del pedido"
+    },
+    {
+     "label": "Mensaje",
+     "value": "Buenos días:\n\nEl importe de la factura TR-0982 no coincide con el del pedido PC-2026-0143. La hemos registrado como incidencia. Les rogamos que nos envíen una factura rectificativa.\n\nUn saludo"
+    }
+   ],
+   "tables": [],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 226
+   },
+   "error": null
+  },
+  {
+   "seq": 20,
+   "position": [
+    1099,
+    949
+   ],
+   "seconds": 10.452,
+   "redactions": [],
+   "screen": "Correos enviados - Mini-ERP",
+   "target": {
+    "text": "",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Fecha de trabajo:",
+     "value": "09/12/2026"
+    },
+    {
+     "label": "Usuario:",
+     "value": "Administración"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Para",
+      "Asunto"
+     ],
+     "rows": [
+      [
+       "09/12/2026",
+       "administracion@talleres-ria.example",
+       "Factura TR-0982: importe distinto del pedido"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 206
+   },
+   "error": null
+  },
+  {
+   "seq": 21,
+   "position": [
+    92,
+    264
+   ],
+   "seconds": 14.395,
+   "redactions": [],
+   "screen": "LibreOffice Calc - Hoja de cálculo",
+   "target": {
+    "text": "A4",
+    "kind": "cell"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": ""
+    },
+    {
+     "label": "Factura",
+     "value": ""
+    },
+    {
+     "label": "Pedido",
+     "value": ""
+    },
+    {
+     "label": "Importe",
+     "value": ""
+    },
+    {
+     "label": "Estado",
+     "value": ""
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Factura",
+      "Pedido",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "2026-11-05",
+       "F-2026-0098",
+       "PC-2026-013",
+       "310",
+       "Pagada"
+      ],
+      [
+       "2026-11-16",
+       "PO-1187",
+       "PC-2026-013",
+       "890",
+       "Pendiente de pago"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 338
+   },
+   "error": null
+  },
+  {
+   "seq": 32,
+   "position": [
+    1264,
+    950
+   ],
+   "seconds": 26.112,
+   "redactions": [],
+   "screen": "LibreOffice Calc - Hoja de cálculo",
+   "target": {
+    "text": "SnapProcess",
+    "kind": "button"
+   },
+   "fields": [
+    {
+     "label": "Fecha",
+     "value": "2026-11-05"
+    },
+    {
+     "label": "Factura",
+     "value": "F-2026-0098"
+    },
+    {
+     "label": "Pedido",
+     "value": "PC-2026-013"
+    },
+    {
+     "label": "Importe",
+     "value": "310"
+    },
+    {
+     "label": "Estado",
+     "value": "Pagada"
+    },
+    {
+     "label": "Fecha",
+     "value": "2026-11-16"
+    },
+    {
+     "label": "Factura",
+     "value": "PG-1187"
+    },
+    {
+     "label": "Pedido",
+     "value": "PC-2026-013"
+    },
+    {
+     "label": "Importe",
+     "value": "890"
+    },
+    {
+     "label": "Estado",
+     "value": "Pendiente de pago"
+    },
+    {
+     "label": "Fecha",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "Factura",
+     "value": "TR-9882"
+    },
+    {
+     "label": "Pedido",
+     "value": "PC-2026-013"
+    },
+    {
+     "label": "Importe",
+     "value": "655"
+    },
+    {
+     "label": "Estado",
+     "value": "Incidencia"
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      "Fecha",
+      "Factura",
+      "Pedido",
+      "Importe",
+      "Estado"
+     ],
+     "rows": [
+      [
+       "2026-11-05",
+       "F-2026-0098",
+       "PC-2026-013",
+       "310",
+       "Pagada"
+      ],
+      [
+       "2026-11-16",
+       "PG-1187",
+       "PC-2026-013",
+       "890",
+       "Pendiente de pago"
+      ],
+      [
+       "2026-12-09",
+       "TR-9882",
+       "PC-2026-013",
+       "655",
+       "Incidencia"
+      ]
+     ]
+    }
+   ],
+   "candidates": [],
+   "usage": {
+    "prompt_tokens": 1210,
+    "output_tokens": 716
+   },
+   "error": null
+  }
+ ],
+ "stats": {
+  "screenshots": 18,
+  "errors": 0,
+  "seconds": 229.098,
+  "prompt_tokens": 21780,
+  "output_tokens": 4971
+ }
+}

@@ -225,6 +225,12 @@ def test_make_reader_knows_the_configurations() -> None:
     assert make_reader("ocr-clean").describe()["uncross"] is True
     assert make_reader("anchored-8b-clean").describe()["model"] == "qwen3-vl:8b-instruct"
     assert "uncross" not in make_reader("anchored-8b").describe()
+    assert make_reader("vlm-qwen35-4b").describe()["model"] == "qwen3.5:4b"
+    assert make_reader("vlm-qwen35-4b-q8").describe()["model"] == "qwen3.5:4b-q8_0"
+    assert make_reader("vlm-qwen35-9b").describe()["model"] == "qwen3.5:9b"
+    assert make_reader("vlm-gemma4-e4b").describe()["model"] == "gemma4:e4b-it-qat"
+    assert make_reader("vlm-lfm3-2b").describe()["model"] == "lfm3-vl:latest"
+    assert make_reader("vlm-finerich-4b").describe()["model"] == "hf.co/bartowski/finerich_4B-GGUF:Q4_K_M"
     with pytest.raises(ValueError):
         make_reader("vlm-70b")
     with pytest.raises(ValueError):
