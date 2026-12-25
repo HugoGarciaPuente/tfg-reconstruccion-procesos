@@ -12,7 +12,16 @@ from snap2bpmn.reading.core import (
 from snap2bpmn.reading.ocr import OcrEngine, OcrReader
 from snap2bpmn.reading.vlm import AnchoredReader, VlmReader
 
-MODELS = {"4b": "qwen3-vl:4b-instruct", "8b": "qwen3-vl:8b-instruct"}
+MODELS = {
+    "4b": "qwen3-vl:4b-instruct",
+    "8b": "qwen3-vl:8b-instruct",
+    "qwen35-4b": "qwen3.5:4b",
+    "qwen35-4b-q8": "qwen3.5:4b-q8_0",
+    "qwen35-9b": "qwen3.5:9b",
+    "gemma4-e4b": "gemma4:e4b-it-qat",
+    "lfm3-2b": "lfm3-vl:latest",
+    "finerich-4b": "hf.co/bartowski/finerich_4B-GGUF:Q4_K_M",
+}
 READERS = (
     "ocr",
     "vlm-4b",
@@ -22,6 +31,12 @@ READERS = (
     "ocr-clean",
     "anchored-4b-clean",
     "anchored-8b-clean",
+    "vlm-qwen35-4b",
+    "vlm-qwen35-4b-q8",
+    "vlm-qwen35-9b",
+    "vlm-gemma4-e4b",
+    "vlm-lfm3-2b",
+    "vlm-finerich-4b",
 )
 
 

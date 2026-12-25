@@ -13,6 +13,15 @@ Formato:
 
 ---
 
+## 2026-12-25
+- **Hecho (búsqueda y comparativa de VLM locales de 2026 frente a `vlm-4b`):**
+  - Revisión del ecosistema de modelos de visión abiertos compactos a diciembre de 2026 para 8 GB de VRAM (RTX 5050). Instalados en local en Ollama (`0.40.22`) seis candidatos: `qwen3.5:4b`, `qwen3.5:4b-q8_0`, `qwen3.5:9b`, `gemma4:e4b-it-qat`, `lfm3-vl:latest` y `hf.co/bartowski/finerich_4B-GGUF:Q4_K_M`.
+  - Añadidos como lectores configurables en `snap2bpmn.reading` (`vlm-qwen35-4b`, `vlm-qwen35-4b-q8`, `vlm-qwen35-9b`, `vlm-gemma4-e4b`, `vlm-lfm3-2b`, `vlm-finerich-4b`) y descarga automática entre modelos en `snap2bpmn.bench.reading` (`keep_alive = 0`) manteniendo `vlm-4b` sin cambios como lector de fase 3 (`ruff` limpio, 229 pruebas en verde).
+  - Ejecutado el benchmark de ADR-010 (las 4 sesiones sintéticas, 75 capturas por modelo, 450 lecturas totales, 0 errores JSON) en rama `exp/comparativa-vlm-2026`. Resultados e informe en `banco/resultados/2026-12-25-lectores-vlm/informe.md`: ninguno supera globalmente a `vlm-4b` (53/71 elementos, 26+4 valores, 72+18 celdas, 6,60 s). `vlm-finerich-4b` empata en elementos pulsados (53/71, similitud de texto 0,980) y recupera los 20/20 valores de Calc pero coloca `A..E` en `headers` en 4/8 tablas; los tres `Qwen3.5` devuelven `""` en cajas de entrada vacías con `think = false` (`9b` llega a 12,56 s y 0,925 en tablas); `vlm-lfm3-2b` baja a 3,52 s y 1,64 GB con más alucinaciones en español; `vlm-gemma4-e4b` pierde texto por su bajo presupuesto visual (545 tokens).
+  - Decisión abierta: se conservan todos los lectores como opciones de benchmarking sin sustituir todavía a `vlm-4b`.
+- **Siguiente:** revisar y fusionar la PR de `exp/comparativa-vlm-2026`; esperar respuesta del tutor sobre voz, procesos de referencia (#44) y confidencialidad; repetir comparativa cuando haya sesiones humanas anotadas (#46).
+- **Bloqueos:** aprobación formal del anteproyecto por la Comisión; confirmación del tutor sobre voz, procesos de referencia (#44) y confidencialidad en la memoria.
+
 ## 2026-12-22
 - **Hecho (recepción y auditoría local del primer lote real · #43):**
   - Primer lote real anonimizado del tutor (28 sesiones, 5 operadoras, 13.695 eventos, 839 capturas clave, 0 eventos perdidos, sin pista de voz) movido dentro de `banco/sesiones/` para quedar blindado por `.gitignore` y `githooks/pre-commit`. Ningún contenido confidencial entra en git ni sale a APIs externas (R13).
